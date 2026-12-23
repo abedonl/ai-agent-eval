@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-bilibili-96ff59-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击首页顶部导航中的「番剧」入口，期望从首页跳转到番剧频道页，页面主体变为番剧内容区而不是首页推荐视频流。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - bilibili-96ff59

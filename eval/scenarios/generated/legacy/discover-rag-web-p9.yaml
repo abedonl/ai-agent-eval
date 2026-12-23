@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p9
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「📚 题库」页对第一题 2009-01 选中「B. 队列」后点击「✅ 提交判分」，期望显示判分结果并在题目下方出现解析内容，同时该题计入作答记录。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 📚 题库
+      - 提交后出现「回答正确」或对错标识，题目分区显示解析文字（提交前显示「提交判分后这里会出现解析」已被替换）；随后到「🏆 我的成绩」答题数由 0
+        变为 1。

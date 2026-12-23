@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "scenario_id": "desktop-order-idempotent",
+  "updated_at": "2026-11-26T06:10:33.936Z",
+  "findings": [
+    {
+      "finding_id": "F-22e4f991",
+      "node_ids": [
+        "97b342f8cd6885a2"
+      ],
+      "title": "验收：GET /api/orders $.total ≥ # ✗",
+      "defect": "duplicate_submit",
+      "kind": "outcome",
+      "severity": "S1",
+      "status": "open",
+      "scenario_id": "desktop-order-idempotent",
+      "first_seen": "2026-11-26T06:10:33.936Z",
+      "last_seen": "2026-11-26T06:10:33.936Z",
+      "seen_runs": 1,
+      "seen_arms": [
+        "human"
+      ],
+      "evidence": {
+        "fail_count": 1,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 0,
+        "sample_runs": [
+          "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276"
+        ]
+      }
+    },
+    {
+      "finding_id": "F-4b9c411e",
+      "node_ids": [
+        "a595f5fb44d43f0f"
+      ],
+      "title": "结果：false_success（# 条验收未通过）",
+      "defect": "duplicate_submit",
+      "kind": "outcome",
+      "severity": "S1",
+      "status": "open",
+      "scenario_id": "desktop-order-idempotent",
+      "first_seen": "2026-11-26T06:10:33.936Z",
+      "last_seen": "2026-11-26T06:10:33.936Z",
+      "seen_runs": 1,
+      "seen_arms": [
+        "human"
+      ],
+      "evidence": {
+        "fail_count": 1,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 0,
+        "sample_runs": [
+          "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276"
+        ]
+      }
+    },
+    {
+      "finding_id": "F-4bfaf7c9",
+      "node_ids": [
+        "39b2a0841c21f0f7"
+      ],
+      "title": "backend attempts=#",
+      "defect": "duplicate_submit",
+      "kind": "signal",
+      "severity": "S2",
+      "status": "open",
+      "scenario_id": "desktop-order-idempotent",
+      "first_seen": "2026-11-26T06:10:33.936Z",
+      "last_seen": "2026-11-26T06:10:33.936Z",
+      "seen_runs": 1,
+      "seen_arms": [
+        "human"
+      ],
+      "evidence": {
+        "fail_count": 1,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 0,
+        "sample_runs": [
+          "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276"
+        ]
+      }
+    },
+    {
+      "finding_id": "F-70f734d3",
+      "node_ids": [
+        "41472ddc6ec72f2a"
+      ],
+      "title": "duplicate submit #",
+      "defect": "duplicate_submit",
+      "kind": "signal",
+      "severity": "S2",
+      "status": "open",
+      "scenario_id": "desktop-order-idempotent",
+      "first_seen": "2026-11-26T06:10:33.936Z",
+      "last_seen": "2026-11-26T06:10:33.936Z",
+      "seen_runs": 1,
+      "seen_arms": [
+        "human"
+      ],
+      "evidence": {
+        "fail_count": 1,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 0,
+        "sample_runs": [
+          "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276"
+        ]
+      }
+    }
+  ]
+}

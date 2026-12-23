@@ -1,0 +1,72 @@
+{
+  "app": "web-www-selenium-dev",
+  "platform": "web",
+  "generated_at": "2026-12-09T11:33:50.442Z",
+  "states": [
+    {
+      "id": "state:www-selenium-dev-selenium-web-web-form",
+      "surface_id": "www-selenium-dev-selenium-web-web-form",
+      "label": "Web form",
+      "path": [],
+      "url": "https://www.selenium.dev/selenium/web/web-form.html",
+      "signature": "https://www.selenium.dev/selenium/web/web-form.html|Web form|Color picker,Date picker,Disabled input,Dropdown (datalist),Dropdown (select) Open this select menu One Two Three,Example range,Password,Readonly input,Text input,Textarea|Submit|button: Submit,checkbox: Checked checkbox,checkbox: Default checkbox,combobox: Dropdown (select) Open this select menu One Two Three,link: Return to index,radio: Checked radio,radio: Default radio,textbox: Textarea",
+      "kind": "entry",
+      "controls": [
+        "textbox: Textarea",
+        "link: Return to index",
+        "combobox: Dropdown (select) Open this select menu One Two Three",
+        "checkbox: Checked checkbox",
+        "checkbox: Default checkbox",
+        "radio: Checked radio",
+        "radio: Default radio",
+        "button: Submit"
+      ],
+      "buttons": [
+        "Submit"
+      ],
+      "fields": [
+        "Text input",
+        "Password",
+        "Textarea",
+        "Disabled input",
+        "Readonly input",
+        "Dropdown (select) Open this select menu One Two Three",
+        "Dropdown (datalist)",
+        "Color picker",
+        "Date picker",
+        "Example range"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "entry",
+      "status": "uncovered"
+    }
+  ],
+  "transitions": [],
+  "variants": [],
+  "paths": [],
+  "coverage": {
+    "states": {
+      "total": 1,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "state:www-selenium-dev-selenium-web-web-form"
+      ]
+    },
+    "transitions": {
+      "total": 0,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": []
+    },
+    "paths": {
+      "total": 0,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": []
+    }
+  },
+  "gaps": [],
+  "suggested_tasks": []
+}

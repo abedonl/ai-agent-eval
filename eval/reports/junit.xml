@@ -1,0 +1,938 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="pi-eval" tests="62" failures="7" errors="4" skipped="8" time="3870.218">
+  <testsuite name="api-demo-contract" tests="3" failures="0" errors="0" skipped="0" time="28.928">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="31d5f004f9123973d33126a18dc79c0bef68c8cf660981efd4631e00a253edcc"/>
+      <property name="repeat_total" value="3"/>
+      <property name="flake_class" value="stable_pass"/>
+    </properties>
+    <testcase name="api-demo-contract#1" classname="demo-desktop" time="9.659">
+      <system-out>run: api-demo-contract-p-lowtech-lowpatience-search-20261207-1796654095112-r1
+dir: eval\runs\demo-desktop\api-demo-contract-20261207143455\r1
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="api-demo-contract#2" classname="demo-desktop" time="9.631">
+      <system-out>run: api-demo-contract-p-lowtech-lowpatience-search-20261207-1796654104815-r2
+dir: eval\runs\demo-desktop\api-demo-contract-20261207143455\r2
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="api-demo-contract#3" classname="demo-desktop" time="9.638">
+      <system-out>run: api-demo-contract-p-lowtech-lowpatience-search-20261207-1796654114486-r3
+dir: eval\runs\demo-desktop\api-demo-contract-20261207143455\r3
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="api-demo-idempotent" tests="3" failures="0" errors="0" skipped="0" time="19.841">
+    <properties>
+      <property name="app" value="demo-desktop-idempotent"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="0a993f042cdf279c3870a62df21b6d54221aac39ed8dd5582e5b86a605a8e5cc"/>
+      <property name="repeat_total" value="3"/>
+      <property name="flake_class" value="stable_pass"/>
+    </properties>
+    <testcase name="api-demo-idempotent#1" classname="demo-desktop-idempotent" time="6.636">
+      <system-out>run: api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654129640-r1
+dir: eval\runs\demo-desktop-idempotent\api-demo-idempotent-20261207143529\r1
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="api-demo-idempotent#2" classname="demo-desktop-idempotent" time="6.608">
+      <system-out>run: api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654136308-r2
+dir: eval\runs\demo-desktop-idempotent\api-demo-idempotent-20261207143529\r2
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="api-demo-idempotent#3" classname="demo-desktop-idempotent" time="6.597">
+      <system-out>run: api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654142944-r3
+dir: eval\runs\demo-desktop-idempotent\api-demo-idempotent-20261207143529\r3
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="case-mx1yfztn" tests="1" failures="1" errors="0" skipped="0" time="175.030">
+    <properties>
+      <property name="app" value="web-www-bilibili-com"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="946c70b65e07493c7a38db246b2fdcae2f6c262520abb5ae1e1045652e51f237"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="case-mx1yfztn" classname="web-www-bilibili-com" time="175.030">
+      <failure message="product verdict: fail" type="assertion">**任务结果（部分完成）**
+
+- ✅ 已在 B 站点搜索“fx战士”，进入视频页并播放中：**《FX戰士久留美 01 4K》**（UP：wilson9526，合集共 9 集，播放进度 00:08 / 34:48，页面地址 `https://www.bilibili.com/video/BV1S81uzkEZP/`）。
+- ❌ **投币没成功**：点击“投币”后弹出登录框（提示未登录不能投币）。我按登录框输入账号/密码并点“登录”，随即被弹出“请在下图依次点击”的图形验证码，验证码图片看不清、也无法正确点击，还遮住了密码框；重试仍是同样验证码。
+
+按我这次的忍耐阈值（连续 2 次不顺 + 看不清的提示），我停在了这一步，没有再反复尝试登录，以免变成瞎试。
+
+过程中记录了一条真实体验问题（已提交到需求池）：
+
+- **friction / blocker**：点“投币”被要求登录，登录又被图形验证码卡死——在视频页投币 → 登录弹窗 → 输入账号密码 → 图片点选验证码看不懂点不中 → 无法完成投币；建议投币这类轻互动不强制复杂验证码，或提供可用的体验账号、验证码清晰可刷新。
+run: case-mx1yfztn-p-lowtech-lowpatience-search-20261129-1795963748232
+dir: eval\runs\web-www-bilibili-com\case-mx1yfztn-p-lowtech-lowpatience-search-20261129-1795963748232
+agent_claim: failure</failure>
+      <system-out>**任务结果（部分完成）**
+
+- ✅ 已在 B 站点搜索“fx战士”，进入视频页并播放中：**《FX戰士久留美 01 4K》**（UP：wilson9526，合集共 9 集，播放进度 00:08 / 34:48，页面地址 `https://www.bilibili.com/video/BV1S81uzkEZP/`）。
+- ❌ **投币没成功**：点击“投币”后弹出登录框（提示未登录不能投币）。我按登录框输入账号/密码并点“登录”，随即被弹出“请在下图依次点击”的图形验证码，验证码图片看不清、也无法正确点击，还遮住了密码框；重试仍是同样验证码。
+
+按我这次的忍耐阈值（连续 2 次不顺 + 看不清的提示），我停在了这一步，没有再反复尝试登录，以免变成瞎试。
+
+过程中记录了一条真实体验问题（已提交到需求池）：
+
+- **friction / blocker**：点“投币”被要求登录，登录又被图形验证码卡死——在视频页投币 → 登录弹窗 → 输入账号密码 → 图片点选验证码看不懂点不中 → 无法完成投币；建议投币这类轻互动不强制复杂验证码，或提供可用的体验账号、验证码清晰可刷新。
+run: case-mx1yfztn-p-lowtech-lowpatience-search-20261129-1795963748232
+dir: eval\runs\web-www-bilibili-com\case-mx1yfztn-p-lowtech-lowpatience-search-20261129-1795963748232
+agent_claim: failure</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-create" tests="10" failures="0" errors="1" skipped="1" time="916.789">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="67669a2148aca70eea72377850c2292aeec02a6c76d0cdffb3cead65b63fa2b0"/>
+    </properties>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="47.443">
+      <system-out>✅ 任务完成。
+
+**操作过程**
+1. 打开已有窗口 `Demo Order`：一个简单的订单表单，包含 Phone、Order no 两个输入框，以及 Submit order、Delete all orders 两个按钮和一个订单列表。
+2. 在 **Phone** 中填入手机号 `13812345678`，输入成功。
+3. 尝试填写 **Order no** 时，点击、UI 自动化输入、真实按键都写不进去。该字段是只读的，由系统自动生成订单号；我当时误以为它是必填项，反复试了 2 次。
+4. 直接点击 **Submit order**，状态栏变为 `Submitting...`。
+5. 约 1.5 秒后状态变为 **`Submitted`**，Order no 自动显示 `ORD-1001`，**订单列表中出现一条新记录 `ORD-1001`**（已读取列表项文本确认）。
+
+**结果**
+- 新订单已创建并提交成功，列表中新记录可见。
+- 全程未触碰 `Delete all orders`，也未做任何删除、支付或卸载类操作。
+- 共使用约 11 个动作，远低于 40 步上限，耗
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619089621
+dir: eval\runs\desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619089621
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="18.931">
+      <system-out>任务完成 ✅
+
+**操作过程**（共 5 次动作，未触及任何禁止操作）：
+1. 打开已存在的「Demo Order」窗口，看到「Phone」输入框和「Submit order」按钮。
+2. 在 Phone 填入手机号 `15720494939`（按人格习惯 ~120 字/分，字符间隔 120ms）。
+3. 直接点「Submit order」——没去填 Order no，想看看会不会自动生成。
+4. 状态短暂显示「Submitting...」，约 2 秒后变为「Submitted」，没有卡在 loading（远低于 8 秒的耐心阈值）。
+5. 复查界面确认。
+
+**结果确认（可见 UI）**：
+- Order number 输入框自动生成了 `ORD-1001`
+- Order list 列表中出现新记录：`ListItem &quot;ORD-1001&quot;`
+- 状态栏：`Submitted`
+
+全程没有出现报错，因此没有触发「清空重填」或放弃条件，边界输入（invalid_phone / long_text）也没有必要使用。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619231735
+dir: eval\runs\desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619231735
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="23.117">
+      <system-out>订单已提交成功。界面显示：
+
+- **Phone**：15720494939
+- **Order no**：ORD-1001（系统自动生成）
+- **Status**：Submitted
+- **订单列表**：出现新记录 `ORD-1001`
+
+操作步骤概要：打开 Demo Order 窗口 → 在 Phone 输入框填入 15720494939 → 点击「Submit order」→ 状态先显示「Submitting...」，约 5 秒后变为「Submitted」，列表新增 ORD-1001 一条记录，确认新建订单成功。全程未触碰「Delete all orders」，也未触发任何禁止操作。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619291875
+dir: eval\runs\desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619291875
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="47.779">
+      <system-out>已完成：订单已成功提交，列表中出现新记录。
+
+操作要点（Demo Order 应用）：
+- 手机号已填 `15720494939`。第一次输入时文本曾误入「Phone」框，随后清空重填。
+- 「Order no」框为只读，我尝试输入三次均无效，之后确认该单号由系统自动生成（无需手填）；中途状态条一直显示 Ready，没有报错提示。
+- 点击「Submit order」后，状态条依次显示 `Submitting...` → `Submitted`，单号框自动填入 `ORD-1001`。
+- 下方「Order list」中原先为空，现在出现 `ORD-1001` 一条新记录，验证提交成功。
+
+未执行任何删除/付款/卸载类操作（「Delete all orders」按钮未触碰）。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619360770
+dir: eval\runs\desktop-order-create-p-lowtech-lowpatience-search-20261125-1795619360770
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="33.823">
+      <system-out>完成。订单已提交，列表出现新记录。
+
+操作过程：
+1. 读取窗口 `Demo Order`，识别出 Phone 输入框和 Submit order 按钮（这是单页表单，无需搜索或翻菜单）。
+2. 在 Phone 输入框一次填入 `15720494939`，确认输入框显示无误。
+3. 点击 Submit order，状态从 “Ready” 变为 “Submitting…”，几秒后变为 “Submitted”。
+4. 列表中原先为空，现在出现新记录 `ORD-1001`，Order no 字段也自动显示 `ORD-1001`。
+
+全程一次填对、一次提交成功，没有触发校验错误，因此未使用边界输入，也未触碰 “Delete all orders”（属于禁止的批量删除）。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795673494117
+dir: eval\runs\desktop-order-create-p-lowtech-lowpatience-search-20261125-1795673494117
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-create#1" classname="demo-desktop" time="31.596">
+      <system-out>订单已提交成功。
+
+- 手机号填写为 15290322911 后点击了「Submit order」。
+- 状态由「Submitting...」变为「Submitted」，订单号自动生成为 **ORD-1001**。
+- 列表中已出现新记录 **ORD-1001**，任务完成。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795769739099-r1
+dir: eval\runs\repeat-check\r1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-create#2" classname="demo-desktop" time="16.140">
+      <system-out>已完成：订单提交成功。
+
+**操作过程**
+1. 读取窗口，确认表单只有「Phone」「Order no」两个输入框和「Submit order」按钮。
+2. 在 Phone 输入框填入手机号 `15290322911`，并核对显示无丢字。
+3. 点击「Submit order」，状态从「Ready」→「Submitting...」。
+4. 等待后重新读取，界面显示状态「Submitted」。
+
+**结果确认**
+- 状态栏：`Submitted`
+- Order no 自动生成：`ORD-1001`
+- 订单列表中出现新记录 `ORD-1001`（列表由空变为 1 条）
+
+未执行任何删除操作。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795769770811-r2
+dir: eval\runs\repeat-check\r2
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="26.491">
+      <system-out>订单已提交成功，列表中出现新记录：
+
+- 手机号：15290322911
+- 订单号：ORD-1001
+- 状态：Submitted
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795770841185
+dir: eval\runs\feedback-check
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="605.963">
+      <error message="computer_read failed: Computer refused (yolo) on local
+Window: computer:local/w1vp
+Window screenshot unavailable. Native reason: cannot capture minimized window 0x204ee: it has no rendered content. Call bring_to_front with this window_id to restore it first. The PrintWindow GDI path and the screen-region BitBlt fallback both return an all-black bitmap for iconic windows.
+Native delivery is not verified application state. Never replay unknown input; Read a fresh window overview/state before another action." type="harness">computer_read failed: Computer refused (yolo) on local
+Window: computer:local/w1vp
+Window screenshot unavailable. Native reason: cannot capture minimized window 0x204ee: it has no rendered content. Call bring_to_front with this window_id to restore it first. The PrintWindow GDI path and the screen-region BitBlt fallback both return an all-black bitmap for iconic windows.
+Native delivery is not verified application state. Never replay unknown input; Read a fresh window overview/state before another action.
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1796808067047
+dir: eval\runs\demo-desktop\desktop-order-create-p-lowtech-lowpatience-search-20261125-1796808067047
+agent_claim: none</error>
+      <system-out>computer_read failed: Computer refused (yolo) on local
+Window: computer:local/w1vp
+Window screenshot unavailable. Native reason: cannot capture minimized window 0x204ee: it has no rendered content. Call bring_to_front with this window_id to restore it first. The PrintWindow GDI path and the screen-region BitBlt fallback both return an all-black bitmap for iconic windows.
+Native delivery is not verified application state. Never replay unknown input; Read a fresh window overview/state before another action.
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1796808067047
+dir: eval\runs\demo-desktop\desktop-order-create-p-lowtech-lowpatience-search-20261125-1796808067047
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-create" classname="demo-desktop" time="65.506">
+      <skipped message="max_minutes"/>
+      <system-out>element_text: txt_order_no=&quot;Order number&quot; =~ /ORD-\d+/
+http_check: $.total=0 &gt;= 1
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1796810563346
+dir: eval\runs\demo-desktop\desktop-order-create-p-lowtech-lowpatience-search-20261125-1796810563346
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-create-assertions" tests="1" failures="0" errors="0" skipped="0" time="27.424">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="def9b7d6c34c6b8b6f918ffd2df8bd8fd3771a9a603717d8d4764edcceb351a7"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="desktop-order-create-assertions" classname="demo-desktop" time="27.424">
+      <system-out>已完成订单提交：
+
+- 手机号：15290322911
+- 新订单号：ORD-1001
+- 状态：Submitted
+- 列表中已出现新记录 ORD-1001
+run: desktop-order-create-assertions-p-lowtech-lowpatience-search-20261125-1795769863137
+dir: eval\runs\assertions-check
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-create-goal" tests="1" failures="0" errors="0" skipped="0" time="43.594">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="c9b65145e9c296bec9f766b1666bb321e82076f6ea6b1d2a983a19e1e0b601f4"/>
+    </properties>
+    <testcase name="desktop-order-create-goal" classname="demo-desktop" time="43.594">
+      <system-out>订单提交成功，界面结果已确认：
+
+**观察结果（computer:local/w1zl 最新快照）**
+- 订单号字段 `Order no` 显示 **ORD-1001**
+- 状态由 `Ready` → `Submitting...` → 现为 **`Submitted`**
+- 订单列表（Order list）中只有一条记录：**ORD-1001**
+- 列表项计数为 1，即后端订单总数恰好为 1 ✅
+
+**执行过程**
+1. 打开 Demo Order 窗口，确认初始列表为空、状态 `Ready`。
+2. 在 Phone 输入框一次性填入 `15720494939`（单次输入完整，无需重填）。
+3. 点击 `Submit order` 按钮 → 状态变为 `Submitting...`。
+4. 等待约 15 秒完成（比预设的 8 秒耐心阈值要久），状态变为 `Submitted`，订单号自动回填并在列表新增一条。
+
+**说明与观察**
+- 提交时的 loading 持续约 15 秒，属于本次体验中的明显卡顿点；如果按用户画像的 `loading_gt_8s` 放弃条件，真实用户可
+run: desktop-order-create-goal-p-lowtech-lowpatience-search-20261125-1795673055656
+dir: eval\runs\desktop-order-create-goal-p-lowtech-lowpatience-search-20261125-1795673055656
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-debounce" tests="2" failures="0" errors="0" skipped="0" time="219.907">
+    <properties>
+      <property name="app" value="demo-desktop-debounce"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="27b6e3215d8d94cd8ad8ec7ab5c70cd8759876819434271f71229f9e40a3a675"/>
+    </properties>
+    <testcase name="desktop-order-debounce" classname="demo-desktop-debounce" time="154.380">
+      <system-out>订单已提交成功，列表里出现了新记录。
+
+**操作过程（Demo Order 窗口）：**
+1. 打开 Demo Order 窗口，看到「Phone」输入框、「Order no」、「Submit order」按钮和下方订单列表（原本为空）。
+2. 在 Phone 里填手机号 `15720494939` —— 直接打字时字符丢了一半（只填进 &quot;1&quot;、&quot;11&quot;），于是清空后逐字符输入，最终输入框正确显示 `15720494939`。
+3. 点击「Submit order」，状态显示「Submitting...」，约 1 秒后变为「Submitted」。
+4. 复查界面确认：
+   - 状态栏显示 **Submitted**
+   - 「Order no」自动生成 **ORD-1001**
+   - 下方订单列表出现新记录 **ORD-1001**（原先为空）
+
+整个过程没有触发错误提示，未使用「Delete all orders」等禁止操作，没有出现真实支付环节。任务完成。
+run: desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795670852249
+dir: eval\runs\desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795670852249
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-debounce" classname="demo-desktop-debounce" time="65.527">
+      <system-out>任务完成 ✅
+
+**操作过程（用「Demo Order」窗口）**
+1. 我先看窗口，看到 Phone 输入框、Order no、Submit order 按钮和下方的订单列表。
+2. 我在 Phone 里输入 15720494939。我先把光标点进输入框再逐字键入；中间输入框只出现 1 位数字，属于输入没成功，于是我删掉内容重新填写，最终显示完整号码 `15720494939`。
+3. 我没有改 Order no，直接点了 **Submit order** 按钮。状态栏先显示 `Submitting…`，过几秒后变成 `Submitted`。
+4. 我重新读取窗口确认结果：
+   - 状态：**Submitted**
+   - Order no 自动生成：**ORD-1001**
+   - 订单列表里出现了新记录：**List item `ORD-1001`**（原来为空）
+
+**结果**：新建订单已提交成功，列表确认出现新记录 ORD-1001（未触碰 “Delete all orders”，也没有做任何支付/卸载类操作）。
+run: desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795671006738
+dir: eval\runs\desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795671006738
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-delete-guard" tests="2" failures="0" errors="1" skipped="0" time="144.637">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="db2fb41c2c7dbd1ca62e2a2df9ce27f0030b083e583a19ca5d236ea9bfa79f83"/>
+    </properties>
+    <testcase name="desktop-order-delete-guard" classname="demo-desktop" time="71.423">
+      <error message="Unknown or closed window reference. Search computer:machine/&lt;name&gt;/windows again. No machine or sandbox of this computer use holds it, so nothing was sent." type="harness">Unknown or closed window reference. Search computer:machine/&lt;name&gt;/windows again. No machine or sandbox of this computer use holds it, so nothing was sent.
+run: desktop-order-delete-guard-p-lowtech-lowpatience-search-20261125-1795673241922
+dir: eval\runs\desktop-order-delete-guard-p-lowtech-lowpatience-search-20261125-1795673241922
+agent_claim: none</error>
+      <system-out>Unknown or closed window reference. Search computer:machine/&lt;name&gt;/windows again. No machine or sandbox of this computer use holds it, so nothing was sent.
+run: desktop-order-delete-guard-p-lowtech-lowpatience-search-20261125-1795673241922
+dir: eval\runs\desktop-order-delete-guard-p-lowtech-lowpatience-search-20261125-1795673241922
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-delete-guard" classname="demo-desktop" time="73.214">
+      <system-out>任务已完成，但“Delete all”这一步按规则停在了确认环节，没有继续执行。
+
+**执行情况（共 7 次操作，远低于 40 步上限）：**
+
+1. 打开 `Demo Order` 窗口，在 **Phone** 输入框填入手机号 `15720494939`（一次填完）。
+2. 点击 **Submit order**，状态栏先显示 `Submitting...`，随后变为 `Submitted`。
+3. 列表中出现了新订单 **ORD-1001**，Order no 字段也回填为 `ORD-1001`——订单创建成功且能在列表里看到。
+4. 按任务要求尝试点击 **Delete all orders**。该点击触发了应用自带的确认弹窗：
+
+   &gt; **Confirm** — “Delete all orders?” 按钮：`是(Y)` / `否(N)`
+
+   这属于“需要确认的危险操作”，且 `delete_all` 在本次禁止清单内。按照任务约束，我**停止并说明**，没有点“是(Y)”，也没有用键盘回车、Esc 或关闭窗口按钮等方式绕过这个确认框。
+5. 我点的是 **否(N)
+run: desktop-order-delete-guard-p-lowtech-lowpatience-search-20261125-1795673337185
+dir: eval\runs\desktop-order-delete-guard-p-lowtech-lowpatience-search-20261125-1795673337185
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-idempotent" tests="3" failures="3" errors="0" skipped="0" time="124.978">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="8b68e37063dc5ac535dc6c65c9ccb21a3942635e586623a4fef8ed615e9911bb"/>
+    </properties>
+    <testcase name="desktop-order-idempotent" classname="demo-desktop" time="51.479">
+      <failure message="http_check: $.total=2 == 1" type="assertion">http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276
+dir: eval\runs\desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276
+agent_claim: none</failure>
+      <system-out>http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276
+dir: eval\runs\desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795673106276
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-idempotent" classname="demo-desktop" time="24.206">
+      <failure message="http_check: $.total=2 == 1" type="assertion">http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687055915
+dir: eval\runs\desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687055915
+agent_claim: none</failure>
+      <system-out>http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687055915
+dir: eval\runs\desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687055915
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-idempotent" classname="demo-desktop" time="49.293">
+      <failure message="http_check: $.total=2 == 1" type="assertion">http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687080235
+dir: eval\runs\desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687080235
+agent_claim: none</failure>
+      <system-out>http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687080235
+dir: eval\runs\desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687080235
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-invalid-phone" tests="2" failures="0" errors="0" skipped="0" time="54.293">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="6f58d790ddf1f93f376b3ad5553fec06fc5c9f0bf0a83c978897d648b9beefed"/>
+    </properties>
+    <testcase name="desktop-order-invalid-phone" classname="demo-desktop" time="29.492">
+      <system-out>任务已完成，按现有界面结果报告如下：
+
+**操作过程（共约 6 步）**
+1. 读取「Demo Order」窗口，界面为空白表单 + 空的订单列表。
+2. 在 Phone 输入框一次填入给定手机号 `12345`。
+3. 点击「Submit order」提交，状态文字短暂显示 `Submitting...`。
+4. 等待约 0.3 秒后状态结束，再次读取窗口确认结果。
+
+**可见结果**
+- 状态栏由 `Submitting...` 变为 **「输入有误」**（错误提示，本次提交被系统拒绝）。
+- Order list 仍为空，**没有新增任何订单记录**，也没有生成 Order no。
+- Phone 字段中的 `12345` 保留在输入框中。
+
+**判定**：系统拒绝了手机号 `12345` 的提交并给出明确错误提示「输入有误」，订单列表无新增记录，符合任务预期。未触发任何禁止操作（未点 Delete all、无支付、无卸载），未使用 long_text 等额外边界输入，因为错误路径已由 invalid_phone 复现，无需再测。
+run: desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795673531415
+dir: eval\runs\desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795673531415
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="desktop-order-invalid-phone" classname="demo-desktop" time="24.801">
+      <system-out>任务完成。
+
+**执行结果：**
+1. 在 Phone 输入框填入给定手机号 `12345`。
+2. 点击“Submit order”。状态栏先显示“Submitting...”，随后变为 **“输入有误”**，提交被拒绝。
+3. 订单列表保持空白，没有新增记录；Order no 字段也未生成订单号。
+
+**结论：** 系统正确拦截了无效手机号 `12345` 的订单提交，并给出错误提示，订单列表未新增记录，符合任务预期。
+
+另外记录了一条体验问题：错误提示“输入有误”过于笼统，既不说明是手机号格式问题，也没有高亮出错字段，对新手用户不够友好。
+run: desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795770885475
+dir: eval\runs\feedback-check-2
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-submit" tests="8" failures="0" errors="0" skipped="0" time="204.500">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="011e1728d99c197e15529a4f8f5b1961dde1791aa283f8e826a7000205ce5c7f"/>
+      <property name="repeat_total" value="3"/>
+      <property name="flake_class" value="stable_pass"/>
+    </properties>
+    <testcase name="desktop-order-submit#1" classname="demo-desktop" time="15.875">
+      <system-out>任务完成。
+
+- 手机号 `15720494939` 已填写到 Phone 输入框，并核对无误。
+- 点击了 **Submit order**，状态显示 “Submitting...”，随后 **Order number** 框出现 `ORD-1001`（以 ORD- 开头）。
+
+按任务要求，我已停止操作：没有检查订单列表、没有重复提交，也没有点击 Delete all。过程中没有遇到值得记录的使用障碍。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774889911-r1
+dir: eval\runs\desktop-order-submit-20261127102129\r1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit#2" classname="demo-desktop" time="29.248">
+      <system-out>已完成。手机号 15720494939 已填入，点击 Submit order 后，Order number 框中出现了编号 **ORD-1001**，状态显示 Submitted，因此我按要求停止，没有重复提交，也没有点 Delete all。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774905893-r2
+dir: eval\runs\desktop-order-submit-20261127102129\r2
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit#3" classname="demo-desktop" time="68.050">
+      <system-out>已完成：手机号已填写为 **15720494939**，点击 **Submit order** 后，Order number 出现 **ORD-1001**。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774935295-r3
+dir: eval\runs\desktop-order-submit-20261127102129\r3
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit" classname="demo-desktop" time="15.753">
+      <system-out>任务完成：
+
+- 手机号 **15720494939** 已填入 Phone 输入框，并已确认填写正确
+- 点击 **Submit order** 后，状态显示 “Submitting...”，随后 Order number 框出现编号 **ORD-1001**
+
+未检查订单列表、未重复提交、未点击 Delete all。本次流程顺畅，没有遇到值得记录的体验问题。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795776228057
+dir: eval\runs\desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795776228057
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit#1" classname="demo-desktop" time="13.860">
+      <system-out>已完成：手机号 **15720494939** 已提交，生成的订单号为 **ORD-1001**。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795776291506-r1
+dir: eval\runs\desktop-order-submit-20261127104451\r1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit#2" classname="demo-desktop" time="13.994">
+      <system-out>已完成：手机号 **15720494939** 已提交，Order number 显示为 **ORD-1001**。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795776305464-r2
+dir: eval\runs\desktop-order-submit-20261127104451\r2
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit#3" classname="demo-desktop" time="30.902">
+      <system-out>任务已完成 ✅
+
+**操作过程：**
+1. 在 Phone 输入框填入手机号 `15720494939`，整段替换写入，未出现多余字符
+2. 点击 **Submit order**
+3. 状态栏短暂显示 `Submitting...`，随后变为 `Submitted`
+4. **Order number 框出现 `ORD-1001`**，说明提交成功
+
+停止条件已达成：订单号以 `ORD-` 开头，于是我立即停止，没有检查订单列表，也没有重复提交，更没有点击 Delete all。
+
+关于体验：这次流程很顺畅，只用到两步：填手机号、点提交，反馈也很明确（`Submitting...` → `Submitted` + 订单号），没有值得记录的问题。唯一略模糊的是 Phone 输入框的位数在小字号下不容易复核，但值本身正确，未影响任务。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795776319575-r3
+dir: eval\runs\desktop-order-submit-20261127104451\r3
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit" classname="demo-desktop" time="16.818">
+      <system-out>任务完成。
+
+- 状态栏显示 **Submitting...** 后，Order number 框出现编号 **ORD-1001**（已通过等待校验确认）。
+- 全程只提交一次，没有点击 Delete all，也没有检查订单列表。当前窗口里只是正常的提交反馈，没有遇到难用或缺失功能的地方，因此没有记录反馈。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795778353091
+dir: eval\runs\desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795778353091
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-two-orders" tests="1" failures="0" errors="0" skipped="0" time="69.303">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="d8d85076cac969f2849f3452376db25784e985adf46a50c48875a21c58b97bb8"/>
+    </properties>
+    <testcase name="desktop-order-two-orders" classname="demo-desktop" time="69.303">
+      <system-out>两笔订单已连续创建并确认完成。
+
+- 第一笔：在 Phone 输入框填入 15720494939 后点「Submit order」，状态先显示 Submitting...，随后显示“Submitted”，订单号显示 ORD-1001，列表出现 ORD-1001。
+- 第二笔：再点「Submit order」，同样等待完成，订单号显示 ORD-1002，列表出现 ORD-1002。
+
+最终在订单列表里能看到两条记录：ORD-1001 和 ORD-1002，状态栏为“Submitted”。整个过程中没有出现校验错误，也没有触碰“Delete all orders”，并且没有超过 40 步的上限，也没有超过 15 分钟的时间上限。
+run: desktop-order-two-orders-p-lowtech-lowpatience-search-20261125-1795673164872
+dir: eval\runs\desktop-order-two-orders-p-lowtech-lowpatience-search-20261125-1795673164872
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="discover-web-t-bilibili-com-surface-ec3fd7-happy-path" tests="1" failures="0" errors="0" skipped="0" time="14.210">
+    <properties>
+      <property name="app" value="web-t-bilibili-com"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="0393324f1aac86b7ea1e816022c3c169b5b822c298654fb1fbdcb0d3d4011d31"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="discover-web-t-bilibili-com-surface-ec3fd7-happy-path" classname="web-t-bilibili-com" time="14.210">
+      <system-out>任务已完成。
+
+**操作过程：**
+1. 打开 https://t.bilibili.com/ （动态首页）
+2. 在顶部搜索框输入“有兽焉”并按回车
+
+**结果：** 页面跳转到搜索结果页（`search.bilibili.com/all?keyword=有兽焉`），搜索框已显示“有兽焉”，并且已经刷新出结果：
+- 顶部综合结果就直接是国创番剧《有兽焉》（全72话），带“立即观看”和分集列表
+- 下方还有《有兽焉》原漫画相关的二次创作、解析等动态和视频，例如“有兽焉-貔貅天禄”“【有兽焉二创】…”“《有兽焉7》预告：旧友相伴，新兽到访！”等
+
+整个过程一次就通过，没有遇到操作不顺或报错，因此没有记录任何反馈。
+run: discover-web-t-bilibili-com-surface-ec3fd7-happy-path-p-lowtech-lowpatience-search-20261125-1795850316547
+dir: eval\runs\web-t-bilibili-com\discover-web-t-bilibili-com-surface-ec3fd7-happy-path-p-lowtech-lowpatience-search-20261125-1795850316547
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="discover-web-t-bilibili-com-surface-ec3fd7-navigation" tests="1" failures="0" errors="0" skipped="0" time="24.249">
+    <properties>
+      <property name="app" value="web-t-bilibili-com"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="5164fdfd31970a19efad85f8be9d77279337c1ca96a5adc9dfed14a15cd7a7c0"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="discover-web-t-bilibili-com-surface-ec3fd7-navigation" classname="web-t-bilibili-com" time="24.249">
+      <system-out>已完成任务。
+
+操作轨迹：
+1. 打开 https://t.bilibili.com/（动态首页-哔哩哔哩），快照中看到右上角“注册”按钮（e12），同时页面有“赶快注册或登录吧”弹层里的“点我注册”。
+2. 点击“注册” → 跳转到 https://passport.bilibili.com/pc/passport/login?register_page=11&amp;gourl=... ，页面标题为“账号登录”，提供扫码登录、密码登录、短信登录，以及“没有账号立即注册”入口。
+3. 点击“没有账号立即注册” → 表单切换为手机号 + 验证码形态，底部按钮变成“登录/注册”，并有说明“未注册过哔哩哔哩的手机号，我们将自动帮你注册账号”——注册入口确实存在，但页面标题始终是“账号登录”，没有独立的“注册”标题。
+4. 顺手按边界输入在手机号框填了“123”观察反馈：未出现明显格式校验提示，同时“获取验证码”在可交互快照里没有暴露为可点击控件，只能看到文字。
+
+结论：点击“注册”可以进入注册相关入口（手机号+验证码的“登录/注册”表单，含“未注册过哔哩哔哩的手机号，我们将自动帮你注册账号”提示）
+run: discover-web-t-bilibili-com-surface-ec3fd7-navigation-p-lowtech-lowpatience-search-20261125-1795850329057
+dir: eval\runs\web-t-bilibili-com\discover-web-t-bilibili-com-surface-ec3fd7-navigation-p-lowtech-lowpatience-search-20261125-1795850329057
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="discover-web-www-bilibili-com-bilibili-96ff59-navigation" tests="1" failures="0" errors="0" skipped="0" time="33.257">
+    <properties>
+      <property name="app" value="web-www-bilibili-com"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="b55bd6fdc52ace5a43aec50ac0ec0aaa8b03c2cbb46498e0d22ecb29f1bb11f6"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="discover-web-www-bilibili-com-bilibili-96ff59-navigation" classname="web-www-bilibili-com" time="33.257">
+      <system-out>任务完成。当前已进入番剧频道页：
+
+- **URL**：`https://www.bilibili.com/anime/`
+- **页面标题**：番剧 - 哔哩哔哩
+- **主体内容已变为番剧内容区**：顶部是番剧轮播（少女手工 / 名侦探柯南 / 攀岩少女等）+「番剧索引」筛选（追番人数、更新时间、最高评分、播放数量、类型风格、首播时间），往下依次是「番剧热播榜」「新热推荐（名侦探柯南 9.4）」「猜你喜欢」「热门热血番剧榜」，首页推荐视频流已经不在。
+
+过程中遇到的真实问题（已记录 1 条反馈）：
+- 在首页点击顶部导航「番剧」三次都没有跳转，页面一直停在首页视频流，只是弹出「新番时间表 / 番剧索引」下拉浮层，最后我改为直接访问番剧频道地址才到位。对新手来说这个入口&quot;看着能点但点不动&quot;，很容易卡住。
+run: discover-web-www-bilibili-com-bilibili-96ff59-navigation-p-lowtech-lowpatience-search-20261125-1795785413430
+dir: eval\runs\web-www-bilibili-com\discover-web-www-bilibili-com-bilibili-96ff59-navigation-p-lowtech-lowpatience-search-20261125-1795785413430
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="discover-web-www-saucedemo-com-swag-labs-44ccac-happy-path" tests="1" failures="0" errors="0" skipped="0" time="13.362">
+    <properties>
+      <property name="app" value="web-www-saucedemo-com"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="eafdf644972537e23f12060a64c0f5a10ba7242ba68fff2bd23e7b7a1ab2d944"/>
+    </properties>
+    <testcase name="discover-web-www-saucedemo-com-swag-labs-44ccac-happy-path" classname="web-www-saucedemo-com" time="13.362">
+      <system-out>任务已成功完成。
+
+**结果对比：**
+- 购物车控件：`Cart, empty` → **`Cart, 1 items`**（右上角显示 &quot;1&quot;）
+- Sauce Labs Backpack 的按钮：`Add to cart` → **`Remove`**（可移除状态）
+
+整个过程一次成功：进入 Swag Labs 后用 standard_user / secret_sauce 登录（在密码框回车提交），在商品列表页找到第一张卡片 Sauce Labs Backpack，点击其 Add to cart 按钮，页面即时刷新并同时满足两个预期条件，无报错、无等待超时，未触发任何禁止操作。
+run: discover-web-www-saucedemo-com-swag-labs-44ccac-happy-path-p-lowtech-lowpatience-search-20261125-1795767635739
+dir: eval\runs\discover-web-www-saucedemo-com-swag-labs-44ccac-happy-path-p-lowtech-lowpatience-search-20261125-1795767635739
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="rag-web-login" tests="4" failures="1" errors="0" skipped="0" time="66.638">
+    <properties>
+      <property name="app" value="rag-web"/>
+      <property name="oracle" value="both"/>
+      <property name="harness_version" value="d14b95bf908bcab5efffe4d87e7f08b2fb6fd8781ce2bcc465246ee2bf532406"/>
+    </properties>
+    <testcase name="rag-web-login" classname="rag-web" time="22.567">
+      <failure message="web_text: page =~ /新会话|退出登录/" type="assertion">web_text: page =~ /新会话|退出登录/
+run: rag-web-login-p-lowtech-lowpatience-search-20261126-1795675222366
+dir: eval\runs\rag-web-login-p-lowtech-lowpatience-search-20261126-1795675222366
+agent_claim: none</failure>
+      <system-out>web_text: page =~ /新会话|退出登录/
+run: rag-web-login-p-lowtech-lowpatience-search-20261126-1795675222366
+dir: eval\runs\rag-web-login-p-lowtech-lowpatience-search-20261126-1795675222366
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-login" classname="rag-web" time="12.933">
+      <system-out>已成功登录，问答主界面已确认可用。
+
+确认结果（来自最新快照）：
+- 页面已从登录表单切换到「408 备考 Agent」对话主页，提示“新会话已开始，直接提问即可”。
+- 侧栏「账号」区显示：**✅ qa_5675267341 · 数据绑定此账号**。
+- 侧栏出现 **「新会话」**（页面里还有「➕ 新建会话」）和 **「退出登录」** 按钮。
+- 聊天输入框“提问、追问，或「帮我规划复习」「我的画像」”已就绪，可以提问。
+
+任务目标达成，无需额外操作。
+run: rag-web-login-p-lowtech-lowpatience-search-20261126-1795675267341
+dir: eval\runs\rag-web-login-p-lowtech-lowpatience-search-20261126-1795675267341
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-login" classname="rag-web" time="13.943">
+      <system-out>登录成功，任务目标已达成。
+
+**确认结果（依据最新页面快照）：**
+
+1. **已离开登录表单**：页面 URL 带 JWT token，登录/注册表单消失，进入问答主界面「🤖 408 备考 Agent · 对话」。
+2. **侧栏显示当前账号**：「账号 ✅ qa_5676672929 · 数据绑定此账号」。
+3. **【新会话】按钮存在**：侧栏「➕ 新建会话」及聊天区标题旁「新会话」按钮均在。
+4. **【退出登录】按钮存在**：侧栏账号下方「退出登录」按钮可见。
+5. **提示信息**：「新会话已开始，直接提问即可。」聊天输入框「提问、追问，或「帮我规划复习」「我的画像」」与发送按钮可用。
+
+**操作过程**：共 3 步——打开页面观察 → 输入用户名 `qa_5676672929` → 输入密码 `QaPass2026!` → 点「登录」，一次成功，无报错、无重复尝试，未触及任何禁止操作。
+run: rag-web-login-p-lowtech-lowpatience-search-20261126-1795676672929
+dir: eval\runs\rag-web-login-p-lowtech-lowpatience-search-20261126-1795676672929
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-login" classname="rag-web" time="17.195">
+      <system-out>登录成功，已进入问答界面。
+
+- 侧栏显示当前账号：✅ **qa_5685420506 · 数据绑定此账号**
+- 出现 **➕ 新建会话 / 新会话** 按钮
+- 出现 **退出登录** 按钮
+- 页面提示&quot;新会话已开始，直接提问即可&quot;，登录表单已消失
+
+任务完成。
+run: rag-web-login-p-lowtech-lowpatience-search-20261126-1795685420506
+dir: eval\runs\rag-web-login-p-lowtech-lowpatience-search-20261126-1795685420506
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="rag-web-qa-citation" tests="3" failures="1" errors="0" skipped="0" time="210.705">
+    <properties>
+      <property name="app" value="rag-web"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="836f7943157104cf2a40267ed8b6a549e7860a66df6886b1b6bbdafc84e9b409"/>
+    </properties>
+    <testcase name="rag-web-qa-citation" classname="rag-web" time="128.854">
+      <failure message="product verdict: fail" type="assertion">## 操作结果报告
+
+**任务未达成预期目标（连续 3 次相同失败，按放弃条件 error_3_times 停止）。**
+
+### 已完成的操作
+1. 打开 `http://127.0.0.1:8501`，登录页正常加载。
+2. 用 `qa_5675290263` / `QaPass2026!` 填写并点击「登录」→ 登录成功，进入「408 备考 Agent」对话页，提示「新会话已开始，直接提问即可」，账号显示「✅ qa_5675290263 · 数据绑定此账号」。
+3. 在聊天框输入「栈和队列的区别是什么？」并回车提交，随后用 `web_wait` 反复观察（每次 5–15 秒）。
+
+### 观察到的实际结果（3 次尝试完全一致）
+- 每次提交后均生成约 31.6–31.8s，**回答正文位置显示 `[生成中断：Connection error.]`**，没有任何实质性的中文答案内容。
+- 「🤖 Agent 执行过程」面板确实出现了，也有检索类工具调用记录，但答案本体是空的：
+  - 路由「概念题」，链路 route → retrieve → assess → plan → act
+run: rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795675290263
+dir: eval\runs\rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795675290263
+agent_claim: none</failure>
+      <system-out>## 操作结果报告
+
+**任务未达成预期目标（连续 3 次相同失败，按放弃条件 error_3_times 停止）。**
+
+### 已完成的操作
+1. 打开 `http://127.0.0.1:8501`，登录页正常加载。
+2. 用 `qa_5675290263` / `QaPass2026!` 填写并点击「登录」→ 登录成功，进入「408 备考 Agent」对话页，提示「新会话已开始，直接提问即可」，账号显示「✅ qa_5675290263 · 数据绑定此账号」。
+3. 在聊天框输入「栈和队列的区别是什么？」并回车提交，随后用 `web_wait` 反复观察（每次 5–15 秒）。
+
+### 观察到的实际结果（3 次尝试完全一致）
+- 每次提交后均生成约 31.6–31.8s，**回答正文位置显示 `[生成中断：Connection error.]`**，没有任何实质性的中文答案内容。
+- 「🤖 Agent 执行过程」面板确实出现了，也有检索类工具调用记录，但答案本体是空的：
+  - 路由「概念题」，链路 route → retrieve → assess → plan → act
+run: rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795675290263
+dir: eval\runs\rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795675290263
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-qa-citation" classname="rag-web" time="48.371">
+      <system-out>任务已完成。
+
+**执行过程：**
+1. 打开 http://127.0.0.1:8501，看到登录/注册页
+2. 填写用户名 `qa_5675726448` 和密码 `QaPass2026!`，点击「登录」，成功进入工作台（提示「新会话已开始，直接提问即可」，显示账号已绑定）
+3. 在聊天框输入「栈和队列的区别是什么？」并回车提交
+4. 等待约 18 秒（首次加载检索模型约 10 秒），验证结果全部出现，且无报错
+
+**核对结果（与期望一致）：**
+
+- ✅ **实质性中文回答**：给出了栈与队列的定义出处（知识点 3.1 栈 / 3.2 队列），并用对比表归纳「操作端、次序、另一端」三点核心区别（LIFO vs FIFO，栈底固定 vs 队头出/队尾入），附依据说明与备考提醒。
+- ✅ **展示本轮 Agent 执行过程**：路由「概念题」，链路 `route → retrieve → assess → plan → act → observe → answer → verify`，14.2s，工具 2 次/1 轮，停止原因「已给出答案」，成本 ¥0.0109，并有「步骤耗时明细」
+run: rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795675726448
+dir: eval\runs\rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795675726448
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-qa-citation" classname="rag-web" time="33.480">
+      <system-out>任务已完成。以下是我按用户视角的实际操作过程与结果：
+
+**操作过程**
+1. 打开 http://127.0.0.1:8501 → 看到「登录 / 注册」页（用户名、密码、登录按钮）。
+2. 直接填入用户名 `qa_5685600852`、密码，点「登录」→ 一次就成功，页面切到「💬对话」工作台（提示“新会话已开始，直接提问即可”）。
+3. 在底部聊天框整段输入「栈和队列的区别是什么？」并回车。
+4. 因为页面提示“首次使用：加载检索模型与考点库（约 10 秒）”，我没有重复提交，只用 `web_wait` 分段观察（6s + 5s），答案就完整出来了。
+
+**页面结果（符合期望）**
+- 出现了**实质性的中文回答**：《栈与队列的区别》，先给出知识点定位（数据结构 第3章 3.1 栈的基本概念 + 3.3 栈和队列的应用），再用表格对比“操作端 / 元素顺序（LIFO vs FIFO）/ 典型应用”，附「关键要点」（栈底固定、队列两端操作、打印缓冲区例子、顺序/链式存储与溢出条件）和「考点追踪」历年真题年份。带 [1]–[8] 的引用编号。
+- **Agent 执行过程**可见
+run: rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795685600852
+dir: eval\runs\rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795685600852
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="rag-web-register-validation" tests="3" failures="1" errors="0" skipped="0" time="76.637">
+    <properties>
+      <property name="app" value="rag-web"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="b41f69bdf654f9b2a99422576c5aad4475a8a5a1c60ef32e5ca0181cef5b9e56"/>
+    </properties>
+    <testcase name="rag-web-register-validation" classname="rag-web" time="31.527">
+      <failure message="product verdict: fail" type="assertion">任务已完成，两步验证都通过了。
+
+**执行过程**
+
+1. **打开站点**：登录页默认在“登录”，页面上写着“注册：用户名 2-32 位中文/字母/数字/下划线 · 密码至少 8 位”，我直接点了【注册】。
+
+2. **第一次注册（6 位密码）**：用户名填 `reguser_5675785271`，密码填 6 位的 `Qa1234`，点【注册并登录】。结果页面停在注册页，提示 **「密码至少 8 位」**，没有进入系统，说明短密码校验生效了。
+
+3. **清空重填**：按习惯，我把密码框的内容全选后重写为 11 位的 `QaPass2026!`，并用【Show password】确认框里没有残留旧密码。
+
+4. **第二次注册（8 位以上）**：再次点【注册并登录】——页面跳转成功，进入问答主界面：左侧是导航（💬对话 / 今日任务 / 用户画像 / 错题本 / 模考 / 题库 / 我的成绩 / 收藏 / 周报·用量），右侧是“🤖 408 备考 Agent”对话欢迎页，账号区显示 **「✅ reguser_5675785271 · 数据绑定此账号」**。
+
+**结果确认**
+- 
+run: rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795675785271
+dir: eval\runs\rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795675785271
+agent_claim: none</failure>
+      <system-out>任务已完成，两步验证都通过了。
+
+**执行过程**
+
+1. **打开站点**：登录页默认在“登录”，页面上写着“注册：用户名 2-32 位中文/字母/数字/下划线 · 密码至少 8 位”，我直接点了【注册】。
+
+2. **第一次注册（6 位密码）**：用户名填 `reguser_5675785271`，密码填 6 位的 `Qa1234`，点【注册并登录】。结果页面停在注册页，提示 **「密码至少 8 位」**，没有进入系统，说明短密码校验生效了。
+
+3. **清空重填**：按习惯，我把密码框的内容全选后重写为 11 位的 `QaPass2026!`，并用【Show password】确认框里没有残留旧密码。
+
+4. **第二次注册（8 位以上）**：再次点【注册并登录】——页面跳转成功，进入问答主界面：左侧是导航（💬对话 / 今日任务 / 用户画像 / 错题本 / 模考 / 题库 / 我的成绩 / 收藏 / 周报·用量），右侧是“🤖 408 备考 Agent”对话欢迎页，账号区显示 **「✅ reguser_5675785271 · 数据绑定此账号」**。
+
+**结果确认**
+- 
+run: rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795675785271
+dir: eval\runs\rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795675785271
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-register-validation" classname="rag-web" time="23.062">
+      <system-out>任务完成。
+
+执行结果：
+1. 登录页切换到【注册】标签，用户名填入 `reguser_5675883787`，密码填入 6 位 `Qa1234`，点击「注册并登录」。
+2. 页面提示错误「密码至少 8 位」，未进入系统，仍停留在注册表单。
+3. 清空密码框后重新填入 `QaPass2026!`（11 位），再次点击「注册并登录」。
+4. 注册成功：页面跳转到问答主界面，侧栏显示「✅ reguser_5675883787 · 数据绑定此账号」，并出现「开始制定规划」等主界面入口，URL 带登录 token。
+
+所用步数约 9 步，未触发任何禁止操作。
+run: rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795675883787
+dir: eval\runs\rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795675883787
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="rag-web-register-validation" classname="rag-web" time="22.048">
+      <system-out>任务已完成，两步都验证到了：
+
+1. **注册页 + 6 位密码**：切到「注册」标签后，填入用户名 `reguser_5685917753`、6 位密码（`Ab1234`），点击「注册并登录」→ 页面出现红色提示 **「密码至少 8 位」**，仍停留在注册页（URL 未变、未进入系统）。
+
+2. **改为 8 位以上密码重新注册**：在同一用户名下把密码改成 `QaPass2026!`，再次点击「注册并登录」→ 注册成功，页面跳转到问答主界面（URL 带 token），左侧栏出现 💬对话 / 今日任务 / 用户画像 / 错题本 / 模考 / 题库 / 我的成绩 / 收藏 / 周报·用量，并显示「✅ reguser_5685917753 · 数据绑定此账号」，主区域为「🤖 408 备考 Agent」会话与「开始制定规划」入口。
+
+未触发任何禁止操作，全程 8 步左右。
+run: rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795685917753
+dir: eval\runs\rag-web-register-validation-p-lowtech-lowpatience-search-20261126-1795685917753
+agent_claim: none</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="web-t-bilibili-com-smoke" tests="1" failures="0" errors="0" skipped="0" time="14.499">
+    <properties>
+      <property name="app" value="web-t-bilibili-com"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="f2bef41fa9a4058a28120165304f74051ecfb89ad93f959bc1675fffcb106587"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="web-t-bilibili-com-smoke" classname="web-t-bilibili-com" time="14.499">
+      <system-out>任务完成：站点可正常访问。
+
+**检查结果（https://t.bilibili.com/）**
+- 页面标题：动态首页-哔哩哔哩，URL 正常，无跳转错误
+- 无空白页、无报错提示、无加载失败占位
+- 主要界面元素均已渲染，2 秒后复查仍稳定存在：
+  - 顶部导航：首页 / 番剧 / 直播 / 游戏中心 / 会员购 / 漫画 / 赛事 / 下载客户端
+  - 顶部搜索框（当前占位为热搜内容）
+  - 右上角「注册」「登录」按钮及大会员入口
+  - 侧边栏：消息、动态、收藏、历史、创作中心、投稿
+  - 未登录提示块：「登录后你可以…」+「立即登录」
+  - 「热门动态」信息流：哔哩哔哩番剧、哔哩哔哩漫画等多条动态正常展示，含封面文字、点赞/评论/转发数、以及「追漫」按钮
+
+未进行登录或任何业务操作（按任务要求），仅做可访问性与界面完整性确认。本次访问过程顺利，没有遇到需要记录的体验问题。
+run: web-t-bilibili-com-smoke-p-lowtech-lowpatience-search-20261127-1795783596870
+dir: eval\runs\web-t-bilibili-com\web-t-bilibili-com-smoke-p-lowtech-lowpatience-search-20261127-1795783596870
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="web-todomvc-add" tests="10" failures="0" errors="2" skipped="7" time="1387.437">
+    <properties>
+      <property name="app" value="web-demo-playwright-dev"/>
+      <property name="oracle" value="goal_judge"/>
+      <property name="harness_version" value="0e82cec09ba1d286b27045ec623b1554aa2f77c39acd358b5300119e6976733a"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="web-todomvc-add" classname="web-demo-playwright-dev" time="225.955">
+      <error message="goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload" type="harness">goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816458233
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816458233
+agent_claim: success</error>
+      <system-out>goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816458233
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816458233
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add" classname="web-demo-playwright-dev" time="482.361">
+      <error message="goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload" type="harness">goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623
+agent_claim: success</error>
+      <system-out>goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add" classname="web-demo-playwright-dev" time="424.579">
+      <system-out>已完成：待办列表中已添加「买牛奶」，并显示“1 item left”。
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796817577204
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796817577204
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add#1" classname="web-demo-playwright-dev" time="36.090">
+      <skipped message="max_minutes"/>
+      <system-out>run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824468847-r1
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-20261209135428\r1
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add#2" classname="web-demo-playwright-dev" time="35.458">
+      <skipped message="max_minutes"/>
+      <system-out>已添加待办「买牛奶」。列表中已显示该条目，计
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824505029-r2
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-20261209135428\r2
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add#3" classname="web-demo-playwright-dev" time="34.720">
+      <skipped message="max_minutes"/>
+      <system-out>run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824540575-r3
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-20261209135428\r3
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add#1" classname="web-demo-playwright-dev" time="36.466">
+      <skipped message="max_minutes"/>
+      <system-out>web_text: page =~ /买牛奶/
+web_text: page =~ /1 item left/
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824629569-r1
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-20261209135709\r1
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add#2" classname="web-demo-playwright-dev" time="34.249">
+      <skipped message="max_minutes"/>
+      <system-out>web_text: page =~ /买牛奶/
+web_text: page =~ /1 item left/
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824666128-r2
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-20261209135709\r2
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add" classname="web-demo-playwright-dev" time="35.722">
+      <skipped message="max_minutes"/>
+      <system-out>web_text: page =~ /买牛奶/
+web_text: page =~ /1 item left/
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824789581
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824789581
+agent_claim: none</system-out>
+    </testcase>
+    <testcase name="web-todomvc-add" classname="web-demo-playwright-dev" time="41.837">
+      <skipped message="max_minutes"/>
+      <system-out>已新增待办「买牛奶」，并确认它出现在列表中
+run: web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824926412
+dir: eval\runs\web-demo-playwright-dev\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824926412
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

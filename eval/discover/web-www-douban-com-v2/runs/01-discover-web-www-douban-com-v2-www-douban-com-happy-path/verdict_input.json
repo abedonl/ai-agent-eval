@@ -1,0 +1,14 @@
+{
+  "oracle": "goal_judge",
+  "hardOk": true,
+  "timedOut": false,
+  "finalText": "已在豆瓣搜索框填写“q”并提交，当前页面为 `https://www.douban.com/search?q=q`。页面显示搜索分类导航，但未出现具体结果或明确的无结果提示。",
+  "loginWall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-bilibili-550dca-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在首页搜索框输入“罗小黑战记”并回车，期望跳转到搜索结果页，首屏结果中出现《罗小黑战记》相关的视频条目
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - bilibili-550dca

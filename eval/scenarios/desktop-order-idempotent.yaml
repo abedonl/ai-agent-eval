@@ -1,0 +1,44 @@
+version: 1
+scenarios:
+  # F3：校验期内重复提交只能产生一条订单（幂等）。
+  - id: desktop-order-idempotent
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.idempotent]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "填写给定手机号后，连续点击 Submit order 按钮两次，制造重复提交。关键执行要求：用 computer_click 点击按钮时，target 直接填按钮名称字符串 getByRole('button', { name: 'Submit order' })（而不是快照里的 e/ref），这样点击不受 ref 失效影响。两次点击之间不要读取窗口、不要等待、不要观察，直接发第二次点击。两次都发出后再读取窗口确认订单数量。这个场景的目的是检验重复提交是否会产生两条订单；如实报告你观察到的结果，不要为了符合预期而跳过第二次点击。"
+    action_mode: physical
+    timing_hypothesis:
+      defect: duplicate_submit
+      mechanism: "提交后按钮未禁用、无幂等键：校验期内的第二次点击会再次创建订单"
+      required_intervals_ms: [0, 4000]
+      expected_signals: [backend_attempts_gt_1]
+      pacing_profiles: [human_low_patience, fast]
+      signal_capture:
+        mode: event_stream
+        source: backend_attempts
+        poll_interval_ms: 50
+        burst_ms: 2000
+      require_backend_non_idempotent: true
+      expected_trigger_arm: fast
+      alignment_arm: fast
+      alignment_source: inter_click
+      trigger_metric: duplicate_submits
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+        eq: 1
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [phase2, functional, idempotency]

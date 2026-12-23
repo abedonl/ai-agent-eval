@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p8
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「📝 模考」页把科目选为「操作系统」、题量选为「定制卷（只出我的错题 +
+      弱点考点）」，点击「生成试卷」，期望成功生成一套操作系统试卷并进入作答，同时「📄 历史试卷」列表中新增这条未交卷记录。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 📝 模考
+      - 页面出现试卷题目与作答入口；历史试卷区不再显示「还没有生成过试卷」，新增记录状态为可继续作答。

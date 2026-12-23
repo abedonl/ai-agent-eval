@@ -1,0 +1,53 @@
+{
+  "goal": "在豆瓣读书的搜索框输入书名「某种物质的爱」，点击「搜索」，检查按书名检索的结果。 判定要点：加载完成后出现与「某种物质的爱」相关的图书条目，或出现明确的无结果或空态提示。",
+  "app": {
+    "id": "web-www-douban-com-v4",
+    "kind": "web",
+    "url": "https://www.douban.com/",
+    "api_base_url": "https://www.douban.com",
+    "feature": "discover",
+    "action_mode": "physical",
+    "admission_target": "hybrid",
+    "validation_delay_ms": 0,
+    "managed_env": false,
+    "fixtures": {
+      "reset": [],
+      "seed": [],
+      "teardown": []
+    },
+    "app_env": {},
+    "api_env": {},
+    "ui_labels": {},
+    "expect": []
+  },
+  "page": {
+    "url": "https://search.douban.com/book/subject_search?search_text=%E6%9F%90%E7%A7%8D%E7%89%A9%E8%B4%A8%E7%9A%84%E7%88%B1&cat=1001",
+    "title": "某种物质的爱 - 读书 - 豆瓣搜索",
+    "text": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n正在搜索...\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司 关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+    "alerts": [],
+    "observed_alerts": []
+  },
+  "agentFinalText": "搜索已提交，关键词为「某种物质的爱」。页面连续等待约 9 秒后仍停留在“正在搜索...”，未出现图书结果，也未显示明确的无结果提示。",
+  "observed_changes": [
+    {
+      "step": 1,
+      "action": "访问 https://book.douban.com/",
+      "url_before": "https://book.douban.com/",
+      "url_after": "https://book.douban.com/",
+      "title_after": "豆瓣读书",
+      "text_before": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n新书速递\n全部 文学 小说 历史文化 社会纪实 科学新知 艺术设计 商业经管 绘本漫画\n更多»\n某种物质的爱\n[韩] 千先兰\n某种物质的爱\n\n[韩] 千先兰 / 2026-12 / 广西师范大学出版社\n\n我爱的人，决定了我的性别？ 好莱坞与国际出版巨头同时看中，“韩国文学之未来”千先兰短篇代表作简中首版。 首刷限定“星球之雨”圆点贴💧 —————————————————————————— 【内容简介】 YES24科幻榜连续霸榜50周，一种接近体温的书写。 我们终其一生，都像彼此的外星人， 在无法互译的世界里，小心交换情感。 “阅读千",
+      "text_after": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n新书速递\n全部 文学 小说 历史文化 社会纪实 科学新知 艺术设计 商业经管 绘本漫画\n更多»\n某种物质的爱\n[韩] 千先兰\n某种物质的爱\n\n[韩] 千先兰 / 2026-12 / 广西师范大学出版社\n\n我爱的人，决定了我的性别？ 好莱坞与国际出版巨头同时看中，“韩国文学之未来”千先兰短篇代表作简中首版。 首刷限定“星球之雨”圆点贴💧 —————————————————————————— 【内容简介】 YES24科幻榜连续霸榜50周，一种接近体温的书写。 我们终其一生，都像彼此的外星人， 在无法互译的世界里，小心交换情感。 “阅读千",
+      "alerts": []
+    },
+    {
+      "step": 2,
+      "action": "textbox「书名、作者、ISBN」",
+      "url_before": "https://book.douban.com/",
+      "url_after": "https://search.douban.com/book/subject_search?search_text=%E6%9F%90%E7%A7%8D%E7%89%A9%E8%B4%A8%E7%9A%84%E7%88%B1&cat=1001",
+      "title_after": "某种物质的爱 - 读书 - 豆瓣搜索",
+      "text_before": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n新书速递\n全部 文学 小说 历史文化 社会纪实 科学新知 艺术设计 商业经管 绘本漫画\n更多»\n某种物质的爱\n[韩] 千先兰\n某种物质的爱\n\n[韩] 千先兰 / 2026-12 / 广西师范大学出版社\n\n我爱的人，决定了我的性别？ 好莱坞与国际出版巨头同时看中，“韩国文学之未来”千先兰短篇代表作简中首版。 首刷限定“星球之雨”圆点贴💧 —————————————————————————— 【内容简介】 YES24科幻榜连续霸榜50周，一种接近体温的书写。 我们终其一生，都像彼此的外星人， 在无法互译的世界里，小心交换情感。 “阅读千",
+      "text_after": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n正在搜索...\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司 关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+      "alerts": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-surface-b10da7-search
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在热门页搜索框输入“末日”并回车，期望结果页出现《末日来临…》相关热门视频条目
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - search
+      - surface-b10da7

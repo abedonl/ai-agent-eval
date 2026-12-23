@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-bilibili-9f9afc-search
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在入口页的搜索框中输入“罗小黑”并按回车，期望跳转到搜索结果页，结果列表出现“罗小黑”相关视频。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - search
+      - bilibili-9f9afc

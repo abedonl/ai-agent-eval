@@ -1,0 +1,44 @@
+version: 1
+scenarios:
+  # 幂等契约：同一手机号、同一请求连发两次，只能产生一条订单。
+  # 跑在 demo-desktop-idempotent 上（DEMO_IDEMPOTENT=1）；健康构建 demo-desktop 没有去重，
+  # 这条用例在那里会真实失败——这正是它的价值：它区分"实现了幂等"与"看起来实现了"。
+  - id: api-demo-idempotent
+    app: demo-desktop-idempotent
+    feature: order.api.idempotent
+    requirements: [REQ-order.api-idempotent]
+    platform: desktop
+    mode: api
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261207
+    goal: "校验重复提交的幂等契约：同一手机号连发两次，返回同一订单号，且订单总数只增加一条"
+    action_mode: physical
+    oracle: hard
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    api:
+      - id: create-order-twice
+        request:
+          method: POST
+          url: /api/orders
+          body:
+            phone: "{phone}"
+        expect:
+          status: 201
+          schema:
+            type: object
+            required: [order_no, phone]
+            properties:
+              order_no: { type: string }
+              phone: { type: string }
+        idempotency:
+          expect_status: [200, 201]
+          same_paths: ["$.order_no", "$.phone"]
+          count:
+            method: GET
+            url: /api/orders
+            json_path: $.total
+            delta: 1
+    tags: [api, contract, idempotency, demo]

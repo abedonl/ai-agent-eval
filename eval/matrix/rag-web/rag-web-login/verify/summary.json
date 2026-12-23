@@ -1,0 +1,54 @@
+{
+  "matrix_id": "verify",
+  "app_id": "rag-web",
+  "scenario_id": "rag-web-login",
+  "persona_id": "p1",
+  "repeat": 1,
+  "seed_override": null,
+  "started_at": "2026-11-29T15:39:54.740Z",
+  "duration_ms": 3000,
+  "cells": [
+    {
+      "browser": "chromium",
+      "viewport": "1440x1000",
+      "width": 1440,
+      "height": 1000,
+      "runs": 1,
+      "achieved": 1,
+      "achieved_rate": 1,
+      "outcomes": {
+        "achieved": 1
+      },
+      "valid_runs": 1,
+      "duration_p50_ms": 2000,
+      "environment_errors": 0,
+      "run_ids": [
+        "a"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "viewport": "900x700",
+      "width": 900,
+      "height": 700,
+      "runs": 1,
+      "achieved": 0,
+      "achieved_rate": 0,
+      "outcomes": {
+        "false_success": 1
+      },
+      "valid_runs": 1,
+      "duration_p50_ms": 2200,
+      "environment_errors": 0,
+      "run_ids": [
+        "b"
+      ]
+    }
+  ],
+  "achieved_rate_spread": 1,
+  "divergent_cells": [
+    "chromium@900x700"
+  ],
+  "summary_file": "x",
+  "report_file": "x"
+}

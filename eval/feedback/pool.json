@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-09T16:32:10.185Z",
+  "stats": {
+    "records": 20,
+    "groups": 20,
+    "friction": 20,
+    "feature": 0,
+    "blocker": 2,
+    "major": 15,
+    "minor": 3,
+    "runs": 19,
+    "apps": 6
+  },
+  "groups": [
+    {
+      "key": "FB-92a9158750",
+      "kind": "friction",
+      "severity": "blocker",
+      "summary": "首页搜索框输入关键词后回车没有任何反应，无法提交搜索",
+      "occurrences": 1,
+      "apps": [
+        "web-www-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-www-bilibili-com-www-bilibili-com-happy-path"
+      ],
+      "run_ids": [
+        "discover-web-www-bilibili-com-www-bilibili-com-happy-path-p-lowtech-lowpatience-search-20261125-1796220295374"
+      ],
+      "details": [
+        "在 www.bilibili.com 首页顶部搜索框写入「罗小黑」后按回车，输入框下方只弹出搜索建议下拉（罗小黑战记/罗小黑战记2…），点击建议项也只是把文字回填进输入框（变成「罗小黑战记」），页面始终停在首页没有任何跳转或加载提示；连续按了 3 次以上回车仍然无效，也找不到明显可点的“搜索”按钮。"
+      ],
+      "suggestions": [
+        "回车或点击放大镜图标应直接跳到搜索结果页；搜索按钮建议做成显眼的图标按钮，提交时给出“正在搜索”的响应反馈。"
+      ],
+      "where": [
+        "首页顶部搜索框"
+      ],
+      "first_seen": "2026-12-02T14:05:58.255Z",
+      "last_seen": "2026-12-02T14:05:58.255Z"
+    },
+    {
+      "key": "FB-69e7c5d348",
+      "kind": "friction",
+      "severity": "blocker",
+      "summary": "点“投币”被要求登录，登录又被图形验证码卡死",
+      "occurrences": 1,
+      "apps": [
+        "web-www-bilibili-com"
+      ],
+      "scenarios": [
+        "case-mx1yfztn"
+      ],
+      "run_ids": [
+        "case-mx1yfztn-p-lowtech-lowpatience-search-20261129-1795963748232"
+      ],
+      "details": [
+        "在FX戰士久留美 01 4K视频页想投币，点“投币”弹出登录框；输入账号3356995218和密码后点登录，直接弹出“请在下图依次点击”的图形验证码，图片文字根本看不清也没法点对，验证码框还挡住了密码框，重试也无法完成登录。"
+      ],
+      "suggestions": [
+        "投币这类轻量互动不强制复杂验证码，或提供可用的快捷登录/一键体验账号，验证码图片清晰可读并能刷新重试。"
+      ],
+      "where": [
+        "视频页 - 投币 / 登录弹窗 - 图形验证码"
+      ],
+      "first_seen": "2026-11-29T14:51:31.308Z",
+      "last_seen": "2026-11-29T14:51:31.308Z"
+    },
+    {
+      "key": "FB-6a1eaefaaa",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "点 Submit order 后等待约 16 秒才出现结果，只有一行 \"Submitting...\" 没有进度提示",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-debounce"
+      ],
+      "run_ids": [
+        "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1796658679504"
+      ],
+      "details": [
+        "在 Demo Order 窗口填好手机号 152****2911 后点击 Submit order，按钮变灰、状态行显示 \"Submitting...\"，之后十几秒界面完全不动，我一度以为卡死、差点重复点击。"
+      ],
+      "suggestions": [
+        "提交期间显示进度或禁用按钮并说明“正在提交，请稍候”，几秒内给出成功提示（含订单号）。"
+      ],
+      "where": [
+        "Demo Order / Submit order 按钮与状态行"
+      ],
+      "first_seen": "2026-12-07T15:51:49.817Z",
+      "last_seen": "2026-12-07T15:51:49.817Z"
+    },
+    {
+      "key": "FB-257b5c6740",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "手机号提交失败时只提示“输入有误”，不知道错在哪里",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-invalid-phone"
+      ],
+      "run_ids": [
+        "desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1796658425273"
+      ],
+      "details": [
+        "我在手机号输入框填写 12345 后点击 Submit order，界面从“Submitting...”变为“输入有误”，订单列表仍为空，但没有说明手机号格式或具体错误原因。"
+      ],
+      "suggestions": [
+        "提示具体校验原因，例如“手机号格式不正确，请输入 11 位手机号”，并标出对应输入框。"
+      ],
+      "where": [
+        "Demo Order 手机号输入与提交状态栏"
+      ],
+      "first_seen": "2026-12-07T15:47:21.702Z",
+      "last_seen": "2026-12-07T15:47:21.702Z"
+    },
+    {
+      "key": "FB-50c08fc31f",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "非法手机号 12345 提交被直接接受，没有校验也没有错误提示",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop-accept-invalid"
+      ],
+      "scenarios": [
+        "desktop-order-invalid-phone"
+      ],
+      "run_ids": [
+        "desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1796658312851"
+      ],
+      "details": [
+        "只是提交手机号 12345 就让订单直接生成了：状态栏先显示 Submitting...，随后显示 Submitted，订单号自动变成 ORD-1001，列表里新增 ORD-1001；我重新清空并输入 12345 再提交一次，又生成了 ORD-1002，两次都没有任何“手机号无效”的提示。"
+      ],
+      "suggestions": [
+        "提交时校验手机号格式/长度（如必须 11 位），无效时在状态栏用红色明确提示错误原因，并且不生成订单、列表保持不变。"
+      ],
+      "where": [
+        "Demo Order - Phone / Submit order / 状态栏"
+      ],
+      "first_seen": "2026-12-07T15:47:01.240Z",
+      "last_seen": "2026-12-07T15:47:01.240Z"
+    },
+    {
+      "key": "FB-d4ace447ce",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "已填的手机号改起来很费劲：整段替换变成追加，Ctrl+A 无反应，也没有清空按钮",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-debounce"
+      ],
+      "run_ids": [
+        "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1796658226077"
+      ],
+      "details": [
+        "提交成功后我想把手机号改回正确值再试一次，发现「Phone」框里原有内容删不掉：用整段替换的方式写入时新内容直接追加在原值后面（变成 1529032291112345），Ctrl+A 也没有任何全选效果，按 Delete 也毫无变化，界面上也没有清空按钮。只能靠反复退格一个个删。"
+      ],
+      "suggestions": [
+        "支持选中全部后覆盖输入，或在输入框右侧加一个「清空」小按钮，并在提交成功后自动清空手机号。"
+      ],
+      "where": [
+        "Demo Order 主窗口 / Phone 输入框"
+      ],
+      "first_seen": "2026-12-07T15:45:08.026Z",
+      "last_seen": "2026-12-07T15:45:08.026Z"
+    },
+    {
+      "key": "FB-b97f85bcc3",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "「Order no」输入框看似可填，实际输入不进去，也没有任何提示",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-debounce"
+      ],
+      "run_ids": [
+        "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1796658226077"
+      ],
+      "details": [
+        "在 Demo Order 窗口新建订单时，表单里有 Phone、Order no 两个输入框和 Submit order 按钮。我先把手机号填好，然后尝试在「Order no」里输入订单号（含字母和纯数字都试了），输入框有焦点光标但字符一个也进不去，界面也没有说明这个字段是只读或提交后自动生成。直到点了 Submit order，状态变成 Submitted 后，Order no 才自动出现 ORD-1001。"
+      ],
+      "suggestions": [
+        "把 Order no 做成只读/灰色并标注「提交后自动生成」，或者允许手动填写并在下方给一句说明。"
+      ],
+      "where": [
+        "Demo Order 主窗口 / Order no 输入框"
+      ],
+      "first_seen": "2026-12-07T15:44:25.443Z",
+      "last_seen": "2026-12-07T15:44:25.443Z"
+    },
+    {
+      "key": "FB-f460525fb2",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "在手机号输入框整段输入时字符大量丢失，只能一个字一个字敲",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop-debounce"
+      ],
+      "scenarios": [
+        "desktop-order-debounce"
+      ],
+      "run_ids": [
+        "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1796658170397"
+      ],
+      "details": [
+        "在 Demo Order 窗口向 Phone 输入框填写 152****2911：用一次整段输入只会落下第一个字符（先变成“1”，再试变成“111”），界面没有任何提示。用 Ctrl+A 后 Delete 也清不掉，最后只能用退格逐位清空、再逐位按键才填对。"
+      ],
+      "suggestions": [
+        "输入框应稳定接收整段文本（含粘贴），清空/全选要有效，并且在输入被过滤或截断时给出可见提示。"
+      ],
+      "where": [
+        "Demo Order 窗口 - Phone input"
+      ],
+      "first_seen": "2026-12-07T15:43:43.572Z",
+      "last_seen": "2026-12-07T15:43:43.572Z"
+    },
+    {
+      "key": "FB-6d37cf6e35",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "同一手机号连点两次提交就生成了两条订单，没有任何防重复或提示",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-idempotent"
+      ],
+      "run_ids": [
+        "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1796658029526"
+      ],
+      "details": [
+        "在 Demo Order 界面填入手机号 152****2911 后连点两次「Submit order」，首次显示「Submitting...」，第二次点击后直接生成 ORD-1001 和 ORD-1002 两条相同手机号的订单，只在状态里显示「Submitted」，没有任何「该号码已有订单」之类的提醒，用户很容易误操作重复下单。"
+      ],
+      "suggestions": [
+        "提交时对同一手机号近期订单做去重或二次确认，例如提示「该手机号已有订单 ORD-1001，是否继续提交？」"
+      ],
+      "where": [
+        "Demo Order 主界面 / Submit order 按钮"
+      ],
+      "first_seen": "2026-12-07T15:40:49.032Z",
+      "last_seen": "2026-12-07T15:40:49.032Z"
+    },
+    {
+      "key": "FB-edf3775a8d",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "搜索框为空时回车/点搜索没有“请输入关键词”提示，首页还直接用占位热词去搜了",
+      "occurrences": 1,
+      "apps": [
+        "web-www-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-www-bilibili-com-www-bilibili-com-validation"
+      ],
+      "run_ids": [
+        "discover-web-www-bilibili-com-www-bilibili-com-validation-p-lowtech-lowpatience-search-20261125-1796220373639"
+      ],
+      "details": [
+        "在 bilibili 首页顶部搜索框什么都没输入，直接按回车，页面跳到了 search.bilibili.com/all?keyword=李大霄 —— 那只是我点输入框时出现的灰色占位/热搜词，却当成我输入的关键词生成了整页结果。之后在搜索结果页把输入框清空再按回车、再点“搜索”按钮，页面完全没反应，也没有任何“请输入关键词”的提示，只能看到上一轮旧结果。"
+      ],
+      "suggestions": [
+        "空关键词提交时给出明确提示（如输入框下方红字“请输入关键词”）并停留在首页，不要把占位热词当作搜索词；点“搜索”也要有反馈。"
+      ],
+      "where": [
+        "首页顶部搜索框 / 搜索结果页搜索框"
+      ],
+      "first_seen": "2026-12-02T14:12:01.346Z",
+      "last_seen": "2026-12-02T14:12:01.346Z"
+    },
+    {
+      "key": "FB-2e2e9398ff",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "两个同名\"Demo Order\"窗口无法区分，最小化后只能靠任务栏恢复",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop-accept-invalid"
+      ],
+      "scenarios": [
+        "discover-demo-desktop-accept-invalid-demo-order-navigation"
+      ],
+      "run_ids": [
+        "discover-demo-desktop-accept-invalid-demo-order-navigation-p-lowtech-lowpatience-search-20261125-1795955777376"
+      ],
+      "details": [
+        "点击最小化后，工作区里同时存在两个标题完全相同的 Demo Order 窗口（一个订单列表为空，一个是 ORD-1001），任务栏里图标也一样，看不出该点哪个恢复。而且窗口最小化后，应用自己的\"还原\"按钮位于屏幕外图标化坐标，点了没反应，只有任务栏能把它叫回来。"
+      ],
+      "suggestions": [
+        "标题里带上实例标识（如订单号或窗口序号），最小化后在应用内提供可见的恢复入口（或托盘图标右键\"显示窗口\"），恢复后状态提示更明确。"
+      ],
+      "where": [
+        "Demo Order 窗口标题栏 / 任务栏按钮"
+      ],
+      "first_seen": "2026-11-29T12:39:38.094Z",
+      "last_seen": "2026-11-29T12:39:38.094Z"
+    },
+    {
+      "key": "FB-a6e0b70ae3",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "点“注册”后打开的是“账号登录”页，没有明确注册标题",
+      "occurrences": 1,
+      "apps": [
+        "web-t-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-navigation"
+      ],
+      "run_ids": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-navigation-p-lowtech-lowpatience-search-20261125-1795850329057"
+      ],
+      "details": [
+        "在动态首页点右上角“注册”，跳到 passport.bilibili.com 的“账号登录”页（标题就是账号登录），只有“没有账号立即注册”小字按钮；点它之后变成手机号+验证码的“登录/注册”表单，仍无“注册”字样标题，无法确认自己是否已经在注册流程里。"
+      ],
+      "suggestions": [
+        "点“注册”后直接进入带“注册”标题的页面或弹窗，并显示手机号/验证码等注册字段，切换后标题同步显示“注册”。"
+      ],
+      "where": [
+        "动态首页右上角“注册”按钮 / passport 登录注册页"
+      ],
+      "first_seen": "2026-11-28T07:19:08.972Z",
+      "last_seen": "2026-11-28T07:19:08.972Z"
+    },
+    {
+      "key": "FB-f7c5565477",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "点顶部「番剧」不跳转，只弹下拉子菜单",
+      "occurrences": 1,
+      "apps": [
+        "web-www-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-www-bilibili-com-bilibili-96ff59-navigation"
+      ],
+      "run_ids": [
+        "discover-web-www-bilibili-com-bilibili-96ff59-navigation-p-lowtech-lowpatience-search-20261125-1795785413430"
+      ],
+      "details": [
+        "在首页想进番剧频道页，点了顶部导航的「番剧」三次，页面一直停在首页推荐视频流，只是出现「新番时间表 / 番剧索引」的下拉浮层，看不出到底哪个能进频道页。"
+      ],
+      "suggestions": [
+        "点击「番剧」应直接跳转到番剧频道页（/anime/），下拉子菜单只在悬停时出现，且子菜单首项就是频道首页。"
+      ],
+      "where": [
+        "首页顶部导航 · 番剧"
+      ],
+      "first_seen": "2026-11-27T13:17:15.791Z",
+      "last_seen": "2026-11-27T13:17:15.791Z"
+    },
+    {
+      "key": "FB-7012f404f7",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "点“注册”后落到登录页，“没有账号立即注册”点不进去，看不到注册表单",
+      "occurrences": 1,
+      "apps": [
+        "web-t-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-navigation"
+      ],
+      "run_ids": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-navigation-p-lowtech-lowpatience-search-20261125-1795784589859"
+      ],
+      "details": [
+        "在动态首页点右上角“注册”按钮后，页面跳到 passport 登录页（标题仍是“账号登录”），只有密码登录/短信登录两个 tab 和“没有账号立即注册”这行小字；我想点这行小字进入注册表单，但它既不是按钮也没有可点击的入口（按 Tab 也定位不到），直接访问 /register 只得到“出错啦”页面。"
+      ],
+      "suggestions": [
+        "首页的“注册”按钮应直接打开注册页面或弹出注册表单，带明显的“注册”标题和手机号/验证码字段；登录页里的“没有账号立即注册”应做成可点击的显眼链接。"
+      ],
+      "where": [
+        "动态首页右上角“注册”按钮 / passport 登录页“没有账号立即注册”"
+      ],
+      "first_seen": "2026-11-27T13:03:49.006Z",
+      "last_seen": "2026-11-27T13:03:49.006Z"
+    },
+    {
+      "key": "FB-cf58369275",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "顶部搜索框回车后只弹建议列表，不进入搜索结果页",
+      "occurrences": 1,
+      "apps": [
+        "web-t-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-happy-path"
+      ],
+      "run_ids": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-happy-path-p-lowtech-lowpatience-search-20261125-1795784490528"
+      ],
+      "details": [
+        "在动态首页顶部搜索框输入“有兽焉”后按回车，页面没有任何跳转或结果刷新，只出现一条下拉建议（有兽焉免费完整版合集/第七季/第一季/有兽焉…），建议条目也无法用键盘直接选中提交，连续多次回车无反应。"
+      ],
+      "suggestions": [
+        "回车后直接跳转到搜索结果页并显示“有兽焉”的漫画/动态结果；或让建议条目可点击/可聚焦选中。"
+      ],
+      "where": [
+        "动态首页顶部搜索框"
+      ],
+      "first_seen": "2026-11-27T13:02:05.021Z",
+      "last_seen": "2026-11-27T13:02:05.021Z"
+    },
+    {
+      "key": "FB-cbedaf6937",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "手机号输入有旧内容时，重新输入会追加而不是覆盖，只能逐个删除",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-submit"
+      ],
+      "run_ids": [
+        "desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774935295-r3"
+      ],
+      "details": [
+        "第一次输入被截断成“15720”，之后在 Phone input 重新输入完整号码，结果变成“1572015720494939”；尝试 Ctrl+A 也未能全选，只能连续按 Backspace 清空后重填。"
+      ],
+      "suggestions": [
+        "聚焦输入框时自动全选或提供清空按钮，重新输入应直接替换旧值。"
+      ],
+      "where": [
+        "Demo Order - Phone input"
+      ],
+      "first_seen": "2026-11-27T10:23:21.426Z",
+      "last_seen": "2026-11-27T10:23:21.426Z"
+    },
+    {
+      "key": "FB-f8361879b3",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "错误提示只写“输入有误”，不说明是手机号格式错误",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-invalid-phone"
+      ],
+      "run_ids": [
+        "desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795770885475"
+      ],
+      "details": [
+        "在 Phone 输入框填入 12345 后点击 Submit order，状态栏约 10 秒后显示“输入有误”，但没有指出哪个字段有问题、手机号应该是什么格式，也没有标红输入框；作为不熟悉该系统的用户不知道该怎么改。"
+      ],
+      "suggestions": [
+        "在输入框旁或状态栏明确提示“手机号格式不正确，应为11位数字”，并高亮出错的 Phone 输入框。"
+      ],
+      "where": [
+        "Demo Order 窗口 - Phone 输入框与状态栏"
+      ],
+      "first_seen": "2026-11-27T09:15:08.781Z",
+      "last_seen": "2026-11-27T09:15:08.781Z"
+    },
+    {
+      "key": "FB-09acdded64",
+      "kind": "friction",
+      "severity": "minor",
+      "summary": "提交过程中按钮仍可点击，再点没任何提示，不知道有没有生效",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop-idempotent"
+      ],
+      "scenarios": [
+        "desktop-order-idempotent"
+      ],
+      "run_ids": [
+        "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1796658070577"
+      ],
+      "details": [
+        "填好手机号点 Submit order 后状态显示 Submitting...，但按钮看起来还是可用的，我马上又点了一次，界面完全没有反应（没有提示、没有变化），无法判断第二次点击是被忽略了还是在排队。"
+      ],
+      "suggestions": [
+        "提交中把按钮置灰或显示\"提交中\"不可点，被忽略的重复点击给出轻提示，如\"请等待上一次提交完成\"。"
+      ],
+      "where": [
+        "Demo Order 窗口 - Submit order 按钮 / 状态行"
+      ],
+      "first_seen": "2026-12-07T15:41:27.624Z",
+      "last_seen": "2026-12-07T15:41:27.624Z"
+    },
+    {
+      "key": "FB-6be9519dd4",
+      "kind": "friction",
+      "severity": "minor",
+      "summary": "重复点击 Submit order 没有任何提示，不知道第二次点击是否生效",
+      "occurrences": 1,
+      "apps": [
+        "demo-desktop"
+      ],
+      "scenarios": [
+        "desktop-order-idempotent"
+      ],
+      "run_ids": [
+        "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1796658051589"
+      ],
+      "details": [
+        "填好手机号 152****2911 后连续点了两次 Submit order。第一次点击后状态变成 \"Submitting...\"，第二次点击界面完全没变化，也没有任何\"重复提交/已在处理中\"的提示；最后列表里只有一条 ORD-1001，但界面上没有信息告诉我第二次点击被忽略还是被去重了。"
+      ],
+      "suggestions": [
+        "提交中禁用按钮或显示加载状态；重复点击时给出明确提示（如\"该订单已提交\"），并在完成后用消息/状态栏说明结果。"
+      ],
+      "where": [
+        "Demo Order - Submit order 按钮 / Ready 状态行"
+      ],
+      "first_seen": "2026-12-07T15:41:07.911Z",
+      "last_seen": "2026-12-07T15:41:07.911Z"
+    },
+    {
+      "key": "FB-ad8a5fdcaa",
+      "kind": "friction",
+      "severity": "minor",
+      "summary": "登录弹窗没有明显的关闭按钮，按 Esc 也关不掉",
+      "occurrences": 1,
+      "apps": [
+        "web-t-bilibili-com"
+      ],
+      "scenarios": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-validation"
+      ],
+      "run_ids": [
+        "discover-web-t-bilibili-com-surface-ec3fd7-validation-p-lowtech-lowpatience-search-20261125-1795784572118"
+      ],
+      "details": [
+        "未登录点“追漫”后弹出登录框，想继续浏览动态时找不到关闭/返回按钮，按 Esc 键弹窗依然存在，只能被挡住内容。"
+      ],
+      "suggestions": [
+        "弹窗右上角提供清晰的“×”关闭按钮，并支持 Esc 或点击遮罩关闭。"
+      ],
+      "where": [
+        "动态首页 登录弹窗"
+      ],
+      "first_seen": "2026-11-27T13:03:05.380Z",
+      "last_seen": "2026-11-27T13:03:05.380Z"
+    }
+  ]
+}

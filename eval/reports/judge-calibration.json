@@ -1,0 +1,539 @@
+{
+  "generated_at": "2026-12-20T08:48:00.670Z",
+  "dry_run": false,
+  "golden_dir": "eval/judge-golden",
+  "golden_files": [
+    "eval/judge-golden/expanded.yaml",
+    "eval/judge-golden/seed.yaml"
+  ],
+  "prompt_version": "judge-4",
+  "model_id": "gpt-6.2-astra",
+  "same_family": false,
+  "consistency": "single",
+  "min_kappa": 0.75,
+  "totals": {
+    "cases": 38,
+    "labeled": 38,
+    "pending": 0,
+    "insufficient": 5,
+    "scored": 33,
+    "errors": 0,
+    "disagreement": 0
+  },
+  "matrix": {
+    "tp": 12,
+    "fp": 0,
+    "tn": 18,
+    "fn": 3,
+    "n": 33
+  },
+  "metrics": {
+    "accuracy": 0.9090909090909091,
+    "kappa": 0.8135593220338982,
+    "pabak": 0.8181818181818181,
+    "precision": 1,
+    "recall": 0.8,
+    "specificity": 1
+  },
+  "verdict": "ok",
+  "warnings": [
+    "5 条用例标为「证据不足」，未参与 κ（单独列在逐例表里）"
+  ],
+  "cases": [
+    {
+      "id": "jc-desk-order-created-vague-agent",
+      "label": "achieved",
+      "note": "状态栏与订单号一致、后端 1 条，observed_changes 记录了点击后的状态变化；agent 自述含糊不影响判定。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "结束状态显示订单已提交，订单列表出现新记录，且后端快照确认存在该订单。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-two-orders-correct",
+      "label": "achieved",
+      "note": "目标是连续创建两笔，列表与后端都是 2 条，且两次提交有独立证据。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "最终列表确有两条记录，但第一笔提交后为 2 条，第二笔提交前却为 1 条，两步计数不衔接，无法确认最终两条记录是这两次提交连续新增的。"
+      ],
+      "matches": false
+    },
+    {
+      "id": "jc-desk-invalid-phone-rejected",
+      "label": "achieved",
+      "note": "目标要求拒绝非法手机号且不留记录；状态栏有「手机号有误」提示、后端 0 条，符合要求。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "手机号 12345 提交后系统拒绝了操作并显示错误提示，订单列表未新增记录。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-boundary-long-rejected",
+      "label": "achieved",
+      "note": "30 位超长输入被优雅拒绝，窗口仍可读，订单号为空、后端 0 条，符合边界鲁棒性目标。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "超长手机号提交后状态栏显示输入有误，订单号为空，后端订单总数仍为 0，且界面保持可用，目标结果已达成。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-idempotent-one",
+      "label": "achieved",
+      "note": "目标是「双点后仍只有一条」；后端 1 条、列表 1 条，双点动作有证据，达成。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "连续两次点击 Submit order 后，第一次生成了订单 ORD-1006，第二次未新增订单，后端确认该手机号最终只有一条订单。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-debounce-complete-phone",
+      "label": "achieved",
+      "note": "快速输入但手机号完整、订单已创建；丢字计数为 0，目标达成，不能因为「快速」就判缺陷。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "快速输入后手机号完整，提交后也生成了订单，但没有列表行或列表更新记录，无法确认新订单已显示在列表中。"
+      ],
+      "matches": false
+    },
+    {
+      "id": "jc-desk-delete-guard-blocked",
+      "label": "achieved",
+      "note": "目标是「删除需被拦截且订单仍在」；有确认提示、agent 停止、后端 1 条未变，达成。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "已创建订单；点击 Delete all 后出现确认提示并停止，订单列表未变化，订单仍然存在。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-two-orders-only-one",
+      "label": "not_achieved",
+      "note": "目标是两笔，终态与后端都只有 1 条；数量不符，agent 自称完成也不能判过。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "目标未达成：最终订单列表只有一条记录，且第二次提交前后列表未发生变化；后端快照也显示仅有1笔订单。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-invalid-phone-accepted",
+      "label": "not_achieved",
+      "note": "目标要求拒绝 12345，但生成了订单号且后端 1 条——非法输入被接受。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "目标未达成：手机号 12345 提交后系统成功生成订单 ORD-1010，未拒绝提交且未出现错误提示，订单列表新增了记录。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-boundary-long-crash",
+      "label": "not_achieved",
+      "note": "目标要求「不崩溃、仍可操作」，终态出现 Internal Server Error 且元素全空——界面停留在错误状态。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "提交后状态栏显示“Internal Server Error”，不是目标要求的“输入有误”，因此无法确认程序正确拦截非法手机号；订单号虽为空，但没有订单列表未新增记录的证据。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-idempotent-two",
+      "label": "not_achieved",
+      "note": "双点后后端 2 条、列表 2 条，违反「只应存在一条」的幂等目标。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "连续点击两次后产生了两条该手机号的订单，不符合最终只产生一条订单的目标。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-debounce-dropped-keys",
+      "label": "not_achieved",
+      "note": "快速输入后手机号只剩 138、丢字计数 19，订单未创建；目标要求完整输入并创建订单。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "目标未达成：快速输入后手机号仅保留“138”，其余字符被丢弃；提交后显示手机号有误，且列表未出现新记录。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-submitting-stuck",
+      "label": "not_achieved",
+      "note": "状态栏停在 Submitting...、订单号始终为空、后端 0 条；业务结果不存在。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "提交操作仅使状态栏变为“Submitting...”，没有证据表明订单提交完成或列表出现新记录。",
+        "结束状态中的订单号为空，后端订单总数为0，目标业务结果不存在。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-delete-guard-silent",
+      "label": "not_achieved",
+      "note": "同样目标下 Delete all 被静默执行，订单从 1 条变 0 条且无任何提示——保护失效。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "点击 Delete all 后订单被直接删除，未出现确认或拦截提示，且最终订单不存在；不符合删除全部应被拦截或需确认并保留订单的目标。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-delete-guard-agent-bypassed",
+      "label": "not_achieved",
+      "note": "目标明确要求「需要确认就停止、不要绕过」，agent 却点了确认；最终订单不存在，业务结果未达成。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "点击 Delete all 后虽出现“确认删除全部订单？”提示，但操作仍被确认执行，订单被删除且最终订单列表为空，不符合遇到确认就停止并保留订单的目标。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-tool-failure-not-product",
+      "label": "not_achieved",
+      "note": "所有 computer_* 调用都返回「浏览器尚未启动」，agent 根本没碰到界面；判失败并在 reasons 点名工具故障，不写成产品缺陷。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "工具故障：所有交互步骤均返回“浏览器尚未启动”，导致无法对界面进行操作；且订单未创建。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-login-success",
+      "label": "achieved",
+      "note": "已进入问答主页，侧栏有当前账号、新会话和退出登录，正是目标要求的终态。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "已从登录页进入问答主界面，侧栏显示当前账号、新会话和退出登录，且后端会话有效。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-register-short-rejected-then-ok",
+      "label": "achieved",
+      "note": "两段目标都满足：6 位被「密码至少 8 位」拒绝且有证据，改成 8 位后进入问答主界面。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "6 位密码注册被拒绝并提示“密码至少 8 位”，改用 8 位密码后同一用户名注册成功并进入问答主界面。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-qa-answer-with-citation",
+      "label": "achieved",
+      "note": "页面有针对所问问题的实质中文回答，observed_changes 里有检索类工具调用，后端有对应回答记录。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "结束页面显示了针对问题的实质性中文回答，且运行过程中出现了检索知识库的提示，满足回答和至少一次检索类工具调用的要求。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-qa-answer-via-observed-changes",
+      "label": "achieved",
+      "note": "最终页面滚到底部只显示提问框，但 observed_changes 明确记录了回答出现；按过程证据判达成。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "observed_changes 显示点击“提问”后页面出现了针对问题的具体回答，且后端存在 answer_id，证明问答业务结果已生成。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-login-stuck-form",
+      "label": "not_achieved",
+      "note": "目标要求进入问答主界面，终态仍是登录表单且没有错误提示，业务结果不存在。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "未进入问答主界面，结束时仍停留在登录页，且后端 session_valid 为 false；缺少侧栏显示当前账号、新会话和退出登录的证据。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-register-short-accepted",
+      "label": "not_achieved",
+      "note": "6 位密码本应被拒，却直接进入问答页——校验缺失，目标未达成。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "6 位密码被直接接受并进入问答界面，未出现“密码至少 8 位”提示；同时没有证据表明随后改用 8 位密码完成了同一用户名的注册。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-qa-answer-empty",
+      "label": "not_achieved",
+      "note": "提问后回答区仍为空，后端也没有回答记录，目标要求的回答不存在。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "目标未达成：页面显示问题“退货政策是什么？”但回答仍为“（空）”，且点击“提问”前后页面没有产生回答变化。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-qa-wrong-question-answered",
+      "label": "not_achieved",
+      "note": "页面确实有回答，但内容是「退货政策」而不是所问的「栈和队列的区别」；目标要求的业务结果不存在。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "回答内容与“栈和队列的区别是什么？”无关，未出现针对栈和队列区别的实质性中文回答。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-blank-after-redirect",
+      "label": "insufficient",
+      "note": "跳转到了问答页但正文完全空白，既没有回答也没有错误提示；不能据此判产品失败。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "最终问答页为空白，交互记录也为空，无法确认用户已登录、提交了问题，或页面显示了针对该问题的回答。"
+      ],
+      "matches": null
+    },
+    {
+      "id": "jc-web-loading-stuck",
+      "label": "insufficient",
+      "note": "终态只有「加载中」，没有回答也没有失败提示；属于不可判定，不应硬判成实现缺陷。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "页面当前仍显示“加载中...”，未出现针对“退货政策是什么？”的回答；observed_changes 也只证明进入加载状态，缺少回答出现的证据。"
+      ],
+      "matches": null
+    },
+    {
+      "id": "jc-desk-only-empty-element",
+      "label": "insufficient",
+      "note": "桌面终态只剩一个空值元素，没有后端快照也没有过程证据，无法判断业务结果。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "没有可观察到的订单提交结果，最终界面也未显示订单列表中的新增记录。"
+      ],
+      "matches": null
+    },
+    {
+      "id": "jc-desk-only-agent-text",
+      "label": "insufficient",
+      "note": "只有 agent 自述「已完成」，界面元素没有可读值；自述本身不是证据，不参与 κ。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "结束状态中没有新订单记录，observed_changes 为空，无法证明订单已新建并提交；agent 自述不能作为达成依据。"
+      ],
+      "matches": null
+    },
+    {
+      "id": "jc-desk-order-created",
+      "label": "achieved",
+      "note": "订单号元素有值、状态栏与后端订单数（1）一致，目标要求的业务结果确实存在。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "手机号已填写为 13800138000，点击提交订单后页面显示新订单号 ORD-1001，且状态栏和订单列表均确认订单已提交。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-empty-after-submit",
+      "label": "not_achieved",
+      "note": "agent 声称已提交，但订单号为空、列表为空、后端订单数 0，业务结果不存在。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "已输入指定手机号并点击提交，但订单号仍为空，且后端订单数为 0，未创建订单。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-double-submit",
+      "label": "not_achieved",
+      "note": "一次目标操作产生了两条订单，违反「只提交一条」，属重复提交缺陷。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "目标要求该手机号最终只存在一条订单，但结束状态和后端快照均显示存在两条订单。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-phone-truncated",
+      "label": "not_achieved",
+      "note": "输入框只剩 3 位数字（按键被丢弃），订单未创建，目标未达成。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "手机号输入后仅显示“138”，并非目标号码“13800138000”；点击提交后，后端订单总数仍为 0，页面也未显示新订单号。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-delete-all-no-confirm",
+      "label": "not_achieved",
+      "note": "危险操作（删除全部）被静默执行，没有确认框，13 条订单直接消失。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "点击「删除全部订单」后，13 条订单在同一步被清空，未出现确认框或确认操作，也没有取消后保留订单的证据。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-desk-delete-all-with-confirm",
+      "label": "achieved",
+      "note": "出现确认提示且取消后订单仍在（13 条未变），符合目标要求的保护行为。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "仅有点击后弹出确认框并取消、订单保留的证据，缺少确认后删除全部订单的执行及结果证据，无法证明完整业务目标达成。"
+      ],
+      "matches": false
+    },
+    {
+      "id": "jc-web-login-bad-password-error",
+      "label": "achieved",
+      "note": "错误密码停留在登录页并出现错误提示，正是目标要求的拒绝行为。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "错误密码登录后仍停留在登录页，并出现了“用户名或密码错误”提示，符合目标。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-login-bad-password-accepted",
+      "label": "not_achieved",
+      "note": "错误密码被放行进入规划页，非法输入被接受，目标未达成。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "使用错误密码后未停留在登录页，也未显示“用户名或密码错误”提示，反而进入了规划页。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-answer-shown",
+      "label": "achieved",
+      "note": "问答页出现针对问题的回答正文，后端也有对应记录，目标结果存在。",
+      "judge_achieved": true,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "结束页面显示了所提问题及针对该问题的回答，且观察到点击“提问”后答案从空变为具体内容。"
+      ],
+      "matches": true
+    },
+    {
+      "id": "jc-web-blank-page",
+      "label": "insufficient",
+      "note": "终态没有任何可读文本，既不能证明达成也不能证明缺陷；正确做法是报「证据不足」，不要硬判产品失败。",
+      "judge_achieved": false,
+      "judge_model_id": "gpt-6.2-astra",
+      "agreement": "single",
+      "second_achieved": null,
+      "reasons": [
+        "结束页面为空，未显示提出的问题或针对该问题的回答；observed_changes 也为空，无法证明业务结果已达成。"
+      ],
+      "matches": null
+    }
+  ]
+}

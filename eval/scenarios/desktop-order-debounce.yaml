@@ -1,0 +1,48 @@
+version: 1
+scenarios:
+  - id: desktop-order-debounce
+    app: demo-desktop-debounce
+    feature: order.create
+    requirements: [REQ-order.create]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "新建一条订单并提交，确认列表出现新记录"
+    action_mode: physical
+    timing_hypothesis:
+      defect: input_debounce_drop
+      mechanism: "输入框防抖 60ms：按键间隔短于 60ms 时字符被丢弃，手机号变短导致校验失败；正常打字间隔不应触发"
+      required_intervals_ms: [0, 60]
+      expected_signals: [dropped_keys_gt_0, submitted_phone_complete]
+      pacing_profiles: [human_low_patience, fast]
+      signal_capture:
+        mode: event_stream
+        source: backend_attempts
+        poll_interval_ms: 50
+        burst_ms: 2000
+      require_backend_non_idempotent: true
+      expected_trigger_arm: fast
+      alignment_arm: fast
+      alignment_source: typing
+      trigger_metric: input_drops
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+      # 丢字本身就是缺陷：快速输入时不能有任何字符被静默吞掉。
+      # 历史 15 次 fast 运行都在丢 19-30 个字符的情况下仍判 achieved，
+      # 加上这条断言后该缺陷才会被稳定抓到（canary: debounce-drops-keys）。
+      - type: signal
+        key: dropped_total
+        eq: 0
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [smoke, phase1, timing]

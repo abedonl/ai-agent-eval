@@ -1,0 +1,14 @@
+{
+  "oracle": "goal_judge",
+  "hardOk": true,
+  "timedOut": false,
+  "finalText": "已在「豆瓣读书」提交搜索“鲁迅”，界面跳转到搜索结果页并显示“正在搜索...”，未出现报错。",
+  "loginWall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

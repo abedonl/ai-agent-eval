@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "scenario_id": "desktop-order-debounce",
+  "updated_at": "2026-11-26T05:31:30.255Z",
+  "findings": [
+    {
+      "finding_id": "F-97629762",
+      "node_ids": [
+        "e7dde3ceca3ccb74",
+        "0ac25c0ac3edd197",
+        "fbdf7a6443c9fec9",
+        "8a768887504f43b9",
+        "0fe9487269748557"
+      ],
+      "title": "input dropped # chars",
+      "defect": "input_debounce_drop",
+      "kind": "signal",
+      "severity": "S2",
+      "status": "open",
+      "scenario_id": "desktop-order-debounce",
+      "first_seen": "2026-11-25T16:37:01.277Z",
+      "last_seen": "2026-11-26T05:31:30.255Z",
+      "seen_runs": 5,
+      "seen_arms": [
+        "fast",
+        "semantic"
+      ],
+      "evidence": {
+        "fail_count": 5,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 30,
+        "sample_runs": [
+          "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795623058029",
+          "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795623233804",
+          "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795623376691",
+          "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795623148970",
+          "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795623322797"
+        ]
+      },
+      "verification": {
+        "finding_id": "F-97629762",
+        "scenario_id": "desktop-order-debounce",
+        "persona_id": "input dropped # chars",
+        "pacing": "fast",
+        "criterion": "fast 臂 ≥2/3 次重跑 input_drops > 0",
+        "verdict": "confirmed",
+        "trials": [
+          {
+            "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795670852249",
+            "drops": 20,
+            "outcome": "achieved",
+            "duration_ms": 154380
+          },
+          {
+            "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795671006738",
+            "drops": 20,
+            "outcome": "achieved",
+            "duration_ms": 65527
+          }
+        ],
+        "verified_at": "2026-11-26T05:31:12.267Z"
+      }
+    }
+  ]
+}

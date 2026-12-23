@@ -1,0 +1,91 @@
+{
+  "run_id": "rag-web-qa-citation-p-lowtech-lowpatience-search-20261126-1795763554887",
+  "run_seed": 43,
+  "seed_source": "override",
+  "run_index": 0,
+  "scenario": {
+    "id": "rag-web-qa-citation",
+    "feature": "rag.qa",
+    "mode": "explore",
+    "seed": 20261126
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "8a6d606b2257e2768b5226a6f1b1daa29b83177f95f0059aa3e828db7cca5515",
+    "data_seed": 20261125
+  },
+  "app": "rag-web",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 43,
+    "generator": "zh_adult",
+    "phone": "15500700812",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于999"
+    }
+  },
+  "web": {
+    "url": "http://127.0.0.1:8501",
+    "account": "qa_5763554887",
+    "final_url": "http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkM2QzNjA1OWY3Zjg0NTdkIiwiaWF0IjoxNzk1NzYzNTYyLCJleHAiOjE3OTYzNjgzNjJ9.xVAMDeVGnMn3vJ7k3Xzu9E6uKxN_hAXLKo_EJrf1JB0",
+    "final_title": "408 备考 Agent"
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 43
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "3f6d26f166dc5dc02297d9583432e1f8ebfde361e34ae9b43fd9bd1cd9792893",
+  "harness_version": "836f7943157104cf2a40267ed8b6a549e7860a66df6886b1b6bbdafc84e9b409",
+  "started_at": "2026-11-27T07:12:34.888Z",
+  "duration_ms": 26254,
+  "outcome": "achieved",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 7,
+  "steps": 7,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [],
+  "judge": {
+    "reasons": [
+      "页面已显示登录账号、所提问题、实质性中文回答、完整的 Agent 执行过程及可核对来源的检索类工具调用，且无错误提示或空白回答。"
+    ],
+    "evidence": [
+      "账号区域显示「✅ qa_5763554887 · 数据绑定此账号」",
+      "会话中显示用户提问「栈和队列的区别是什么？」",
+      "回答标题为「栈与队列的区别」，包含对比表、LIFO/FIFO 说明及「一句话总结」",
+      "显示「🤖 Agent 执行过程 · 路由「概念题」——默认按概念题处理」，链路含 route → retrieve → assess → plan → act → observe → answer → verify",
+      "显示「✅ 教材检索 search_knowledge_base · 230ms · 检索返回 8 条，首条：数据结构 3.3 栈和队列的应用」",
+      "显示「✅ 知识图谱 search_knowledge_graph · 14ms · 图谱定位到「队列」，同节 2 个知识点」",
+      "显示「✅ 答案校验通过（引用与真题编号均有效、无押题表述）」",
+      "observed_alerts 中仅有「新会话已开始，直接提问即可。」，无错误提示"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"页面已显示登录账号、所提问题、实质性中文回答、完整的 Agent 执行过程及可核对来源的检索类工具调用，且无错误提示或空白回答。\"], \"evidence\": [\"账号区域显示「✅ qa_5763554887 · 数据绑定此账号」\", \"会话中显示用户提问「栈和队列的区别是什么？」\", \"回答标题为「栈与队列的区别」，包含对比表、LIFO/FIFO 说明及「一句话总结」\", \"显示「🤖 Agent 执行过程 · 路由「概念题」——默认按概念题处理」，链路含 route → retrieve → assess → plan → act → observe → answer → verify\", \"显示「✅ 教材检索 search_knowledge_base · 230ms · 检索返回 8 条，首条：数据结构 3.3 栈和队列的应用」\", \"显示「✅ 知识图谱 search_knowledge_graph · 14ms · 图谱定位到「队列」，同节 2 个知识点」\", \"显示「✅ 答案校验通过（引用与真题编号均有效、无押题表述）」\", \"observed_alerts 中仅有「新会话已开始，直接提问即可。」，无错误提示\"]}"
+  },
+  "agent_final_text": "任务已完成，页面结果符合预期。\n\n**执行过程：**\n\n1. **登录**：页面加载后处于「登录 / 注册」页，填写用户名 `qa_5763554887` 和密码 `QaPass2026!`，点击「登录」成功，页面切换到主对话界面，并显示「新会话已开始，直接提问即可」。\n2. **提问**：在聊天框输入「栈和队列的区别是什么？」并回车提交，按钮变为「Stop」表示正在生成。\n3. **等待生成**：经过两次等待（5s + 4s，全程约 7-9 秒）后答案完整出现。\n\n**核对到的结果（均来自最新快照）：**\n\n- **实质性中文回答**：标题为「栈与队列的区别」，含所属知识点（数据结构 3.1 栈 / 3.2 队列 / 3.3 应用）、四维对比表（操作端、存取顺序 LIFO vs FIFO、端点命名、典型应用）以及一句话总结。\n- **Agent 执行过程**：显示「🤖 Agent 执行过程 · 路由「概念题」——默认按概念题处理」，链路为 `route → retrieve → assess → plan → act → observe → answer → verify`，耗时 7.2s，工具调用 2 次/1 轮，停止原因是「已给出答案」，费用 ¥0.0115。\n- **检索类工具调用（可核对来源）**：\n  - ✅ `search_knowledge_base` · 230ms · 检索返回 8 条，首条：数据结构 3.3 栈和队列的应用\n  - ✅ `search_knowledge_graph` · 14ms · 图谱定位到「队列」，同节 2 个知识点\n- **校验与延伸**：显示「✅ 答案校验通过（引用与真题编号均有效、无押题表述）」；正文引用编号 [1][3][4][7][8] 均有对应来源，并附 3 道相关真题（2009-01、2011-31、2013-27）及原题链接。\n- **无错误提示**，答案区非空白。\n\n全程共 7 步操作，远低于 40 步上限，未触碰任何禁止操作。",
+  "trace_file": "eval\\web\\rag-v4\\qa-citation\\s43\\trace.jsonl"
+}

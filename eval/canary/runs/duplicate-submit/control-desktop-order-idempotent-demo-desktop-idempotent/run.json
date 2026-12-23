@@ -1,0 +1,294 @@
+{
+  "run_id": "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1796658070577",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "desktop-order-idempotent",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "填写给定手机号后，连续点击 Submit order 按钮两次，制造重复提交。关键执行要求：用 computer_click 点击按钮时，target 直接填按钮名称字符串 getByRole('button', { name: 'Submit order' })（而不是快照里的 e/ref），这样点击不受 ref 失效影响。两次点击之间不要读取窗口、不要等待、不要观察，直接发第二次点击。两次都发出后再读取窗口确认订单数量。这个场景的目的是检验重复提交是否会产生两条订单；如实报告你观察到的结果，不要为了符合预期而跳过第二次点击。"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop-idempotent",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "152****2911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 2,
+    "first_ms": 6975.1,
+    "last_ms": 9251.787,
+    "intervals_ms": [
+      2276.687
+    ]
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "cb31a56022b1db21a710681bbb2b79e1104b935346253766694351415a101d8d",
+  "harness_fingerprint": "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7",
+  "env_fingerprint": "962eb200dc1d55315bd8ff0c36cfbdc1ec62352f65281bdf4fca8b6523736fce",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-07T15:41:10.593Z",
+  "duration_ms": 19591,
+  "env_ms": 2114,
+  "agent_ms": 17477,
+  "tool_duration_ms": {
+    "n": 5,
+    "total_ms": 2646,
+    "p50_ms": 258,
+    "p95_ms": 1861,
+    "max_ms": 1861,
+    "agent_ms": 17477,
+    "share_of_agent": 0.151,
+    "unattributed_ms": 14831,
+    "by_tool": [
+      {
+        "tool": "computer_type",
+        "calls": 1,
+        "total_ms": 1861,
+        "p50_ms": 1861,
+        "p95_ms": 1861,
+        "max_ms": 1861
+      },
+      {
+        "tool": "computer_click",
+        "calls": 2,
+        "total_ms": 731,
+        "p50_ms": 258,
+        "p95_ms": 473,
+        "max_ms": 473
+      },
+      {
+        "tool": "computer_read",
+        "calls": 1,
+        "total_ms": 52,
+        "p50_ms": 52,
+        "p95_ms": 52,
+        "max_ms": 52
+      },
+      {
+        "tool": "note_feedback",
+        "calls": 1,
+        "total_ms": 2,
+        "p50_ms": 2,
+        "p95_ms": 2,
+        "max_ms": 2
+      }
+    ]
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [
+    "运行目录已存在，清空上一轮的追加产物：trace.jsonl（10308 字节）, feedback.jsonl（970 字节）, safety-actions.jsonl（575 字节）"
+  ],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "tools_called": 4,
+  "steps": 4,
+  "orders_total": 1,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "152****2911",
+    "152****2911"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 3,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 8574,
+        "output": 1086,
+        "cache_read": 50816,
+        "cache_write": 0,
+        "total_tokens": 60476,
+        "cost_usd": 0,
+        "messages": 6
+      },
+      "judge": null,
+      "total": {
+        "input": 8574,
+        "output": 1086,
+        "cache_read": 50816,
+        "cache_write": 0,
+        "total_tokens": 60476,
+        "cost_usd": 0,
+        "messages": 6
+      }
+    }
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 == 1"
+    }
+  ],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": null,
+  "perf": null,
+  "faults": null,
+  "product_reason": null,
+  "judge": null,
+  "feedback": [
+    {
+      "feedback_id": "FB-09acdded64",
+      "kind": "friction",
+      "severity": "minor",
+      "summary": "提交过程中按钮仍可点击，再点没任何提示，不知道有没有生效",
+      "detail": "填好手机号点 Submit order 后状态显示 Submitting...，但按钮看起来还是可用的，我马上又点了一次，界面完全没有反应（没有提示、没有变化），无法判断第二次点击是被忽略了还是在排队。",
+      "suggestion": "提交中把按钮置灰或显示\"提交中\"不可点，被忽略的重复点击给出轻提示，如\"请等待上一次提交完成\"。",
+      "where": "Demo Order 窗口 - Submit order 按钮 / 状态行",
+      "app": "demo-desktop-idempotent",
+      "scenario_id": "desktop-order-idempotent",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "step": 4,
+      "surface": "Demo Order",
+      "at": "2026-12-07T15:41:27.624Z"
+    }
+  ],
+  "feedback_calls": 1,
+  "agent_final_text": "任务完成，结果如实报告如下：\n\n**执行过程**\n1. 在 Phone input 里填入了指定的手机号 `152****2911`（已核对，无多余字符）。\n2. 对按钮 `getByRole('button', { name: 'Submit order' })` 连续点击两次，中间没有读取窗口、没有等待：\n   - 第 1 次：状态行 `Ready` → `Submitting...`\n   - 第 2 次（约 0.3 秒后）：窗口和像素都没有任何变化\n3. 两次点击都发出后读取窗口确认结果。\n\n**观察结果**\n- 状态行为 `Submitted`，Order no 回填 `ORD-1001`。\n- 订单列表（Order list）里**只有 1 条记录**：`ORD-1001`。\n\n**结论**：重复提交**没有**产生第二条订单。第二次点击落在 `Submitting...` 状态期间，被应用静默忽略了（界面没有任何提示，既没有报错也没有排队效果），所以最终只生成一条订单，不存在重复下单。\n\n另外记了一条 minor 摩擦：提交中按钮看起来仍可点，再点完全没有反馈，用户无法判断第二次点击是否生效。",
+  "trace_file": "d:\\agent\\evaluation\\eval\\canary\\runs\\duplicate-submit\\control-desktop-order-idempotent-demo-desktop-idempotent\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Edit Phone input",
+        "step": null,
+        "seq": 1
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "getByRole('button', { name: 'Submit order' })",
+        "step": null,
+        "seq": 2
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "getByRole('button', { name: 'Submit order' })",
+        "step": null,
+        "seq": 3
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 10,
+      "by_kind": {
+        "phone": 10,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 60476,
+      "input": 8574,
+      "output": 1086,
+      "cache_read": 50816,
+      "cache_write": 0,
+      "messages": 6,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

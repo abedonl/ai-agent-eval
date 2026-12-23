@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-surface-1c5444-search
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在音乐频道页搜索框输入“Trouble Maker”并按回车，期望搜索结果中出现相关音乐视频。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - search
+      - surface-1c5444

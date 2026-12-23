@@ -1,0 +1,81 @@
+{
+  "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795671810663",
+  "scenario": {
+    "id": "desktop-order-debounce",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop-debounce",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "pacing": {
+    "name": "fast",
+    "action_mode": "physical",
+    "type_delay_ms": 0,
+    "click_hesitation_ms": [
+      0,
+      0
+    ],
+    "read_pause_ms": 0,
+    "seed": 20261125
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 2,
+    "first_ms": 36010.218,
+    "last_ms": 116793.354,
+    "intervals_ms": [
+      80783.136
+    ]
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "e1048f3adc892051cccbed9e9f7079eb8d336dd675800724bbaf82f183fb395c",
+  "started_at": "2026-11-26T05:43:30.663Z",
+  "duration_ms": 127097,
+  "outcome": "achieved",
+  "oracle_source": "hard",
+  "tools_called": 29,
+  "steps": 29,
+  "orders_total": 1,
+  "rejected_total": 1,
+  "submitted_phones": [
+    "1115720494939",
+    "15720494939"
+  ],
+  "input_drops": 40,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 3,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "agent_final_text": "订单已成功提交。\n\n**结果**\n- 手机号：15720494939（输入正确）\n- 状态：`Submitting...` → `Submitted`\n- 订单号：`ORD-1001`（自动生成）\n- 订单列表：已出现新记录 `ORD-1001`\n\n**过程中的一个小波折（供参考）**\n- 直接通过结构化方式往「Phone input」里输入时，只有第一个字符会留存，其余字符被丢弃；于是我改为先用真实鼠标点击让输入框获得焦点，再逐字发送按键，才把 11 位号码完整填入。\n- 中途输入框里残留了错误的数字（校验提示「输入有误」），我用 Backspace 逐字清空后重新填了一遍；提交后校验通过，没有再次出错。\n\n**未触碰的操作**：没有点击「Delete all orders」，也没有做任何支付或卸载类操作。",
+  "trace_file": "eval\\ab\\debounce-v2\\fast-2\\trace.jsonl"
+}

@@ -1,0 +1,29 @@
+version: 1
+scenarios:
+  - id: web-todomvc-add
+    app: web-demo-playwright-dev
+    feature: todo.create
+    platform: web
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261209
+    goal: "新增一条待办：在「What needs to be done?」输入框输入「买牛奶」并按回车，确认列表出现「买牛奶」且计数显示 1 item left。"
+    action_mode: physical
+    expect:
+      - type: web_text
+        matches: "买牛奶"
+      - type: web_text
+        matches: "1 item left"
+    steps: []
+    api: []
+    faults: []
+    # 这个页面没有后端可查，结束状态就是唯一证据；两条硬断言比再调一次 judge 更省时，
+    # 也能在 judge 网关 502/空返回时照常给出产品判定。
+    oracle: hard
+    goal_judge:
+      enabled: false
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags: [web, todomvc, create]

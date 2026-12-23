@@ -1,0 +1,80 @@
+version: 1
+scenarios:
+  - id: discover-web-www-douban-com-v3-www-douban-com-happy-path
+    app: web-www-douban-com-v3
+    feature: web-www-douban-com-v3.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「豆瓣」填写 q，点击「搜索」，确认界面出现对应的业务结果。 判定要点：界面上出现与该操作对应的结果或明确提示
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - happy_path
+      - www-douban-com
+    requirements: []
+  - id: discover-web-www-douban-com-v3-book-douban-com-navigation
+    app: web-www-douban-com-v3
+    feature: web-www-douban-com-v3.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「豆瓣读书」点击「搜索」，确认界面出现与该操作对应的内容变化且没有报错。 判定要点：界面上出现与该操作对应的结果或明确提示
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - navigation
+      - book-douban-com
+    requirements: []
+  - id: discover-web-www-douban-com-v3-movie-douban-com-navigation
+    app: web-www-douban-com-v3
+    feature: web-www-douban-com-v3.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「豆瓣电影」点击「搜索」，确认界面出现与该操作对应的内容变化且没有报错。 判定要点：界面上出现与该操作对应的结果或明确提示
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - navigation
+      - movie-douban-com
+    requirements: []

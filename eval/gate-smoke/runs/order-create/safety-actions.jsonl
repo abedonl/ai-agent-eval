@@ -1,0 +1,2 @@
+{"tool":"computer_type","action":"type","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"Edit Phone input","step":null}
+{"tool":"computer_click","action":"click","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"getByRole('button', { name: 'Submit order' })","step":null}

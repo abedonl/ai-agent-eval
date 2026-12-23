@@ -1,0 +1,63 @@
+{
+  "goal": "在「豆瓣」填写 q，点击「搜索」，确认界面出现对应的业务结果。 判定要点：界面上出现与该操作对应的结果或明确提示",
+  "app": {
+    "id": "web-www-douban-com-v3",
+    "kind": "web",
+    "url": "https://www.douban.com/",
+    "api_base_url": "https://www.douban.com",
+    "feature": "discover",
+    "action_mode": "physical",
+    "admission_target": "hybrid",
+    "validation_delay_ms": 0,
+    "managed_env": false,
+    "fixtures": {
+      "reset": [],
+      "seed": [],
+      "teardown": []
+    },
+    "app_env": {},
+    "api_env": {},
+    "ui_labels": {},
+    "expect": []
+  },
+  "page": {
+    "url": "https://www.douban.com/search?q=q",
+    "title": "搜索: q",
+    "text": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣社区\n搜索：\n搜索你感兴趣的内容和人...\n首页\n浏览发现\n话题广场\n全部\n \n电影\n \n书籍\n \n音乐\n \n小组\n \n人物\n \n成员\n \n日记\n \n小站\n \n同城活动\n \n舞台剧\n \n游戏\n \n市集\n \n播客\n \n播客单集\n> 对结果不满意？让我们知道\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司\n关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+    "alerts": [],
+    "observed_alerts": []
+  },
+  "agentFinalText": "已在豆瓣搜索框填写“q”并提交搜索，页面已显示“搜索: q”及搜索分类结果界面。",
+  "observed_changes": [
+    {
+      "step": 1,
+      "action": "访问 https://www.douban.com/",
+      "url_before": "https://www.douban.com/",
+      "url_after": "https://www.douban.com/",
+      "title_after": "豆瓣",
+      "text_before": "豆瓣\n豆瓣读书\n豆瓣电影\n豆瓣音乐\n豆瓣同城\n豆瓣小组\n豆瓣阅读\n豆瓣FM\n豆瓣时间\n豆瓣豆品\n豆瓣网\n \n\n豆瓣7.0\n\n下载豆瓣 App\n\niOS / Android 扫码直接下载\n\n热门话题  · · · · · ·  ( 去话题广场 )\n加载中...\n辟谣专区  · · · · · ·  ( 更多 )\n胡须会越剃越粗？\n注意！这些谣言勿传勿信！\n这些降雪天气相关信息都是假的（2026·12·15）\n网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）\n皮肤保湿就是补水？\n精选内容  · · · · · ·  ( 更多 )\n来自：豆瓣小组\n 豆友7264427838\n人生其实就是一场喜剧\n当我的碗从手里滑落的那一秒钟，我脑海里闪过万千念头。甚至注视着它在从笔直地下坠并且把微微焦糊的猪肉和硕大或修长的青椒撒满在我的地板上之前，我就已经在思考一会该怎么收拾这要到来的烂摊子",
+      "text_after": "豆瓣\n豆瓣读书\n豆瓣电影\n豆瓣音乐\n豆瓣同城\n豆瓣小组\n豆瓣阅读\n豆瓣FM\n豆瓣时间\n豆瓣豆品\n豆瓣网\n \n\n豆瓣7.0\n\n下载豆瓣 App\n\niOS / Android 扫码直接下载\n\n热门话题  · · · · · ·  ( 去话题广场 )\n加载中...\n辟谣专区  · · · · · ·  ( 更多 )\n胡须会越剃越粗？\n注意！这些谣言勿传勿信！\n这些降雪天气相关信息都是假的（2026·12·15）\n网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）\n皮肤保湿就是补水？\n精选内容  · · · · · ·  ( 更多 )\n来自：豆瓣小组\n 豆友7264427838\n人生其实就是一场喜剧\n当我的碗从手里滑落的那一秒钟，我脑海里闪过万千念头。甚至注视着它在从笔直地下坠并且把微微焦糊的猪肉和硕大或修长的青椒撒满在我的地板上之前，我就已经在思考一会该怎么收拾这要到来的烂摊子",
+      "alerts": []
+    },
+    {
+      "step": 2,
+      "action": "textbox「书籍、电影、音乐、小组、小站、成员」",
+      "url_before": "https://www.douban.com/",
+      "url_after": "https://www.douban.com/search?q=q",
+      "title_after": "搜索: q",
+      "text_before": "豆瓣\n豆瓣读书\n豆瓣电影\n豆瓣音乐\n豆瓣同城\n豆瓣小组\n豆瓣阅读\n豆瓣FM\n豆瓣时间\n豆瓣豆品\n豆瓣网\n \n\n豆瓣7.0\n\n下载豆瓣 App\n\niOS / Android 扫码直接下载\n\n热门话题  · · · · · ·  ( 去话题广场 )\n加载中...\n辟谣专区  · · · · · ·  ( 更多 )\n胡须会越剃越粗？\n注意！这些谣言勿传勿信！\n这些降雪天气相关信息都是假的（2026·12·15）\n网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）\n皮肤保湿就是补水？\n精选内容  · · · · · ·  ( 更多 )\n来自：豆瓣小组\n 豆友7264427838\n人生其实就是一场喜剧\n当我的碗从手里滑落的那一秒钟，我脑海里闪过万千念头。甚至注视着它在从笔直地下坠并且把微微焦糊的猪肉和硕大或修长的青椒撒满在我的地板上之前，我就已经在思考一会该怎么收拾这要到来的烂摊子",
+      "text_after": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣社区\n搜索：\n搜索你感兴趣的内容和人...\n首页\n浏览发现\n话题广场\n全部\n \n电影\n \n书籍\n \n音乐\n \n小组\n \n人物\n \n成员\n \n日记\n \n小站\n \n同城活动\n \n舞台剧\n \n游戏\n \n市集\n \n播客\n \n播客单集\n> 对结果不满意？让我们知道\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司\n关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+      "alerts": []
+    },
+    {
+      "step": 5,
+      "action": "link「全部」",
+      "url_before": "https://www.douban.com/search?q=q",
+      "url_after": "https://www.douban.com/search?q=q",
+      "title_after": "搜索: q",
+      "text_before": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣社区\n搜索：\n搜索你感兴趣的内容和人...\n首页\n浏览发现\n话题广场\n全部\n \n电影\n \n书籍\n \n音乐\n \n小组\n \n人物\n \n成员\n \n日记\n \n小站\n \n同城活动\n \n舞台剧\n \n游戏\n \n市集\n \n播客\n \n播客单集\n> 对结果不满意？让我们知道\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司\n关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+      "text_after": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣社区\n搜索：\n搜索你感兴趣的内容和人...\n首页\n浏览发现\n话题广场\n全部\n \n电影\n \n书籍\n \n音乐\n \n小组\n \n人物\n \n成员\n \n日记\n \n小站\n \n同城活动\n \n舞台剧\n \n游戏\n \n市集\n \n播客\n \n播客单集\n> 对结果不满意？让我们知道\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司\n关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+      "alerts": []
+    }
+  ]
+}

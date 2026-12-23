@@ -1,0 +1,69 @@
+{
+  "batch_id": "api-demo-contract-20261207143455",
+  "scenario_id": "api-demo-contract",
+  "repeat": 3,
+  "flake_class": "stable_pass",
+  "counts": {
+    "pass": 3,
+    "fail": 0,
+    "unknown": 0
+  },
+  "pass_rate": 1,
+  "token_usage": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total_tokens": 0,
+    "cost_usd": 0,
+    "messages": 0
+  },
+  "generated_at": "2026-12-07T14:35:24.133Z",
+  "runs": [
+    {
+      "run_id": "api-demo-contract-p-lowtech-lowpatience-search-20261207-1796654095112-r1",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop\\api-demo-contract-20261207143455\\r1\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "none",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 9659,
+      "env_ms": 584,
+      "agent_ms": 9075,
+      "tokens_total": 0,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "run_id": "api-demo-contract-p-lowtech-lowpatience-search-20261207-1796654104815-r2",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop\\api-demo-contract-20261207143455\\r2\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "none",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 9631,
+      "env_ms": 575,
+      "agent_ms": 9056,
+      "tokens_total": 0,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "run_id": "api-demo-contract-p-lowtech-lowpatience-search-20261207-1796654114486-r3",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop\\api-demo-contract-20261207143455\\r3\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "none",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 9638,
+      "env_ms": 574,
+      "agent_ms": 9064,
+      "tokens_total": 0,
+      "cost_usd": 0,
+      "error": null
+    }
+  ]
+}

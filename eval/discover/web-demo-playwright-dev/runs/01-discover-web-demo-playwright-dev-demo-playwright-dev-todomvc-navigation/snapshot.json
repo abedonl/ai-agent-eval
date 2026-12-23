@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-12-09T11:20:32.339Z",
+  "scenario_id": "discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation",
+  "app": "web-demo-playwright-dev",
+  "outcome": "achieved",
+  "page": {
+    "url": "https://demo.playwright.dev/todomvc/#/",
+    "title": "React • TodoMVC",
+    "text": "已打开 React • TodoMVC，页面显示正常：\n\n- 标题：React • TodoMVC\n- 主要提示：This is just a demo of TodoMVC for testing\n- 输入框：What needs to be done?\n- 页面说明：Double-click to edit a todo",
+    "alerts": [],
+    "console_errors": []
+  },
+  "expect": [],
+  "judge": {
+    "achieved": true,
+    "reasons": [
+      "结束页面已成功打开 React • TodoMVC，标题和主要页面信息正常显示，符合目标要求。"
+    ]
+  },
+  "agent_final_text": "已打开 React • TodoMVC，页面显示正常：\n\n- 标题：React • TodoMVC\n- 主要提示：This is just a demo of TodoMVC for testing\n- 输入框：What needs to be done?\n- 页面说明：Double-click to edit a todo",
+  "duration_ms": 372968,
+  "tools": 1
+}

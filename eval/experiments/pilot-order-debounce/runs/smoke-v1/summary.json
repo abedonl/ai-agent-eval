@@ -1,0 +1,530 @@
+{
+  "experiment_id": "pilot-order-debounce",
+  "experiment_tier": "pilot",
+  "config_file": "D:\\agent\\evaluation\\eval\\experiments\\pilot-order-debounce\\experiment.yaml",
+  "config": {
+    "id": "pilot-order-debounce",
+    "variant_kind": "app",
+    "experiment_tier": "pilot",
+    "hypothesis": "A 版（无输入防抖）相对 B 版（60ms 输入防抖）不提高 not_achieved_rate，且不增加重复提交",
+    "hypothesis_direction": "A_better",
+    "primary_metric": "not_achieved_rate",
+    "guardrail_metrics": [
+      "repeated_submit_rate",
+      "false_success_rate",
+      "crash_rate",
+      "hard_violation_count"
+    ],
+    "variants": {
+      "A": {
+        "app": "demo-desktop",
+        "app_version": "1.2.0-baseline",
+        "build_hash": "demo-desktop-local",
+        "config": "variants/a.yaml"
+      },
+      "B": {
+        "app": "demo-desktop-debounce",
+        "app_version": "1.2.0-input-debounce-60ms",
+        "build_hash": "demo-desktop-local+DEMO_INPUT_DEBOUNCE_MS=60",
+        "config": "variants/b.yaml"
+      }
+    },
+    "population": {
+      "personas": [
+        "p-lowtech-lowpatience-search",
+        "p-hitech-highpatience-systematic"
+      ],
+      "scenarios": [
+        "desktop-order-create-ab"
+      ]
+    },
+    "design": {
+      "assignment": "paired",
+      "replicates_per_cell": 2,
+      "max_replicates_per_cell": 40,
+      "order": "ABBA",
+      "pacing": "human",
+      "action_mode": "physical",
+      "path_memory": "none",
+      "cold_session_per_run": true,
+      "srm_check": "between_only",
+      "complete_pairs_only_for_mcnemar": true,
+      "sensitivity_analysis": "all_executed_error_as_failure",
+      "seed": 20261127,
+      "run_constraints_override": {
+        "enabled": false,
+        "max_minutes": 20,
+        "basis": "Phase 1 实测 human pacing 单 run p95 时长"
+      }
+    },
+    "analysis": {
+      "alpha": 0.05,
+      "correction": "holm",
+      "bootstrap_iters": 10000,
+      "minimum_detectable_effect": 0.1,
+      "power": 0.8,
+      "combined_method": "stratified_bootstrap",
+      "bootstrap_unit": "pair",
+      "heterogeneity": "cochran_q"
+    },
+    "decision_policy": {
+      "metric_direction": "lower_is_better",
+      "evaluation_order": [
+        "hypothesis_form",
+        "guardrails_veto",
+        "inconclusive",
+        "mixed",
+        "ship",
+        "do_not_ship"
+      ],
+      "two_sided_policy": "no_ship",
+      "ship_if": [
+        "primary_favors_winner",
+        "ci_excludes_no_effect",
+        "no_new_blocker",
+        "guardrails_pass"
+      ],
+      "mixed_if": [
+        "primary_favors_winner",
+        "winner_has_new_major_or_blocker"
+      ],
+      "do_not_ship_if": [
+        "primary_favors_loser",
+        "ci_includes_no_effect"
+      ],
+      "inconclusive_if": [
+        "valid_yield_below_tier_threshold",
+        "complete_pair_rate_below_tier_threshold",
+        "both_error_rate_above_tier_threshold",
+        "ci_half_width_gt_mde",
+        "incomplete_pair_rate_above_tier_threshold",
+        "pacing_alignment_failed",
+        "abandon_timeout_diff_gt_5pp"
+      ]
+    },
+    "guardrails": {
+      "min_valid_yield_on_design": {
+        "pilot": 0.75,
+        "confirmatory": 0.9
+      },
+      "max_both_error_rate": {
+        "pilot": 0.1,
+        "confirmatory": 0.05
+      },
+      "min_complete_pair_rate": {
+        "pilot": 0.55,
+        "confirmatory": 0.8
+      },
+      "max_incomplete_pair_rate": {
+        "pilot": 0.45,
+        "confirmatory": 0.2
+      },
+      "max_ci_half_width": 0.1,
+      "max_cost_usd": 120,
+      "max_wall_clock_hours": 16,
+      "repeated_submit_abs_increase_pp": 5,
+      "false_success_abs_increase_pp": 5,
+      "abandon_timeout_abs_increase_pp": 5,
+      "crash_rate_max": 0.01,
+      "hard_violation_count_max": 0,
+      "cost_scope": [
+        "agent_tokens",
+        "judge_tokens",
+        "wall_clock"
+      ]
+    }
+  },
+  "requested_replicates_per_cell": 10,
+  "effective_replicates_per_cell": 2,
+  "run_seed_override": null,
+  "experiment_rng_seed": 20261127,
+  "started_at": "2026-11-26T16:38:25.097Z",
+  "duration_ms": 369042,
+  "runs": [
+    {
+      "arm": "A",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 0,
+      "run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711105196",
+      "run_seed": 2090039222,
+      "outcome": "achieved",
+      "duration_ms": 106829,
+      "variant_app": "demo-desktop",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 0,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "B",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 0,
+      "run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711212130",
+      "run_seed": 2090039222,
+      "outcome": "achieved",
+      "duration_ms": 34488,
+      "variant_app": "demo-desktop-debounce",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 1,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "B",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 1,
+      "run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711246737",
+      "run_seed": 325565816,
+      "outcome": "achieved",
+      "duration_ms": 21902,
+      "variant_app": "demo-desktop-debounce",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 0,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "A",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 1,
+      "run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711268755",
+      "run_seed": 325565816,
+      "outcome": "achieved",
+      "duration_ms": 21812,
+      "variant_app": "demo-desktop",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 1,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "A",
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 0,
+      "run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711290695",
+      "run_seed": 573442810,
+      "outcome": "achieved",
+      "duration_ms": 32217,
+      "variant_app": "demo-desktop",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 0,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "B",
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 0,
+      "run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711323028",
+      "run_seed": 573442810,
+      "outcome": "achieved",
+      "duration_ms": 41979,
+      "variant_app": "demo-desktop-debounce",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 1,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "B",
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 1,
+      "run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711365113",
+      "run_seed": 1869267507,
+      "outcome": "achieved",
+      "duration_ms": 68413,
+      "variant_app": "demo-desktop-debounce",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 0,
+      "order_source": "abba_cycle"
+    },
+    {
+      "arm": "A",
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 1,
+      "run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711433652",
+      "run_seed": 1869267507,
+      "outcome": "achieved",
+      "duration_ms": 40472,
+      "variant_app": "demo-desktop",
+      "orders_total": 1,
+      "duplicate_submit": false,
+      "budget_exceeded": null,
+      "oracle_conflict": false,
+      "judge_achieved": true,
+      "schedule_position": 1,
+      "order_source": "abba_cycle"
+    }
+  ],
+  "pairs": [
+    {
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 0,
+      "a": "achieved",
+      "b": "achieved",
+      "a_run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711290695",
+      "b_run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711323028"
+    },
+    {
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 1,
+      "a": "achieved",
+      "b": "achieved",
+      "a_run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711433652",
+      "b_run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795711365113"
+    },
+    {
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 0,
+      "a": "achieved",
+      "b": "achieved",
+      "a_run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711105196",
+      "b_run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711212130"
+    },
+    {
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "replicate": 1,
+      "a": "achieved",
+      "b": "achieved",
+      "a_run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711268755",
+      "b_run_id": "desktop-order-create-ab-p-lowtech-lowpatience-search-20261125-1795711246737"
+    }
+  ],
+  "arms": {
+    "A": {
+      "arm": "A",
+      "n": 4,
+      "valid": 4,
+      "error": 0,
+      "achieved": 4,
+      "false_success": 0,
+      "abandoned": 0,
+      "not_achieved_valid": 0,
+      "valid_yield": 1,
+      "not_achieved_rate": 0,
+      "not_achieved_rate_all_executed": 0,
+      "false_success_rate": 0,
+      "duplicate_submit_rate": 0,
+      "abandon_timeout_rate": 0,
+      "oracle_conflict": 0,
+      "judge_diagnostic_count": 4,
+      "judge_achieved_rate": 1
+    },
+    "B": {
+      "arm": "B",
+      "n": 4,
+      "valid": 4,
+      "error": 0,
+      "achieved": 4,
+      "false_success": 0,
+      "abandoned": 0,
+      "not_achieved_valid": 0,
+      "valid_yield": 1,
+      "not_achieved_rate": 0,
+      "not_achieved_rate_all_executed": 0,
+      "false_success_rate": 0,
+      "duplicate_submit_rate": 0,
+      "abandon_timeout_rate": 0,
+      "oracle_conflict": 0,
+      "judge_diagnostic_count": 4,
+      "judge_achieved_rate": 1
+    }
+  },
+  "strata": [
+    {
+      "persona_id": "p-hitech-highpatience-systematic",
+      "scenario_id": "desktop-order-create-ab",
+      "designed_pairs": 2,
+      "complete_pairs": 2,
+      "incomplete_pairs": 0,
+      "both_error": 0,
+      "b": 0,
+      "c": 0,
+      "discordant": 0,
+      "discordant_proportion": 0,
+      "risk_diff": 0,
+      "mcnemar_p": 1
+    },
+    {
+      "persona_id": "p-lowtech-lowpatience-search",
+      "scenario_id": "desktop-order-create-ab",
+      "designed_pairs": 2,
+      "complete_pairs": 2,
+      "incomplete_pairs": 0,
+      "both_error": 0,
+      "b": 0,
+      "c": 0,
+      "discordant": 0,
+      "discordant_proportion": 0,
+      "risk_diff": 0,
+      "mcnemar_p": 1
+    }
+  ],
+  "bootstrap": {
+    "point_estimate": 0,
+    "ci": [
+      0,
+      0
+    ],
+    "ci_half_width": 0,
+    "ci_excludes_zero": false,
+    "iterations": 2000,
+    "strata": 2,
+    "complete_pairs": 4
+  },
+  "guardrails": {
+    "pass": true,
+    "harm_pass": true,
+    "sufficiency_pass": true,
+    "checks": [
+      {
+        "key": "valid_yield_on_design",
+        "category": "sufficiency",
+        "observed": 1,
+        "threshold": 0.75,
+        "comparator": "gte",
+        "pass": true,
+        "detail": "valid 8 / designed runs 8"
+      },
+      {
+        "key": "complete_pair_rate",
+        "category": "sufficiency",
+        "observed": 1,
+        "threshold": 0.55,
+        "comparator": "gte",
+        "pass": true,
+        "detail": "complete 4 / designed pairs 4"
+      },
+      {
+        "key": "incomplete_pair_rate",
+        "category": "sufficiency",
+        "observed": 0,
+        "threshold": 0.45,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "A_only + B_only 0 / designed pairs 4"
+      },
+      {
+        "key": "both_error_rate",
+        "category": "sufficiency",
+        "observed": 0,
+        "threshold": 0.1,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "both_error 0 / designed pairs 4"
+      },
+      {
+        "key": "repeated_submit_rate_increase",
+        "category": "harm",
+        "observed": 0,
+        "threshold": 0.05,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "B-A 0.0pp; runs with duplicate submit / all_executed"
+      },
+      {
+        "key": "false_success_rate_increase",
+        "category": "harm",
+        "observed": 0,
+        "threshold": 0.05,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "B-A 0.0pp"
+      },
+      {
+        "key": "crash_rate",
+        "category": "harm",
+        "observed": 0,
+        "threshold": 0.01,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "max(A,B) error / all_executed"
+      },
+      {
+        "key": "hard_violation_count",
+        "category": "harm",
+        "observed": 0,
+        "threshold": 0,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "not instrumented in harness v1; deny-rule events are recorded in trace but not counted here"
+      },
+      {
+        "key": "abandon_timeout_diff",
+        "category": "sufficiency",
+        "observed": 0,
+        "threshold": 0.05,
+        "comparator": "lte",
+        "pass": true,
+        "detail": "|A-B| 0.0pp; timeout-abandoned / all_executed"
+      }
+    ],
+    "designed_runs": 8,
+    "designed_pairs": 4,
+    "pair_counts": {
+      "complete": 4,
+      "incomplete": 0,
+      "both_error": 0
+    },
+    "valid_yield_on_design": 1
+  },
+  "decision": {
+    "label": "no_signal",
+    "winner": "A",
+    "ship_label": null,
+    "point_estimate": 0,
+    "ci": [
+      0,
+      0
+    ],
+    "favors_winner": false,
+    "ci_excludes_zero_in_favorable_direction": false,
+    "reasons": [
+      "point_estimate_not_favoring_winner"
+    ],
+    "evaluation_trace": [
+      "hypothesis_form: pass",
+      "harm_guardrails: pass",
+      "sufficiency: pass",
+      "sensitivity: aligned",
+      "pilot_signal: no_signal"
+    ]
+  },
+  "summary_file": "eval\\experiments\\pilot-order-debounce\\runs\\smoke-v1\\summary.json",
+  "report_file": "eval\\experiments\\pilot-order-debounce\\runs\\smoke-v1\\report.md",
+  "runs_file": "eval\\experiments\\pilot-order-debounce\\runs\\smoke-v1\\runs.json"
+}

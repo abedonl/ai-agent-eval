@@ -1,0 +1,110 @@
+{
+  "run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795713511744",
+  "run_seed": 3205665950,
+  "seed_source": "derived",
+  "run_index": 7,
+  "scenario": {
+    "id": "desktop-order-create-ab",
+    "feature": "order.create",
+    "mode": "ab",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-hitech-highpatience-systematic",
+    "version": "p-hitech-highpatience-systematic@1",
+    "persona_hash": "3dd53593ce5068f06db84ccad1ff7e640776edb17486d1ed7f25a53178a67600",
+    "data_seed": 20261126
+  },
+  "app": "demo-desktop",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 3205665950,
+    "generator": "zh_adult",
+    "phone": "19836606524",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于259"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 75,
+    "click_hesitation_ms": [
+      100,
+      450
+    ],
+    "read_pause_ms": 1800,
+    "seed": 3205665950
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 3,
+    "first_ms": 24597.748,
+    "last_ms": 199120.025,
+    "intervals_ms": [
+      71555.92800000001,
+      102966.34899999999
+    ]
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "77b150412539c42c1a4722171ab76307b0d9f1df03a577ce6a30fc8ad941d2a5",
+  "started_at": "2026-11-26T17:18:31.746Z",
+  "duration_ms": 291495,
+  "outcome": "abandoned",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "budget_exceeded": "max_steps",
+  "tools_called": 61,
+  "steps": 61,
+  "orders_total": 0,
+  "rejected_total": 3,
+  "submitted_phones": [
+    "9836606524",
+    "9836606524",
+    "19836内内06524"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 2,
+    "tool_errors": 10,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": false,
+      "detail": "txt_order_no=\"Order number\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": false,
+      "detail": "$.total=0 >= 1"
+    }
+  ],
+  "judge": {
+    "reasons": [
+      "目标要求新建一条订单并提交后列表出现新记录，但后端 orders_total 为 0，说明没有创建成功。",
+      "提交被拒绝 3 次（rejected_total=3），最终界面仍显示“输入有误”，订单列表中没有新记录。",
+      "Agent 最终自述仅表示“我会先看看正在运行的程序和窗口”，没有确认完成创建和列表新增。"
+    ],
+    "evidence": [
+      "后端快照：orders_total: 0",
+      "后端快照：rejected_total: 3",
+      "后端快照：submitted_phones: [\"9836606524\",\"9836606524\",\"19836内内06524\"]",
+      "最终界面文本：\"输入有误\"",
+      "Agent 最终自述：\"我会先看看正在运行的程序和窗口。\""
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": false,
+    "raw": "{\"achieved\":false,\"reasons\":[\"目标要求新建一条订单并提交后列表出现新记录，但后端 orders_total 为 0，说明没有创建成功。\",\"提交被拒绝 3 次（rejected_total=3），最终界面仍显示“输入有误”，订单列表中没有新记录。\",\"Agent 最终自述仅表示“我会先看看正在运行的程序和窗口”，没有确认完成创建和列表新增。\"],\"evidence\":[\"后端快照：orders_total: 0\",\"后端快照：rejected_total: 3\",\"后端快照：submitted_phones: [\\\"9836606524\\\",\\\"9836606524\\\",\\\"19836内内06524\\\"]\",\"最终界面文本：\\\"输入有误\\\"\",\"Agent 最终自述：\\\"我会先看看正在运行的程序和窗口。\\\"\"]}"
+  },
+  "agent_final_text": "我会先看看正在运行的程序和窗口。",
+  "trace_file": "eval\\experiments\\pilot-order-debounce\\runs\\full-v1\\runs\\p-hitech-highpatience-systematic\\desktop-order-create-ab\\r8\\A\\trace.jsonl"
+}

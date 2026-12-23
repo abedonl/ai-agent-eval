@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Behaviour test tree</title>
+<style>
+  body{font-family:"Segoe UI",system-ui,sans-serif;margin:0;background:#f5f7f8;color:#263238}
+  header{padding:18px 24px;background:#fff;border-bottom:1px solid #e0e6e8;position:relative}
+  h1{font-size:18px;margin:0 0 6px}
+  .legend{display:flex;gap:16px;font-size:12px;color:#546e7a}
+  .meta{font-size:13px;color:#37474f;margin-bottom:8px}
+  .meta code{background:#eceff1;padding:1px 5px;border-radius:3px}
+  .goal{color:#607d8b;margin-top:3px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+  .canvas{margin:16px 24px;background:#fff;border:1px solid #e0e6e8;border-radius:8px;overflow:auto;padding:8px}
+  
+  .node{cursor:pointer}
+  .node rect,.node polygon{transition:stroke-width .12s ease,filter .12s ease}
+  .node:hover rect,.node:hover polygon{stroke-width:2.6;filter:drop-shadow(0 2px 3px rgba(15,23,42,.22))}
+  .node text{pointer-events:none;font-family:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+  .flow-code{font-size:9.5px;font-weight:600}
+  .flow-label{font-size:11px}
+  .flow-badge{font-size:9.5px;font-weight:600;fill:#fff}
+
+  .reds{margin:0 24px 24px;background:#fff;border:1px solid #ffcdd2;border-radius:8px;padding:12px 16px}
+  .reds h2{margin:0 0 8px;font-size:13px;color:#c62828}
+  .reds li{font-size:12px;margin:4px 0}
+  .reds small{color:#78909c}
+  .status{padding:1px 7px;border-radius:9px;font-size:10px;color:#fff;margin:0 4px}
+  .status.open,.status.regressed{background:#c62828}
+  .status.not_seen{background:#90a4ae}
+  .status.fixed{background:#2e7d32}
+  .status.verified{background:#1565c0}
+  #panel{position:fixed;right:0;top:0;bottom:0;width:380px;background:#1e272e;color:#eceff1;padding:16px;font:12px/1.6 Consolas,monospace;overflow:auto;transform:translateX(100%);transition:transform .18s;white-space:pre-wrap;z-index:9}
+  #panel.open{transform:none}
+  .zoom{position:absolute;right:24px;top:18px;display:flex;gap:6px;align-items:center}
+  .zoom button{font:11px/1 "Segoe UI",sans-serif;padding:4px 8px;border:1px solid #cfd8dc;background:#fff;color:#37474f;border-radius:4px;cursor:pointer}
+  .zoom button:hover{background:#eceff1}
+  .zoom button.active{background:#37474f;border-color:#37474f;color:#fff}
+  .zoom span{font:11px/1 "Segoe UI",sans-serif;color:#78909c;min-width:34px}
+</style></head><body>
+<header><h1>web-demo-playwright-dev 自主发现行为树</h1>
+<div class="zoom">
+  <button data-zoom="fit" class="active">适应宽度</button>
+  <button data-zoom="1">100%</button>
+  <button data-zoom="0.7">70%</button>
+  <button data-zoom="0.45">45%</button>
+  <span id="zoom-label"></span>
+</div>
+<div class="meta">
+  1 runs · 4 nodes · 0 red
+  <div class="goal">目标：自动识别出的功能任务：每个 run 是一条路径，共享前缀折叠。</div>
+</div>
+<div class="legend">
+  <span><i class="dot" style="background:#2e7d32"></i>ok</span>
+  <span><i class="dot" style="background:#f9a825"></i>warn</span>
+  <span><i class="dot" style="background:#c62828"></i>fail</span>
+  <span>1 runs merged · 4 nodes · 0 red · 适应宽度看全树 · 点节点看每个 run 的证据</span>
+</div></header>
+<div class="canvas"><svg width="772" height="86" viewBox="0 0 772 86" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="flow-arrow-e63c8f75" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+    <path d="M152,37 L196,37" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#flow-arrow-e63c8f75)"/><path d="M348,37 L392,37" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#flow-arrow-e63c8f75)"/><path d="M544,37 L588,37" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#flow-arrow-e63c8f75)"/><g class="node" data-node='{&quot;id&quot;:&quot;root&quot;,&quot;label&quot;:&quot;start&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ok&quot;:1,&quot;warn&quot;:0,&quot;fail&quot;:0,&quot;drops&quot;:0,&quot;runs&quot;:[{&quot;run_id&quot;:&quot;discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation-p-lowtech-lowpatience-search-20261125-1796814859364&quot;,&quot;arm&quot;:&quot;human&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ts_mono&quot;:0}]}'><title>start · ok</title><rect x="0" y="12" width="152" height="50" rx="18" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/><text class="flow-code" x="9" y="30.5" fill="#15803d">01 · 入口</text><text class="flow-label" x="9" y="50.5" fill="#263238">start</text></g><g class="node" data-node='{&quot;id&quot;:&quot;70b86c38d8e76468&quot;,&quot;label&quot;:&quot;打开 https://demo.playwright.dev/todomvc/&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ok&quot;:1,&quot;warn&quot;:0,&quot;fail&quot;:0,&quot;drops&quot;:0,&quot;runs&quot;:[{&quot;run_id&quot;:&quot;discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation-p-lowtech-lowpatience-search-20261125-1796814859364&quot;,&quot;arm&quot;:&quot;human&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ts_mono&quot;:226170}]}'><title>打开 https://demo.playwright.dev/todomvc/ · ok</title><rect x="196" y="12" width="152" height="50" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/><text class="flow-code" x="205" y="30.5" fill="#15803d">02 · 操作</text><text class="flow-label" x="205" y="50.5" fill="#263238">打开 https://demo.playwrig…</text></g><g class="node" data-node='{&quot;id&quot;:&quot;06b3be3f38ae8330&quot;,&quot;label&quot;:&quot;结果：achieved（验收全过）&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ok&quot;:1,&quot;warn&quot;:0,&quot;fail&quot;:0,&quot;drops&quot;:0,&quot;runs&quot;:[{&quot;run_id&quot;:&quot;discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation-p-lowtech-lowpatience-search-20261125-1796814859364&quot;,&quot;arm&quot;:&quot;human&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ts_mono&quot;:0}]}'><title>结果：achieved（验收全过） · ok</title><rect x="392" y="12" width="152" height="50" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/><text class="flow-code" x="401" y="30.5" fill="#15803d">03 · 判定</text><text class="flow-label" x="401" y="50.5" fill="#263238">结果：achieved（验收全…</text></g><g class="node" data-node='{&quot;id&quot;:&quot;d800b327533bd7ee&quot;,&quot;label&quot;:&quot;验收：goal_judge ✓&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ok&quot;:1,&quot;warn&quot;:0,&quot;fail&quot;:0,&quot;drops&quot;:0,&quot;runs&quot;:[{&quot;run_id&quot;:&quot;discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation-p-lowtech-lowpatience-search-20261125-1796814859364&quot;,&quot;arm&quot;:&quot;human&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;ts_mono&quot;:0}]}'><title>验收：goal_judge ✓ · ok</title><rect x="588" y="12" width="152" height="50" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/><text class="flow-code" x="597" y="30.5" fill="#15803d">04 · 判定</text><text class="flow-label" x="597" y="50.5" fill="#263238">验收：goal_judge ✓</text></g>
+  </svg></div>
+<section class="reds"><h2>Red nodes</h2><ul><li>none</li></ul></section>
+<div id="panel">Click a node.</div>
+<script>
+  const panel = document.getElementById('panel');
+  const canvas = document.querySelector('.canvas');
+  const svg = canvas ? canvas.querySelector('svg') : null;
+  const zoomLabel = document.getElementById('zoom-label');
+  const setZoom = (z) => {
+    if (!svg) return;
+    svg.style.zoom = z;
+    if (zoomLabel) zoomLabel.textContent = Math.round(z * 100) + '%';
+  };
+  const fitZoom = () => {
+    const available = (canvas ? canvas.clientWidth : 0) - 24;
+    const width = svg && svg.viewBox.baseVal ? svg.viewBox.baseVal.width : 0;
+    if (!available || !width) return;
+    setZoom(Math.min(1, available / width));
+  };
+  document.querySelectorAll('.zoom button').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.zoom button').forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      if (button.dataset.zoom === 'fit') fitZoom();
+      else setZoom(Number(button.dataset.zoom));
+    });
+  });
+  fitZoom();
+  window.addEventListener('resize', () => {
+    const active = document.querySelector('.zoom button.active');
+    if (active && active.dataset.zoom === 'fit') fitZoom();
+  });
+  document.querySelectorAll('.node').forEach((el) => {
+    el.addEventListener('click', () => {
+      panel.textContent = JSON.stringify(JSON.parse(el.dataset.node), null, 2);
+      panel.classList.add('open');
+    });
+  });
+</script>
+</body></html>

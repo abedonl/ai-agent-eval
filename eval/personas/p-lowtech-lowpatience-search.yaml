@@ -1,0 +1,34 @@
+version: 1
+personas:
+  - id: p-lowtech-lowpatience-search
+    version: 1
+    cognitive:
+      testing_mindset: opportunistic
+      exploration_strategy: search_first
+      reading_style: skim
+      error_handling: refill
+      patience_threshold: 2
+      give_up_conditions: [error_3_times, loading_gt_8s, unclear_label]
+      knowledge_boundary: [finance_terms, advanced_settings]
+    motor:
+      typing_speed_cpm: 120
+      key_pause_ms: [80, 220]
+      backspace_rate: 0.12
+      mouse_speed: slow
+      click_scatter_px: 6
+      hesitation_ms: [300, 1200]
+      reading_pause_per_100_chars_ms: 900
+    capability:
+      technical_comfort: 1
+      domain_knowledge: novice
+      language: zh-CN
+    data:
+      seed: 20261125
+      generator: zh_adult
+      edge_inputs: [invalid_phone, long_text]
+    constraints:
+      deny_actions: [delete_all, real_payment, uninstall]
+      max_steps: 40
+      max_minutes: 15
+      max_cost_usd: 1.5
+      cost_scope: llm_tokens

@@ -1,0 +1,77 @@
+{
+  "app": "demo-desktop-accept-invalid",
+  "platform": "desktop",
+  "started_at": "2026-11-29T12:28:12.792Z",
+  "entry_url": "desktop:Demo Order",
+  "account": null,
+  "auth": {
+    "attempted": false,
+    "ok": true,
+    "detail": "桌面应用，无需登录"
+  },
+  "surfaces": [
+    {
+      "id": "demo-order",
+      "label": "Demo Order",
+      "kind": "window",
+      "path": [],
+      "url": "",
+      "title": "Demo Order",
+      "headings": [
+        "Phone",
+        "Order no",
+        "Ready",
+        "Demo Order"
+      ],
+      "text": "Demo Order · Phone · Phone input · Submit order · Delete all orders · Order no · Order number · Ready · Order list",
+      "controls": [
+        "Window: Demo Order",
+        "Text: Phone",
+        "Edit: Phone input",
+        "Button: Submit order",
+        "Button: Delete all orders",
+        "Text: Order no",
+        "Edit: Order number",
+        "Text: Ready",
+        "List: Order list",
+        "TitleBar: Demo Order",
+        "MenuBar: 系统",
+        "MenuItem: 系统",
+        "Button: 最小化",
+        "Button: 最大化",
+        "Button: 关闭"
+      ],
+      "fields": [
+        {
+          "label": "Phone input",
+          "role": "edit",
+          "input_type": "text",
+          "required": false
+        },
+        {
+          "label": "Order number",
+          "role": "edit",
+          "input_type": "text",
+          "required": false
+        }
+      ],
+      "buttons": [
+        "Submit order",
+        "Delete all orders",
+        "最小化",
+        "最大化",
+        "关闭"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "Demo Order",
+      "navigable": true
+    }
+  ],
+  "skipped": [],
+  "budget": {
+    "max_surfaces": 8,
+    "elapsed_ms": 1966,
+    "exhausted": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-02T14:12:10.578Z",
+  "scenario_id": "discover-web-www-bilibili-com-www-bilibili-com-validation",
+  "app": "web-www-bilibili-com",
+  "outcome": "error",
+  "page": {
+    "url": "https://search.bilibili.com/all?vt=20700624&keyword=%E6%9D%8E%E5%A4%A7%E9%9C%84&search_source=1&from_source=web_recommend_search",
+    "title": "李大霄-哔哩哔哩_bilibili",
+    "text": "已按任务完成尝试，结果如下：\n\n**操作过程**\n1. 打开 https://www.bilibili.com/ 首页，点击顶部搜索框（此时框内只有灰色占位/热搜词「李大霄」，我并未输入任何字符）。\n2. 直接按回车提交 → 页面跳转到了 `search.bilibili.com/all?keyword=李大霄...`，出现了一整页「李大霄」的搜索结果（视频、用户、专栏等）。\n3. 回到首页重做一遍：点击搜索框后直接回车 → 同样跳转并生成「李大霄」的结果页。\n4. 在结果页把搜索框中的文字清空（Ctrl+A、Backspace）后回车，再点「搜索」按钮 → 页面毫无变化、也没有任何提示，旧结果继续显示。\n\n**判定相关结论**\n- 未出现「请输入关键词」之类的空关键词提示。\n- 也没有停留在首页：首页搜索框为空回车时，系统把占位热搜词当成了搜索词，生成了完整的搜索结果页（不是空白结果页，但也不是用户输入的内容）。\n- 结果页搜索框清空后提交则完全无反馈（静默无响应）。\n\n已记录一条体验摩擦（major）：空搜索无提示、占位热词被当成搜索词提交。",
+    "alerts": [],
+    "console_errors": [
+      "console: Permissions policy violation: unload is not allowed in this document."
+    ]
+  },
+  "expect": [],
+  "judge": {
+    "achieved": false,
+    "reasons": [
+      "目标期望的「空关键词提交后停留首页或出现请输入关键词提示」在结束状态和 observed_changes 中都不存在：结束页是 keyword=李大霄 的完整搜索结果页，全程无任何空关键词提示；且 agent 从未真正进行空内容提交（搜索框元素名/值一直为「李大霄」），无法证明空提交行为被正确处理。"
+    ]
+  },
+  "agent_final_text": "已按任务完成尝试，结果如下：\n\n**操作过程**\n1. 打开 https://www.bilibili.com/ 首页，点击顶部搜索框（此时框内只有灰色占位/热搜词「李大霄」，我并未输入任何字符）。\n2. 直接按回车提交 → 页面跳转到了 `search.bilibili.com/all?keyword=李大霄...`，出现了一整页「李大霄」的搜索结果（视频、用户、专栏等）。\n3. 回到首页重做一遍：点击搜索框后直接回车 → 同样跳转并生成「李大霄」的结果页。\n4. 在结果页把搜索框中的文字清空（Ctrl+A、Backspace）后回车，再点「搜索」按钮 → 页面毫无变化、也没有任何提示，旧结果继续显示。\n\n**判定相关结论**\n- 未出现「请输入关键词」之类的空关键词提示。\n- 也没有停留在首页：首页搜索框为空回车时，系统把占位热搜词当成了搜索词，生成了完整的搜索结果页（不是空白结果页，但也不是用户输入的内容）。\n- 结果页搜索框清空后提交则完全无反馈（静默无响应）。\n\n已记录一条体验摩擦（major）：空搜索无提示、占位热词被当成搜索词提交。",
+  "duration_ms": 356931,
+  "tools": 11
+}

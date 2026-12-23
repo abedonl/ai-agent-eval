@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-t-bilibili-com-surface-ec3fd7-navigation
+    app: web-t-bilibili-com
+    feature: web-t-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在“动态首页-哔哩哔哩”点击页面上的“注册”按钮，期望进入注册页面或弹出注册表单，出现注册相关标题/入口。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - surface-ec3fd7

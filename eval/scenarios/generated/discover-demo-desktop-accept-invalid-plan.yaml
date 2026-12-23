@@ -1,0 +1,93 @@
+version: 1
+scenarios:
+  - id: discover-demo-desktop-accept-invalid-demo-order-happy-path
+    app: demo-desktop-accept-invalid
+    feature: demo-desktop-accept-invalid.discover
+    platform: desktop
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Demo Order 界面的 Phone input 中填入 13800138000，在 Order number 中填入 A1001，然后点击
+      Submit order，期望 Order list 中出现包含 A1001 与 13800138000 的新订单记录，并且状态显示为 Ready
+      判定要点：查看 Order list 是否新增一条字段值与输入一致的订单，且没有报错提示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - demo-order
+  - id: discover-demo-desktop-accept-invalid-demo-order-validation
+    app: demo-desktop-accept-invalid
+    feature: demo-desktop-accept-invalid.discover
+    platform: desktop
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Demo Order 界面让 Phone input 留空，仅在 Order number 中填入 B2002，然后点击 Submit
+      order，期望界面给出必填或格式校验提示，并且 Order list 不新增订单记录 判定要点：出现校验或错误提示文案，且 Order list
+      条数与提交前一致
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - demo-order
+  - id: discover-demo-desktop-accept-invalid-demo-order-validation-1
+    app: demo-desktop-accept-invalid
+    feature: demo-desktop-accept-invalid.discover
+    platform: desktop
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Demo Order 界面的 Phone input 中填入非法内容 abc，在 Order number 中填入 C3003，然后点击
+      Submit order，期望出现电话号码格式不合法的提示，且不产生新订单 判定要点：出现针对手机号格式的错误提示，Order list
+      无新增脏数据
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - demo-order
+  - id: discover-demo-desktop-accept-invalid-demo-order-navigation
+    app: demo-desktop-accept-invalid
+    feature: demo-desktop-accept-invalid.discover
+    platform: desktop
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Demo Order 界面依次点击 最小化 与 最大化 按钮，期望窗口状态相应变化且窗口内容 Demo Order 仍可正常显示
+      判定要点：窗口最小化后可从任务栏恢复，最大化后标题与表单控件仍完整可见
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - demo-order

@@ -1,0 +1,1130 @@
+{
+  "app": "web-www-douban-com",
+  "platform": "web",
+  "generated_at": "2026-12-21T16:15:28.694Z",
+  "states": [
+    {
+      "id": "state:www-douban-com",
+      "surface_id": "www-douban-com",
+      "label": "豆瓣",
+      "path": [],
+      "url": "https://www.douban.com/",
+      "signature": "https://www.douban.com/|豆瓣|q|搜索|link: 18回应 133赞 2转发,link: 194回应 1300赞 152转发,link: 4回应 69赞 0转发,link: 下载豆瓣 App,link: 去话题广场,link: 咕噜咕噜o0o0,link: 小组,link: 怎么感觉越养，越把她养年轻了？,link: 新组,link: 更多,link: 注意！这些谣言勿传勿信！,link: 皮肤保湿就是补水？,link: 网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）,link: 考研考公觉得太累考不上，所以攒钱出国。努力为懒创造舒适的环境。,link: 豆瓣,link: 豆瓣FM,link: 豆瓣同城,link: 豆瓣小组,link: 豆瓣时间,link: 豆瓣电影,link: 豆瓣读书,link: 豆瓣豆品,link: 豆瓣阅读,link: 豆瓣音乐,link: 这些降雪天气相关信息都是假的（2026·12·15）,link: 追剧,link: 阿薛,link: 阿薛的广播：,link: 飒粒,textbox: 书籍、电影、音乐、小组、小站、成员",
+      "kind": "entry",
+      "controls": [
+        "link: 豆瓣",
+        "link: 豆瓣读书",
+        "link: 豆瓣电影",
+        "link: 豆瓣音乐",
+        "link: 豆瓣同城",
+        "link: 豆瓣小组",
+        "link: 豆瓣阅读",
+        "link: 豆瓣FM",
+        "link: 豆瓣时间",
+        "link: 豆瓣豆品",
+        "textbox: 书籍、电影、音乐、小组、小站、成员",
+        "link: 下载豆瓣 App",
+        "link: 去话题广场",
+        "link: 更多",
+        "link: 注意！这些谣言勿传勿信！",
+        "link: 这些降雪天气相关信息都是假的（2026·12·15）",
+        "link: 网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）",
+        "link: 皮肤保湿就是补水？",
+        "link: 阿薛",
+        "link: 阿薛的广播：",
+        "link: 4回应 69赞 0转发",
+        "link: 咕噜咕噜o0o0",
+        "link: 考研考公觉得太累考不上，所以攒钱出国。努力为懒创造舒适的环境。",
+        "link: 194回应 1300赞 152转发",
+        "link: 飒粒",
+        "link: 怎么感觉越养，越把她养年轻了？",
+        "link: 18回应 133赞 2转发",
+        "link: 小组",
+        "link: 新组",
+        "link: 追剧"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "q"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "entry",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-location-beijing",
+      "surface_id": "www-douban-com-location-beijing",
+      "label": "豆瓣同城",
+      "path": [
+        "豆瓣同城"
+      ],
+      "url": "https://www.douban.com/location/beijing/",
+      "signature": "https://www.douban.com/location/beijing/|豆瓣同城_北京|活动 / 舞台剧 / 地点|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 上海,link: 下载豆瓣客户端,link: 主办方,link: 北京,link: 同城,link: 小组,link: 广州,link: 成都,link: 播客,link: 时间,link: 杭州,link: 武汉,link: 深圳,link: 游戏,link: 电影,link: 登录/注册,link: 舞台剧,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣同城-北京,link: 近期活动,link: 阅读,link: 音乐,textbox: 活动 / 舞台剧 / 地点",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "textbox: 活动 / 舞台剧 / 地点",
+        "link: 豆瓣同城-北京",
+        "link: 北京",
+        "link: 近期活动",
+        "link: 主办方",
+        "link: 舞台剧",
+        "link: 上海",
+        "link: 广州",
+        "link: 武汉",
+        "link: 成都",
+        "link: 深圳",
+        "link: 杭州"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "活动 / 舞台剧 / 地点"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣同城",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-group-explore",
+      "surface_id": "www-douban-com-group-explore",
+      "label": "豆瓣小组",
+      "path": [
+        "豆瓣小组"
+      ],
+      "url": "https://www.douban.com/group/explore",
+      "signature": "https://www.douban.com/group/explore|讨论精选（豆瓣）|q|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 一下雪家里一楼院子美成了北欧童话小屋 热红酒/暖灯/圣诞树🎄,link: 下载豆瓣客户端,link: 冬雨如银针,link: 同城,link: 小组,link: 抓拍到一只举爪爪的蜂鸟🐦,link: 播客,link: 无用美学小组,link: 时间,link: 最近在整理被低估的女作家,link: 榜单图书鉴评中心小组,link: 游戏,link: 热门小组,link: 电影,link: 登录/注册,link: 讨论精选,link: 请来参观我的房间小组,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣小组,link: 豆瓣鸟组小组,link: 阅读,link: 音乐,textbox: 小组、讨论",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣小组",
+        "link: 讨论精选",
+        "link: 热门小组",
+        "textbox: 小组、讨论",
+        "link: 抓拍到一只举爪爪的蜂鸟🐦",
+        "link: 豆瓣鸟组小组",
+        "link: 一下雪家里一楼院子美成了北欧童话小屋 热红酒/暖灯/圣诞树🎄",
+        "link: 请来参观我的房间小组",
+        "link: 冬雨如银针",
+        "link: 无用美学小组",
+        "link: 最近在整理被低估的女作家",
+        "link: 榜单图书鉴评中心小组"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "q"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣小组",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-doubanapp-frodo",
+      "surface_id": "www-douban-com-doubanapp-frodo",
+      "label": "下载豆瓣客户端",
+      "path": [
+        "豆瓣同城",
+        "下载豆瓣客户端"
+      ],
+      "url": "https://www.douban.com/doubanapp/frodo?channel=top-nav&os=Other&wechat=0&client_uri=&referer=https%3A%2F%2Fwww.douban.com%2Flocation%2Fbeijing%2F",
+      "signature": "https://www.douban.com/doubanapp/frodo?channel=top-nav&os=Other&wechat=0&client_uri=&referer=https%3A%2F%2Fwww.douban.com%2Flocation%2Fbeijing%2F|豆瓣 App|||link: 权限列表 >,link: 豆瓣个人信息保护政策 >",
+      "kind": "surface",
+      "controls": [
+        "link: 豆瓣个人信息保护政策 >",
+        "link: 权限列表 >"
+      ],
+      "buttons": [],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "下载豆瓣客户端",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+      "surface_id": "apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+      "label": "iPhone",
+      "path": [
+        "豆瓣同城",
+        "iPhone"
+      ],
+      "url": "https://apps.apple.com/cn/app/%E8%B1%86%E7%93%A3/id907002334",
+      "signature": "https://apps.apple.com/cn/app/%E8%B1%86%E7%93%A3/id907002334|‎豆瓣 App - App Store|搜索框|App,App 隐私,Today,iPhone 专区,iPhone、iPad,上一页,上一页,下一页,下一页,健康健美,冒险,动作,娱乐,摄影与录像,效率,新功能,更多,更多,更多,更多,游戏,独立,益智解谜,类别|button: App,button: App 隐私,button: Today,button: iPhone 专区,button: iPhone、iPad,button: 健康健美,button: 冒险,button: 动作,button: 娱乐,button: 摄影与录像,button: 效率,button: 新功能,button: 更多,button: 游戏,button: 独立,button: 益智解谜,button: 类别,link: 160万个评分 4.6,link: App 隐私,link: 大小 277.8 MB,link: 年龄分级 16+ App 内控制,link: 开发者 Beijing Douwang Technology Company Limited,link: 开发者隐私政策,link: 排行榜 #23 社交,link: 评分及评论,link: 语言 ZH 简体中文,link: 豆瓣2026年度社区故事,link: 豆瓣2026年度读书榜单,link: 进一步了解,textbox: 搜索",
+      "kind": "surface",
+      "controls": [
+        "button: iPhone 专区",
+        "textbox: 搜索",
+        "button: Today",
+        "button: 游戏",
+        "button: App",
+        "button: 类别",
+        "button: 摄影与录像",
+        "button: 健康健美",
+        "button: 效率",
+        "button: 娱乐",
+        "button: 动作",
+        "button: 冒险",
+        "button: 益智解谜",
+        "button: 独立",
+        "link: 160万个评分 4.6",
+        "link: 年龄分级 16+ App 内控制",
+        "link: 排行榜 #23 社交",
+        "link: 开发者 Beijing Douwang Technology Company Limited",
+        "link: 语言 ZH 简体中文",
+        "link: 大小 277.8 MB",
+        "button: iPhone、iPad",
+        "button: 更多",
+        "link: 豆瓣2026年度读书榜单",
+        "link: 豆瓣2026年度社区故事",
+        "link: 评分及评论",
+        "button: 新功能",
+        "button: App 隐私",
+        "link: App 隐私",
+        "link: 开发者隐私政策",
+        "link: 进一步了解"
+      ],
+      "buttons": [
+        "iPhone 专区",
+        "Today",
+        "游戏",
+        "App",
+        "类别",
+        "摄影与录像",
+        "健康健美",
+        "效率",
+        "娱乐",
+        "动作",
+        "冒险",
+        "益智解谜",
+        "独立",
+        "上一页",
+        "下一页",
+        "iPhone、iPad",
+        "更多",
+        "上一页",
+        "更多",
+        "更多",
+        "更多",
+        "下一页",
+        "新功能",
+        "App 隐私"
+      ],
+      "fields": [
+        "搜索框"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "iPhone",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+      "surface_id": "nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+      "label": "Android",
+      "path": [
+        "豆瓣同城",
+        "Android"
+      ],
+      "url": "https://nenya.doubanio.com/dae/andariel/upload/apk/com.douban.frodo_douban_7.140.0_369.apk?sa_cv=62af95e3b9b109b67ed6cf1aa2d02245&sa_ct=6b295063&v=7.140.0&c=369",
+      "signature": "https://nenya.doubanio.com/dae/andariel/upload/apk/com.douban.frodo_douban_7.140.0_369.apk?sa_cv=62af95e3b9b109b67ed6cf1aa2d02245&sa_ct=6b295063&v=7.140.0&c=369|请求已被拦截||6807685842506890742,请求 ID:|button: 6807685842506890742,button: 请求 ID:",
+      "kind": "surface",
+      "controls": [
+        "button: 请求 ID:",
+        "button: 6807685842506890742"
+      ],
+      "buttons": [
+        "请求 ID:",
+        "6807685842506890742"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "Android",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-podcast",
+      "surface_id": "www-douban-com-podcast",
+      "label": "播客",
+      "path": [
+        "豆瓣同城",
+        "播客"
+      ],
+      "url": "https://www.douban.com/podcast/",
+      "signature": "https://www.douban.com/podcast/|豆瓣播客||搜索|link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 关于豆瓣,link: 同城,link: 在豆瓣工作,link: 小组,link: 帮助中心,link: 播客,link: 时间,link: 法律声明,link: 游戏,link: 电影,link: 登录/注册,link: 移动应用,link: 联系我们,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣广告,link: 豆瓣播客,link: 阅读,link: 音乐,textbox: 搜索播客节目",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣播客",
+        "textbox: 搜索播客节目",
+        "link: 关于豆瓣",
+        "link: 在豆瓣工作",
+        "link: 联系我们",
+        "link: 法律声明",
+        "link: 帮助中心",
+        "link: 移动应用",
+        "link: 豆瓣广告"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "播客",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-game",
+      "surface_id": "www-douban-com-game",
+      "label": "游戏",
+      "path": [
+        "豆瓣同城",
+        "游戏"
+      ],
+      "url": "https://www.douban.com/game/",
+      "signature": "https://www.douban.com/game/|豆瓣游戏||搜索|link: Android,link: FM,link: PC,link: PS5,link: Switch 2,link: Xbox,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 发现,link: 同城,link: 小组,link: 手游,link: 播客,link: 时间,link: 更多,link: 游戏,link: 热门,link: 电影,link: 登录/注册,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣游戏,link: 豆瓣游戏Top250 查看完整榜单,link: 阅读,link: 音乐,link: 高分,textbox: 搜索游戏",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣游戏",
+        "textbox: 搜索游戏",
+        "link: 发现",
+        "link: 热门",
+        "link: 高分",
+        "link: 豆瓣游戏Top250 查看完整榜单",
+        "link: 更多",
+        "link: PC",
+        "link: PS5",
+        "link: Xbox",
+        "link: Switch 2",
+        "link: 手游"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "游戏",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-location-drama",
+      "surface_id": "www-douban-com-location-drama",
+      "label": "舞台剧",
+      "path": [
+        "豆瓣同城",
+        "舞台剧"
+      ],
+      "url": "https://www.douban.com/location/drama/",
+      "signature": "https://www.douban.com/location/drama/|豆瓣舞台剧|活动 / 舞台剧 / 地点|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 上海,link: 下载豆瓣客户端,link: 主办方,link: 北京,link: 同城,link: 小组,link: 广州,link: 成都,link: 播客,link: 时间,link: 杭州,link: 武汉,link: 深圳,link: 游戏,link: 电影,link: 登录/注册,link: 西安,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣同城-北京,link: 近期活动,link: 阅读,link: 音乐,textbox: 活动 / 舞台剧 / 地点",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "textbox: 活动 / 舞台剧 / 地点",
+        "link: 豆瓣同城-北京",
+        "link: 北京",
+        "link: 近期活动",
+        "link: 主办方",
+        "link: 上海",
+        "link: 广州",
+        "link: 武汉",
+        "link: 成都",
+        "link: 深圳",
+        "link: 杭州",
+        "link: 西安"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "活动 / 舞台剧 / 地点"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "舞台剧",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:beijing-douban-com",
+      "surface_id": "beijing-douban-com",
+      "label": "北京",
+      "path": [
+        "豆瓣同城",
+        "北京"
+      ],
+      "url": "https://beijing.douban.com/",
+      "signature": "https://beijing.douban.com/|豆瓣同城_北京|活动 / 舞台剧 / 地点|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 上海,link: 下载豆瓣客户端,link: 主办方,link: 北京,link: 同城,link: 小组,link: 广州,link: 成都,link: 播客,link: 时间,link: 杭州,link: 武汉,link: 深圳,link: 游戏,link: 电影,link: 登录/注册,link: 舞台剧,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣同城-北京,link: 近期活动,link: 阅读,link: 音乐,textbox: 活动 / 舞台剧 / 地点",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "textbox: 活动 / 舞台剧 / 地点",
+        "link: 豆瓣同城-北京",
+        "link: 北京",
+        "link: 近期活动",
+        "link: 主办方",
+        "link: 舞台剧",
+        "link: 上海",
+        "link: 广州",
+        "link: 武汉",
+        "link: 成都",
+        "link: 深圳",
+        "link: 杭州"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "活动 / 舞台剧 / 地点"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "北京",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-location-shanghai",
+      "surface_id": "www-douban-com-location-shanghai",
+      "label": "上海",
+      "path": [
+        "豆瓣同城",
+        "上海"
+      ],
+      "url": "https://www.douban.com/location/shanghai/",
+      "signature": "https://www.douban.com/location/shanghai/|豆瓣同城_上海|活动 / 舞台剧 / 地点|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 上海,link: 下载豆瓣客户端,link: 主办方,link: 北京,link: 同城,link: 小组,link: 广州,link: 成都,link: 播客,link: 时间,link: 杭州,link: 武汉,link: 深圳,link: 游戏,link: 电影,link: 登录/注册,link: 舞台剧,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣同城-上海,link: 近期活动,link: 阅读,link: 音乐,textbox: 活动 / 舞台剧 / 地点",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "textbox: 活动 / 舞台剧 / 地点",
+        "link: 豆瓣同城-上海",
+        "link: 上海",
+        "link: 近期活动",
+        "link: 主办方",
+        "link: 舞台剧",
+        "link: 北京",
+        "link: 广州",
+        "link: 武汉",
+        "link: 成都",
+        "link: 深圳",
+        "link: 杭州"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "活动 / 舞台剧 / 地点"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "上海",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-location-guangzhou",
+      "surface_id": "www-douban-com-location-guangzhou",
+      "label": "广州",
+      "path": [
+        "豆瓣同城",
+        "广州"
+      ],
+      "url": "https://www.douban.com/location/guangzhou/",
+      "signature": "https://www.douban.com/location/guangzhou/|豆瓣同城_广州|活动 / 舞台剧 / 地点|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 上海,link: 下载豆瓣客户端,link: 主办方,link: 北京,link: 同城,link: 小组,link: 广州,link: 成都,link: 播客,link: 时间,link: 杭州,link: 武汉,link: 深圳,link: 游戏,link: 电影,link: 登录/注册,link: 舞台剧,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣同城-广州,link: 近期活动,link: 阅读,link: 音乐,textbox: 活动 / 舞台剧 / 地点",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "textbox: 活动 / 舞台剧 / 地点",
+        "link: 豆瓣同城-广州",
+        "link: 广州",
+        "link: 近期活动",
+        "link: 主办方",
+        "link: 舞台剧",
+        "link: 北京",
+        "link: 上海",
+        "link: 武汉",
+        "link: 成都",
+        "link: 深圳",
+        "link: 杭州"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "活动 / 舞台剧 / 地点"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "广州",
+      "status": "uncovered"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-location-beijing",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣同城",
+      "action": "豆瓣同城",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城"
+    },
+    {
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-group-explore",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣小组",
+      "action": "豆瓣小组",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-doubanapp-frodo",
+      "from_label": "豆瓣同城",
+      "to_label": "下载豆瓣客户端",
+      "action": "下载豆瓣客户端",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+      "from_label": "豆瓣同城",
+      "to_label": "iPhone",
+      "action": "iPhone",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334:iPhone"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+      "from_label": "豆瓣同城",
+      "to_label": "Android",
+      "action": "Android",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub:Android"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-podcast",
+      "from_label": "豆瓣同城",
+      "to_label": "播客",
+      "action": "播客",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:www-douban-com-podcast:播客"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-game",
+      "from_label": "豆瓣同城",
+      "to_label": "游戏",
+      "action": "游戏",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:www-douban-com-game:游戏"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-location-drama",
+      "from_label": "豆瓣同城",
+      "to_label": "舞台剧",
+      "action": "舞台剧",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-drama:舞台剧"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:beijing-douban-com",
+      "from_label": "豆瓣同城",
+      "to_label": "北京",
+      "action": "北京",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:beijing-douban-com:北京"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-location-shanghai",
+      "from_label": "豆瓣同城",
+      "to_label": "上海",
+      "action": "上海",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-shanghai:上海"
+    },
+    {
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-location-guangzhou",
+      "from_label": "豆瓣同城",
+      "to_label": "广州",
+      "action": "广州",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-guangzhou:广州"
+    }
+  ],
+  "variants": [],
+  "paths": [
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+      "label": "豆瓣 → 豆瓣同城",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+      "label": "豆瓣 → 豆瓣小组",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-group-explore"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+      "label": "豆瓣 → 豆瓣同城 → 下载豆瓣客户端",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-doubanapp-frodo"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334:iPhone",
+      "label": "豆瓣 → 豆瓣同城 → iPhone",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334:iPhone"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub:Android",
+      "label": "豆瓣 → 豆瓣同城 → Android",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub:Android"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-podcast:播客",
+      "label": "豆瓣 → 豆瓣同城 → 播客",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-podcast"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-podcast:播客"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-game:游戏",
+      "label": "豆瓣 → 豆瓣同城 → 游戏",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-game"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-game:游戏"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-drama:舞台剧",
+      "label": "豆瓣 → 豆瓣同城 → 舞台剧",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-location-drama"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-drama:舞台剧"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:beijing-douban-com:北京",
+      "label": "豆瓣 → 豆瓣同城 → 北京",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:beijing-douban-com"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:beijing-douban-com:北京"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-shanghai:上海",
+      "label": "豆瓣 → 豆瓣同城 → 上海",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-location-shanghai"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-shanghai:上海"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-guangzhou:广州",
+      "label": "豆瓣 → 豆瓣同城 → 广州",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-location-guangzhou"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-guangzhou:广州"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    }
+  ],
+  "coverage": {
+    "states": {
+      "total": 12,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-group-explore",
+        "state:www-douban-com-doubanapp-frodo",
+        "state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+        "state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+        "state:www-douban-com-podcast",
+        "state:www-douban-com-game",
+        "state:www-douban-com-location-drama",
+        "state:beijing-douban-com",
+        "state:www-douban-com-location-shanghai",
+        "state:www-douban-com-location-guangzhou"
+      ]
+    },
+    "transitions": {
+      "total": 11,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+        "navigation:state:www-douban-com-location-beijing->state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334:iPhone",
+        "navigation:state:www-douban-com-location-beijing->state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub:Android",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-podcast:播客",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-game:游戏",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-drama:舞台剧",
+        "navigation:state:www-douban-com-location-beijing->state:beijing-douban-com:北京",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-shanghai:上海",
+        "navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-guangzhou:广州"
+      ]
+    },
+    "paths": {
+      "total": 11,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "path:navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334:iPhone",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub:Android",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-podcast:播客",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-game:游戏",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-drama:舞台剧",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:beijing-douban-com:北京",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-shanghai:上海",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城>navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-guangzhou:广州"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣同城 的「豆瓣同城」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-location-beijing",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣小组 的「豆瓣小组」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-group-explore",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 下载豆瓣客户端 的「下载豆瓣客户端」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-doubanapp-frodo",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334:iPhone",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → iPhone 的「iPhone」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub:Android",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → Android 的「Android」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:www-douban-com-podcast:播客",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 播客 的「播客」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-podcast",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:www-douban-com-game:游戏",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 游戏 的「游戏」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-game",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-drama:舞台剧",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 舞台剧 的「舞台剧」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-location-drama",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:beijing-douban-com:北京",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 北京 的「北京」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:beijing-douban-com",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-shanghai:上海",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 上海 的「上海」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-location-shanghai",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com-location-beijing->state:www-douban-com-location-guangzhou:广州",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣同城 → 广州 的「广州」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com-location-beijing",
+      "to": "state:www-douban-com-location-guangzhou",
+      "requires_authorization": false
+    }
+  ],
+  "suggested_tasks": [
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣同城」进入「豆瓣同城」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣同城」应可见"
+    },
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣小组」进入「豆瓣小组」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣小组」应可见"
+    },
+    {
+      "surface_id": "www-douban-com-location-beijing",
+      "surface_label": "豆瓣同城",
+      "kind": "state_transition",
+      "goal": "在「豆瓣同城」点击「下载豆瓣客户端」进入「下载豆瓣客户端」，确认目标状态可见。",
+      "expect_hint": "目标界面「下载豆瓣客户端」应可见"
+    },
+    {
+      "surface_id": "www-douban-com-location-beijing",
+      "surface_label": "豆瓣同城",
+      "kind": "state_transition",
+      "goal": "在「豆瓣同城」点击「iPhone」进入「iPhone」，确认目标状态可见。",
+      "expect_hint": "目标界面「iPhone」应可见"
+    },
+    {
+      "surface_id": "www-douban-com-location-beijing",
+      "surface_label": "豆瓣同城",
+      "kind": "state_transition",
+      "goal": "在「豆瓣同城」点击「Android」进入「Android」，确认目标状态可见。",
+      "expect_hint": "目标界面「Android」应可见"
+    },
+    {
+      "surface_id": "www-douban-com-location-beijing",
+      "surface_label": "豆瓣同城",
+      "kind": "state_transition",
+      "goal": "在「豆瓣同城」点击「播客」进入「播客」，确认目标状态可见。",
+      "expect_hint": "目标界面「播客」应可见"
+    },
+    {
+      "surface_id": "www-douban-com-location-beijing",
+      "surface_label": "豆瓣同城",
+      "kind": "state_transition",
+      "goal": "在「豆瓣同城」点击「游戏」进入「游戏」，确认目标状态可见。",
+      "expect_hint": "目标界面「游戏」应可见"
+    },
+    {
+      "surface_id": "www-douban-com-location-beijing",
+      "surface_label": "豆瓣同城",
+      "kind": "state_transition",
+      "goal": "在「豆瓣同城」点击「舞台剧」进入「舞台剧」，确认目标状态可见。",
+      "expect_hint": "目标界面「舞台剧」应可见"
+    }
+  ]
+}

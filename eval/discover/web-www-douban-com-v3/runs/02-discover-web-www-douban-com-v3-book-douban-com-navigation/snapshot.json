@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-12-22T07:10:01.774Z",
+  "scenario_id": "discover-web-www-douban-com-v3-book-douban-com-navigation",
+  "app": "web-www-douban-com-v3",
+  "outcome": "false_success",
+  "page": {
+    "url": "https://search.douban.com/book/subject_search?search_text=%E9%B2%81%E8%BF%85&cat=1001",
+    "title": "鲁迅 - 读书 - 豆瓣搜索",
+    "text": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n正在搜索...\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司 关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+    "alerts": [],
+    "console_errors": [
+      "console: Failed to load resource: the server responded with a status of 404 ()",
+      "pageerror: Do is not defined",
+      "pageerror: $ is not defined",
+      "pageerror: Loading script failed. (error: https://asset.doubanio.com/cuphead/federation/remoteEntry.js) while loading \"./lib/rc\" from 408",
+      "pageerror: DetectBrowser is not defined"
+    ]
+  },
+  "expect": [],
+  "judge": {
+    "achieved": false,
+    "reasons": [
+      "搜索操作虽使页面跳转到搜索 URL，但结束状态和 observed_changes 中仅出现“正在搜索...”，没有搜索结果条目或明确完成提示，无法证明业务结果已达成。"
+    ]
+  },
+  "agent_final_text": "已在「豆瓣读书」提交搜索“鲁迅”，界面跳转到搜索结果页并显示“正在搜索...”，未出现报错。",
+  "duration_ms": 488745,
+  "tools": 6
+}

@@ -1,0 +1,23 @@
+{
+  "finding_id": "F-70f734d3",
+  "scenario_id": "desktop-order-idempotent",
+  "persona_id": "duplicate submit #",
+  "pacing": "human",
+  "criterion": "human 臂 ≥2/3 次重跑复现失败",
+  "verdict": "confirmed",
+  "trials": [
+    {
+      "run_id": "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687055915",
+      "drops": 0,
+      "outcome": "false_success",
+      "duration_ms": 24206
+    },
+    {
+      "run_id": "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795687080235",
+      "drops": 0,
+      "outcome": "false_success",
+      "duration_ms": 49293
+    }
+  ],
+  "verified_at": "2026-11-26T09:58:49.532Z"
+}

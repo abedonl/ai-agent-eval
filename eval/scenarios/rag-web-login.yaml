@@ -1,0 +1,20 @@
+version: 1
+scenarios:
+  - id: rag-web-login
+    app: rag-web
+    feature: auth.login
+    requirements: [REQ-auth.login]
+    platform: web
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261126
+    goal: "用给定的测试账号在登录页登录，确认进入问答主界面：侧栏显示当前账号、出现【新会话】和【退出登录】，而不是仍停留在登录表单。"
+    action_mode: physical
+    expect:
+      - type: web_text
+        matches: "新会话|退出登录"
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags: [web, rag, auth]

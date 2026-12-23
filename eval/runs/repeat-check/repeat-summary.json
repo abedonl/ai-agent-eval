@@ -1,0 +1,37 @@
+{
+  "batch_id": "desktop-order-create-20261127085538",
+  "scenario_id": "desktop-order-create",
+  "repeat": 2,
+  "flake_class": "stable_pass",
+  "counts": {
+    "pass": 2,
+    "fail": 0,
+    "unknown": 0
+  },
+  "pass_rate": 1,
+  "generated_at": "2026-11-27T08:56:26.966Z",
+  "runs": [
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795769739099-r1",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\repeat-check\\r1\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "success",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 31596,
+      "error": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795769770811-r2",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\repeat-check\\r2\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "success",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 16140,
+      "error": null
+    }
+  ]
+}

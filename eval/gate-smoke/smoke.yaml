@@ -1,0 +1,31 @@
+version: 1
+# 发布冒烟套件：发布前必须在健康构建上跑通的核心流程。
+#
+# 与 canary 的区别：canary 用故意做坏的构建证明「测试还能抓到缺陷」；
+# smoke 用健康构建证明「产品主流程还能跑通」。两者都过，门禁才放行。
+#
+# 这里显式写场景 + 测试对象，不按 tag 自动收集：tag 改动会悄悄改变发布门禁范围。
+# 每加一条就算一次真实模型调用，新增前先确认值得放进发布门禁——API 契约那条是例外，
+# 它不调模型、不开浏览器，成本只有一次 HTTP 请求。
+cases:
+  # 排在最前：后端契约坏了，后面的界面流程跑得再顺也说明不了产品可用，
+  # 而每条界面用例都要花真实模型调用——先让最便宜的一条把门关上。
+  - id: api-contract
+    title: 订单后端契约（不调模型、不开浏览器）
+    # 该场景是 mode: api，pacing 对它无效（没有 agent 循环），留默认即可
+    scenario: api-demo-contract
+    app: demo-desktop
+    max_minutes: 2
+  - id: order-create
+    title: 下单主流程
+    scenario: desktop-order-create
+    app: demo-desktop
+    max_minutes: 8
+  - id: fast-input-intact
+    title: 健康构建快速输入不丢字
+    # 同一场景在 canary 里指向 demo-desktop-debounce（坏构建）；
+    # 这里必须显式覆盖成健康构建，否则 canary 的失败会被当成冒烟失败。
+    scenario: desktop-order-debounce
+    app: demo-desktop
+    pacing: human
+    max_minutes: 8

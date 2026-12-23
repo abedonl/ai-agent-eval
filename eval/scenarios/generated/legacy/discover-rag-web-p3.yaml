@@ -1,0 +1,26 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p3
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「💬 对话」页输入框提问「TCP 为什么需要三次握手而不是两次？」，期望 Agent
+      解释两次握手会因历史失效连接请求导致服务端建立无效连接，并说明第三次握手的作用。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 💬 对话
+      - 回答中出现「已失效的连接请求报文」「防止服务端资源被无效占用」「同步双方初始序号
+        seq/ack」等要点，且回答结构为针对该知识点的解释而非报错或空回复。

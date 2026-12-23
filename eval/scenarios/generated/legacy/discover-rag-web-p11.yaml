@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p11
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 先在「📚 题库」对 2009-01 题点击「☆ 收藏」，再进入「⭐ 收藏」页，期望收藏列表中出现该题，可点开查看题干与解析。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - ⭐ 收藏
+      - 收藏页不再显示「还没有收藏。去『📚 题库』或『📕 错题本』里点题目下方的 ☆ 收藏」；列表出现题干含「打印数据缓冲区」的题，且「手动收藏考点
+        / 章节」入口仍可见。

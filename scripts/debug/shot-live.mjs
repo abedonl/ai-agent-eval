@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+await page.goto("http://127.0.0.1:4700/#/targets/demo-desktop", { waitUntil: "networkidle" });
+await page.waitForSelector("#behavior-body svg", { timeout: 20000 });
+await page.locator(".bh-tree").scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
+await page.locator(".bh-tree").screenshot({ path: "d:/agent/evaluation/.screenshots/bh-live-crop.png" });
+await page.screenshot({ path: "d:/agent/evaluation/.screenshots/bh-live-full.png", fullPage: true });
+await browser.close();
+console.log("done");

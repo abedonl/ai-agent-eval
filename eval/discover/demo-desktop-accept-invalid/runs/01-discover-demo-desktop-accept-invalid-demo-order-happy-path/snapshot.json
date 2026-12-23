@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-11-29T12:31:07.787Z",
+  "scenario_id": "discover-demo-desktop-accept-invalid-demo-order-happy-path",
+  "app": "demo-desktop-accept-invalid",
+  "outcome": "abandoned",
+  "expect": [],
+  "judge": {
+    "achieved": false,
+    "reasons": [
+      "结束状态下 Order list 只有一条“ORD-1001”，Order number 输入框的值是“ORD-1001”而不是目标要求的“A1001”，且 Phone input 为空、observed_changes 为空，没有任何证据表明提交后生成了包含 A1001 与 13800138000 且状态为 Ready 的新订单记录。"
+    ]
+  },
+  "agent_final_text": "",
+  "duration_ms": 168952,
+  "tools": 41
+}

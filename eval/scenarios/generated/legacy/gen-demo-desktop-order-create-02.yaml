@@ -1,0 +1,25 @@
+# DRAFT — generated for goal: 订单创建与校验：正常下单、非法手机号被拒绝、重复提交不产生重复订单
+# Review the goal and the oracle before running; move to eval/scenarios/ to promote it.
+version: 1
+scenarios:
+  - id: gen-demo-desktop-order-create-02
+    app: demo-desktop
+    feature: order.create
+    platform: desktop
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在手机号输入框中填写非法手机号（如少于 11 位或含字母的
+      "138abc"）后点击提交，期望出现手机号格式错误提示且订单不被创建，修正为合法手机号后再次提交可以成功。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags:
+      - boundary
+      - invalid-input
+      - validation

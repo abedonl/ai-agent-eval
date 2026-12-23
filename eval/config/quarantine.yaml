@@ -1,0 +1,19 @@
+version: 1
+# 人工覆盖隔离判定（flake 报告的 release / hold）
+#
+# 自动规则只回答「这个场景翻来覆去的次数够不够多」。它回答不了「刚刚修好了」——
+# 没有出口的话，修好的场景要等旧的 flaky 批次滑出窗口才会解除隔离，那可能两周。
+#
+# release：声明「我修好了」。只在声明之后没有新的 flaky 批次时生效；
+#          一旦又出现一个 flaky 批次，自动判为 falsified 并立即恢复隔离。
+#          （否则「解除」就成了永久免疫按钮，隔离名单也就不再是证据。）
+# until：  可选，到期后交回自动规则决定。
+# hold：   反向声明——「窗口看起来干净，只是证据过期了，问题没修」，强制保持隔离。
+#
+# 用命令行写，不要手改：
+#   npm run flaky -- --release <scenario> --reason "..." [--release-days 7]
+#   npm run flaky -- --hold <scenario> --reason "..."
+#   npm run flaky -- --unrelease <scenario>
+#
+# 每条都必须写理由：没有理由的覆盖等于拿掉一条证据却不说为什么。
+overrides: []

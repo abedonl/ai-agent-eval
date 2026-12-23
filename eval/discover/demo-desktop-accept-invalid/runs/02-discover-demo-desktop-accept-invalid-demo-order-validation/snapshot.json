@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-11-29T12:34:19.030Z",
+  "scenario_id": "discover-demo-desktop-accept-invalid-demo-order-validation",
+  "app": "demo-desktop-accept-invalid",
+  "outcome": "abandoned",
+  "expect": [],
+  "judge": {
+    "achieved": false,
+    "reasons": [
+      "结束状态下状态栏仍为「Ready」，没有任何必填/格式校验提示，observed_changes 为空，无法证明曾提交并触发校验；Order number 输入框 value 仍为 null，说明 B2002 也可能未真正填入。",
+      "缺少「提交被拒绝且 Order list 条数保持不变」这一步的可观察证据（无 observed_alerts、无 changes、backend rejected_total 为 0）。"
+    ]
+  },
+  "agent_final_text": "",
+  "backtracked_from": "task:demo-order:0",
+  "duration_ms": 191139,
+  "tools": 41
+}

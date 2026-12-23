@@ -1,0 +1,12 @@
+{
+  "package": "pi-agent-computer-use",
+  "version": "0.2.0",
+  "channel": "public-npm",
+  "registry": "https://registry.npmmirror.com",
+  "dist_integrity": "sha512-7+4DOiub0t5KsdW99S2PiBss5I3gvOgSJnTBnCBSyMNz939CnfsUkVYtbndXIJErOBV3vjbb4KLeN7GRDkT9vg==",
+  "packed_sha512": "sha512-7+4DOiub0t5KsdW99S2PiBss5I3gvOgSJnTBnCBSyMNz939CnfsUkVYtbndXIJErOBV3vjbb4KLeN7GRDkT9vg==",
+  "packed_bytes": 59378286,
+  "packed_files": 128,
+  "pinned_at": "2026-11-25",
+  "notes": "0.2.0 = latest dist-tag; 0.2.1 exists but was not audited. Fallback to 0.1.5 is an explicit change only."
+}

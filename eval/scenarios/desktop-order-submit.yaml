@@ -1,0 +1,30 @@
+version: 1
+scenarios:
+  # Canary 专用：只验证"提交后后端应有一条记录"，不看列表。
+  # 读路径坏掉时（GET /api/orders 永远为空）宽场景会陷入"列表没出现→再提交"的循环，
+  # 直到步数预算耗尽；这个最小场景让 agent 看到订单号就停，断言才能干净地失败。
+  - id: desktop-order-submit
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.create]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "填写手机号 15720494939，点击 Submit order。看到 Order number 框出现 ORD- 开头的编号就停止。不要检查订单列表，不要重复提交，不要点击 Delete all。"
+    action_mode: physical
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+        eq: 1
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [canary, functional]

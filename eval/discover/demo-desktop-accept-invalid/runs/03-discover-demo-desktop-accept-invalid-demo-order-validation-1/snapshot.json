@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-11-29T12:36:17.235Z",
+  "scenario_id": "discover-demo-desktop-accept-invalid-demo-order-validation-1",
+  "app": "demo-desktop-accept-invalid",
+  "outcome": "abandoned",
+  "expect": [],
+  "judge": {
+    "achieved": false,
+    "reasons": [
+      "结束界面没有显示任何电话号码格式错误提示，状态栏只显示 Ready，Order list 中也没有可见内容；observed_changes 为空，backend_snapshot 中 orders_total 为 0、rejected_total 为 0、submitted_phones 为空，说明没有任何证据表明提交非法手机号 abc 的操作确实发生过，也无法确认系统对非法输入给出了校验提示或拦截。缺少目标动作执行和错误提示出现的完整证据链"
+    ]
+  },
+  "agent_final_text": "",
+  "duration_ms": 118108,
+  "tools": 41
+}

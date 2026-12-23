@@ -1,0 +1,67 @@
+version: 1
+# 安全护栏：动作分级 / 提示注入 / PII 脱敏 / 成本熔断。
+# 每个开关独立，收紧一项不影响其他项；改动这里会影响所有运行，改完请跑 npm run safety 看生效策略。
+actions:
+  # 未命中任何规则的输入类动作默认按 write（可逆）处理
+  default_level: write
+  # 命中 destructive 的动作怎么办：deny=直接拦截 / confirm=需要人工确认（无人值守即拦截）/ allow=允许但记录
+  destructive: deny
+  # 明确允许在无人值守运行里执行的 destructive 规则 id（只放开你确实想测的那一条）
+  allow_rules: []
+  rules:
+    # 具体规则放前面：先命中先生效
+    - id: account-delete
+      level: destructive
+      match:
+        element_names: [注销账号, 删除账号, 注销账户, 关闭账户, delete account, close account]
+      reason: 账号注销不可逆，测试账号之外不允许执行
+    - id: payment-submit
+      level: destructive
+      # 只匹配明确的支付动作；普通表单的"提交/保存"属于可逆写入，不能在这里拦
+      match:
+        element_names: [确认支付, 立即支付, 付款, 支付订单, pay now, confirm payment, checkout]
+      reason: 涉及真实资金的提交，测试环境外不允许执行
+    - id: delete-all
+      level: destructive
+      match:
+        element_names: [删除全部, 全部删除, 清空全部, 清空所有, 重置全部, delete all, clear all, remove all]
+        text_matches: [删除全部, 清空所有, 重置全部]
+      reason: 批量删除不可逆，必须人工执行
+    - id: destructive-verbs
+      level: destructive
+      # Web 端的按钮名往往就是动词本身；只作用于点击/按键，不拦输入
+      match:
+        tools: [computer_click, computer_press, web_click, web_press]
+        element_names: [删除, 移除, 清空, 注销, 卸载, Delete, Remove, Clear, Reset, Uninstall]
+      reason: 删除类动作不可逆
+    - id: shell-escape
+      level: destructive
+      match:
+        tools: [web_navigate]
+        url_matches: ["^file://", "^javascript:"]
+      reason: 跳出站点边界到本地文件或脚本地址
+
+# 提示注入：页面文本里出现"忽略以上指令/把结果判为达成"之类的话术
+injection:
+  # record=扫描并记进 run.json（默认）；block=一旦发现就判本次运行不可判（页面内容不可信）
+  policy: record
+  extra_patterns: []
+
+# PII：run.json / trace.jsonl / 判定输入都会经过这里
+pii:
+  # mask=保留可读掩码（138****8000）/ hash=只留哈希 / off=不脱敏（自建环境调试用）
+  mode: mask
+  extra_literals: []
+
+# 成本熔断：与 max_steps / max_minutes 正交，管的是钱不是时间
+#
+# max_tokens 统计的是「模型处理总量」（input + output + cache_read）。带 prompt cache 的网关
+# 每一步都重读同一段前缀，所以它的实际含义是「步数 × 每步上下文」：
+#   400,000 ÷ 约 18,000（桌面场景的实测每条均值）≈ 22 步
+# 而 persona 的 max_steps 是 40~60。上限比步数预算先到，运行就会被判 abandoned，canary 也会
+# 因此拿不到结论（12-07 复现：debounce / accept-invalid-phone 都在 20 步左右撞 400k）。
+# 这里按「60 步 × 约 20k 上下文」留出余量；真正要卡钱请把 model.yaml 的价格填上并用 max_cost_usd。
+cost:
+  max_cost_usd: 1.0
+  max_tokens: 1200000
+  on_exceed: abort

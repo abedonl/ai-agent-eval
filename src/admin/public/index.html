@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eval Console · 测试管理后台</title>
+  <link rel="stylesheet" href="/styles.css?v=39" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21l4-6 3 4 3-5 4 7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 32 32" width="28" height="28"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d86ff"/><stop offset="1" stop-color="#2450d8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#brandGrad)"/><path d="M9 21l4-6 3 4 3-5 4 7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Eval Console</div>
+          <div class="brand-sub">测试与结果管理</div>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="headings">
+          <div id="crumb" class="crumb">总览</div>
+          <h1 id="page-title">测试总览</h1>
+          <p id="page-sub" class="sub">运行质量、实验结论与自主发现覆盖率</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="global-app" class="app-filter" title="按测试对象筛选所有页面数据">
+            <option value="">全部测试对象</option>
+          </select>
+          <div id="clock" class="clock"></div>
+          <button class="btn ghost" id="refresh" title="刷新当前页面">
+            <svg viewBox="0 0 20 20" width="15" height="15"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            刷新
+          </button>
+        </div>
+      </header>
+      <div id="content" class="content"><div class="skeleton">加载中…</div></div>
+    </main>
+  </div>
+
+  <div id="jobdock" class="jobdock hidden">
+    <button class="jobdock-toggle" id="jobdock-toggle" title="运行任务记录" aria-label="运行任务记录">
+      <span class="dot"></span><span id="jobdock-label">任务</span>
+    </button>
+    <div class="jobdock-panel hidden" id="jobdock-panel">
+      <div class="jobdock-head">
+        <strong>运行任务</strong>
+        <span class="muted small">最近 10 条</span>
+      </div>
+      <div id="joblist" class="joblist"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="对话框" tabindex="-1"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js?v=49" type="module"></script>
+</body>
+</html>

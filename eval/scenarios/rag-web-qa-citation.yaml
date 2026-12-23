@@ -1,0 +1,17 @@
+version: 1
+scenarios:
+  - id: rag-web-qa-citation
+    app: rag-web
+    feature: rag.qa
+    requirements: [REQ-rag.qa-citation]
+    platform: web
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261126
+    goal: "登录后在聊天框提问「栈和队列的区别是什么？」，等待回答生成。期望页面出现实质性的中文回答，并展示本轮 Agent 执行过程与至少一次检索类工具调用（可核对来源），而不是错误提示或空白回答。"
+    action_mode: physical
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags: [web, rag, qa]

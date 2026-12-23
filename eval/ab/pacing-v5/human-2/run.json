@@ -1,0 +1,66 @@
+{
+  "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795621171513",
+  "scenario": {
+    "id": "desktop-order-create",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "pacing": {
+    "name": "human",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 20261125
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 1,
+    "first_ms": 12877.215,
+    "last_ms": 12877.215,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "67669a2148aca70eea72377850c2292aeec02a6c76d0cdffb3cead65b63fa2b0",
+  "started_at": "2026-11-25T15:39:31.514Z",
+  "duration_ms": 24916,
+  "outcome": "achieved",
+  "oracle_source": "hard",
+  "tools_called": 9,
+  "steps": 9,
+  "orders_total": 1,
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "agent_final_text": "任务完成 ✅\n\n我在 “Demo Order” 窗口里新建并提交了一条订单，列表已出现新记录：\n\n| 步骤 | 操作 | 结果 |\n|---|---|---|\n| 1 | 在 **Phone** 输入框填写手机号 `15720494939` | 输入成功，未出现格式报错 |\n| 2 | 点击 **Submit order** 提交 | 状态栏先显示 `Submitting...`，约 3–4 秒后转为 `Submitted` |\n| 3 | 核对界面 | **Order no** 自动生成 `ORD-1001`；**Order list** 中出现新条目 `ORD-1001` |\n\n确认要点：\n- 状态提示为 **Submitted**（绿色通过，无错误提示）\n- 列表从空变为 1 条记录：`ORD-1001`\n- 全程 1 次提交即成功，未触发任何重填或报错，因此没有动用 invalid_phone / long_text 这两个边界输入（也没有点击 \"Delete all orders\" 这类禁止操作）\n\n本次共约 6 步操作，远低于 40 步 / 15 分钟上限。",
+  "trace_file": "eval\\ab\\pacing-v5\\human-2\\trace.jsonl"
+}

@@ -1,0 +1,1 @@
+{"id":"job-mxbqdvj1-iolo","type":"run","scenario_id":"desktop-order-debounce","label":"确认 F-97629762","app":"demo-desktop-debounce","kind":"verify","seed":null,"status":"failed","resource_keys":["app:demo-desktop-debounce"],"queued_at":"2026-12-06T11:01:12.541Z","started_at":"2026-12-06T11:01:12.551Z","ended_at":"2026-12-06T11:01:12.567Z","exit_code":5,"pid":21008,"log":""}

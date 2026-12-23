@@ -1,0 +1,24 @@
+version: 1
+scenarios:
+  - id: case-mx21m92j
+    app: web-www-bilibili-com
+    feature: custom.case
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261129
+    goal: 给fx久留美一键三连
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - custom
+      - case
+      - bound
+

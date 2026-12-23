@@ -1,0 +1,1016 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-www-bilibili-com-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在首页顶部搜索框输入「罗小黑」并回车提交，期望跳转到搜索结果页并展示与关键词相关的视频结果列表
+      判定要点：页面切换到搜索结果页，结果列表出现标题含「罗小黑」的条目且数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com
+  - id: discover-web-www-bilibili-com-www-bilibili-com-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在首页顶部搜索框不输入任何内容直接回车提交检索，期望不产生搜索结果或给出请输入关键词的提示
+      判定要点：页面停留在首页或出现空关键词提示，未生成空白搜索结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com
+  - id: discover-web-www-bilibili-com-www-bilibili-com-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击首页顶部的「换一换」按钮，期望推荐视频区域的内容被刷新替换 判定要点：推荐位的视频标题或封面发生变化，至少一项与点击前不同
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com
+  - id: discover-web-www-bilibili-com-www-bilibili-com-navigation-1
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击首页顶部的「立即登录」按钮，期望弹出登录弹窗或进入登录页面并显示登录入口
+      判定要点：出现登录弹窗或登录页，含扫码/账号密码登录入口，未登录状态提示随之变化
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com
+  - id: discover-web-www-bilibili-com-www-bilibili-com-anime-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在番剧页顶部搜索框输入「银魂」并提交，期望进入搜索结果页并展示银魂相关的番剧条目 判定要点：结果页出现标题含「银魂」的番剧卡片，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-anime
+  - id: discover-web-www-bilibili-com-www-bilibili-com-anime-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在番剧页搜索框留空直接提交检索，期望不跳转到结果页或提示请输入搜索关键词 判定要点：页面停留在番剧页或出现关键词为空提示，无空白结果列表产生
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-anime
+  - id: discover-web-www-bilibili-com-www-bilibili-com-anime-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击番剧页顶部的「立即登录」按钮，期望弹出登录弹窗或进入登录页面 判定要点：出现登录弹窗或登录页，含登录表单/二维码入口
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-anime
+  - id: discover-web-www-bilibili-com-www-bilibili-com-anime-navigation-1
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击番剧页播放器上的「弹」（弹幕开关）按钮，期望弹幕显示状态发生切换 判定要点：弹幕开关按钮状态由开变关或由关变开，播放区域的弹幕随之出现或消失
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-anime
+  - id: discover-web-www-bilibili-com-www-bilibili-com-match-home-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在赛事页顶部的「全站搜索」中输入「英雄联盟」并提交，期望跳转到搜索结果页并展示英雄联盟相关的赛事或视频内容
+      判定要点：结果页出现与「英雄联盟」相关的赛事/视频条目，数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-match-home
+  - id: discover-web-www-bilibili-com-www-bilibili-com-match-home-search
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击赛事页赛事分类中的「英雄联盟」按钮，期望赛程列表范围收窄为英雄联盟相关赛事
+      判定要点：赛程列表中剩余条目均为英雄联盟赛事，其他项目赛事不再出现在当前列表
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - search
+      - www-bilibili-com-match-home
+  - id: discover-web-www-bilibili-com-www-bilibili-com-match-home-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击赛事页顶部的「赛事中心」按钮，期望进入赛事中心页面并展示赛程/赛事列表模块 判定要点：页面标题或内容切换为赛事中心，可见赛程条目或赛事分区模块
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-match-home
+  - id: discover-web-www-bilibili-com-www-bilibili-com-match-home-navigation-1
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击赛事页的「更多赛事」按钮，期望展开或跳转到更完整的赛事项目列表 判定要点：出现当前分类之外的更多赛事项目（如守望先锋、综合赛事），列表条目增多
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-match-home
+  - id: discover-web-www-bilibili-com-www-bilibili-com-v-popular-all-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击热门页的「每周必看」按钮，期望内容列表切换为每周必看的视频集合 判定要点：选中态与页面内容变为「每周必看」，列表条目与综合热门时不同
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-v-popular-all
+  - id: discover-web-www-bilibili-com-www-bilibili-com-v-popular-all-navigation-1
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击热门页的「排行榜」按钮，期望进入排行榜页面或展示榜单列表 判定要点：出现排行榜结构（如全站音乐榜、手游热榜等榜单条目或榜单切换入口）
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-v-popular-all
+  - id: discover-web-www-bilibili-com-www-bilibili-com-v-popular-all-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在热门页搜索框输入「鬼畜」并提交，期望进入搜索结果页并展示鬼畜相关内容 判定要点：结果页出现标题含「鬼畜」的条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-v-popular-all
+  - id: discover-web-www-bilibili-com-www-bilibili-com-v-popular-all-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在热门页搜索框留空直接提交检索，期望不产生搜索结果或给出请输入关键词的提示 判定要点：停留在热门页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-v-popular-all
+  - id: discover-web-www-bilibili-com-www-bilibili-com-movie-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在电影页搜索框输入「玩具总动员」并提交，期望进入搜索结果页并展示对应的影视条目 判定要点：结果页出现标题含「玩具总动员」的影视条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-movie
+  - id: discover-web-www-bilibili-com-www-bilibili-com-movie-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在电影页搜索框不填内容直接提交检索，期望不跳转到结果页或提示请输入关键词 判定要点：页面停留在电影页或出现关键词为空提示，无空白结果列表
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-movie
+  - id: discover-web-www-bilibili-com-www-bilibili-com-movie-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击电影页顶部的「立即登录」按钮，期望弹出登录弹窗或进入登录页面 判定要点：出现登录弹窗或登录页，含登录方式入口
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-movie
+  - id: discover-web-www-bilibili-com-www-bilibili-com-guochuang-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击国创页新番时间表中的「周一」按钮，期望更新列表范围收窄为周一更新的作品 判定要点：时间表列表只显示周一更新的作品，其他星期条目不再展示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-guochuang
+  - id: discover-web-www-bilibili-com-www-bilibili-com-guochuang-navigation-1
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击国创页的「最近更新」按钮，期望作品列表切换为最近更新排序 判定要点：「最近更新」呈选中态，列表顺序按最近更新时间排列且与切换前不同
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-guochuang
+  - id: discover-web-www-bilibili-com-www-bilibili-com-guochuang-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在国创页搜索框输入「凡人修仙传」并提交，期望进入搜索结果页并展示凡人修仙传相关条目 判定要点：结果页出现标题含「凡人修仙传」的条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-guochuang
+  - id: discover-web-www-bilibili-com-www-bilibili-com-guochuang-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在国创页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在国创页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-guochuang
+  - id: discover-web-www-bilibili-com-www-bilibili-com-tv-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在电视剧页搜索框输入「亮剑」并提交，期望进入搜索结果页并展示亮剑相关的剧集条目 判定要点：结果页出现标题含「亮剑」的剧集条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-tv
+  - id: discover-web-www-bilibili-com-www-bilibili-com-tv-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在电视剧页搜索框留空直接提交检索，期望不跳转到结果页或提示请输入关键词 判定要点：页面停留在电视剧页或出现关键词为空提示，无空白结果列表
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-tv
+  - id: discover-web-www-bilibili-com-www-bilibili-com-tv-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击电视剧页顶部的「立即登录」按钮，期望弹出登录弹窗或进入登录页面 判定要点：出现登录弹窗或登录页，含登录入口
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-tv
+  - id: discover-web-www-bilibili-com-www-bilibili-com-variety-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在综艺页搜索框输入「极限挑战」并提交，期望进入搜索结果页并展示极限挑战相关综艺条目 判定要点：结果页出现标题含「极限挑战」的条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-variety
+  - id: discover-web-www-bilibili-com-www-bilibili-com-variety-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击综艺页播放器上的「弹」（弹幕开关）按钮，期望弹幕显示状态发生切换 判定要点：弹幕开关状态由开变关或由关变开，播放区域弹幕随之出现或消失
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-variety
+  - id: discover-web-www-bilibili-com-www-bilibili-com-variety-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在综艺页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在综艺页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-variety
+  - id: discover-web-www-bilibili-com-www-bilibili-com-documentary-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击纪录片页出品筛选中的「BBC」按钮，期望作品列表范围收窄为 BBC 出品的纪录片 判定要点：「BBC」呈选中态，列表条目均为 BBC
+      出品纪录片，其他出品方条目消失
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-documentary
+  - id: discover-web-www-bilibili-com-www-bilibili-com-documentary-navigation-1
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击纪录片页的「最新更新」按钮，期望作品列表切换为按最新更新排序 判定要点：「最新更新」呈选中态，列表顺序变化并按更新时间排列
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-documentary
+  - id: discover-web-www-bilibili-com-www-bilibili-com-documentary-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在纪录片页搜索框输入「蓝色星球」并提交，期望进入搜索结果页并展示蓝色星球相关条目 判定要点：结果页出现标题含「蓝色星球」的条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-documentary
+  - id: discover-web-www-bilibili-com-www-bilibili-com-documentary-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在纪录片页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在纪录片页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-documentary
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-douga-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在动画分区页搜索框输入「凡人修仙传」并提交，期望进入搜索结果页并展示相关动画视频 判定要点：结果页出现标题含「凡人修仙传」的视频条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-c-douga
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-douga-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击动画分区页顶部的「动态」按钮，期望跳转到动态页或弹出登录提示 判定要点：页面切换到动态页，或出现登录弹窗/未登录提示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-c-douga
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-douga-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在动画分区页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在动画分区页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-c-douga
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-game-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在游戏分区页搜索框输入「英雄联盟」并提交，期望进入搜索结果页并展示相关游戏视频 判定要点：结果页出现标题含「英雄联盟」的视频条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-c-game
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-game-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击游戏分区页顶部的「收藏」按钮，期望进入收藏页面或弹出登录提示 判定要点：跳转到收藏页，或出现登录弹窗/未登录提示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-c-game
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-game-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在游戏分区页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在游戏分区页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-c-game
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-kichiku-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在鬼畜分区页搜索框输入「鬼畜」并提交，期望进入搜索结果页并展示鬼畜相关视频 判定要点：结果页出现与「鬼畜」相关的视频条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-c-kichiku
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-kichiku-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击鬼畜分区页顶部的「消息」按钮，期望进入消息页或弹出登录提示 判定要点：跳转到消息页，或出现登录弹窗/未登录提示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-c-kichiku
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-kichiku-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在鬼畜分区页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在鬼畜分区页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-c-kichiku
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-music-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在音乐分区页搜索框输入「周深」并提交，期望进入搜索结果页并展示周深相关音乐视频 判定要点：结果页出现标题或作者含「周深」的条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-c-music
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-music-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击音乐分区页顶部的「动态」按钮，期望跳转到动态页或弹出登录提示 判定要点：页面切换到动态页，或出现登录弹窗/未登录提示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-c-music
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-music-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在音乐分区页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在音乐分区页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-c-music
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-dance-happy-path
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在舞蹈分区页搜索框输入「宅舞」并提交，期望进入搜索结果页并展示宅舞相关视频 判定要点：结果页出现标题含「宅舞」或相关的舞蹈视频条目，结果数量大于 0
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-bilibili-com-c-dance
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-dance-navigation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 点击舞蹈分区页顶部的「收藏」按钮，期望进入收藏页面或弹出登录提示 判定要点：跳转到收藏页，或出现登录弹窗/未登录提示
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-bilibili-com-c-dance
+  - id: discover-web-www-bilibili-com-www-bilibili-com-c-dance-validation
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在舞蹈分区页搜索框留空直接提交检索，期望不产生搜索结果或提示请输入关键词 判定要点：停留在舞蹈分区页或出现空关键词提示，未生成空白结果页
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - www-bilibili-com-c-dance

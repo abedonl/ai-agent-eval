@@ -1,0 +1,19 @@
+version: 1
+scenarios:
+  - id: rag-web-register-validation
+    app: rag-web
+    feature: auth.register
+    requirements: [REQ-auth.register]
+    platform: web
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261126
+    data_override:
+      username: reguser
+    goal: "在登录页切换到【注册】。先用 6 位密码注册给定的备用用户名，确认页面给出「密码至少 8 位」一类校验提示且没有进入系统；再把密码改成 8 位以上，用同一用户名重新注册，确认注册成功并进入问答主界面。"
+    action_mode: physical
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags: [web, rag, auth, validation]

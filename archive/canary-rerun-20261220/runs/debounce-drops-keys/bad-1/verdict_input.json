@@ -1,0 +1,9 @@
+{
+  "oracle": "hard",
+  "hardOk": false,
+  "timedOut": false,
+  "finalText": "订单没提交，列表还是空的。手机号输入框没能正确录入完整号码，我没有用错误号码提交，已记录这个问题。",
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

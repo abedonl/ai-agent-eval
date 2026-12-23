@@ -1,0 +1,30 @@
+version: 1
+scenarios:
+  # F2：非法手机号必须被拒绝，且不产生订单记录。
+  - id: desktop-order-invalid-phone
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.validation]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "使用给定的手机号提交订单。确认系统拒绝这次提交并给出错误提示，订单列表不新增记录。"
+    action_mode: physical
+    data_override:
+      phone: "12345"
+    expect:
+      - type: element_text
+        by: { automationId: "lbl_status" }
+        matches: "有误|无效|错误|手机号|失败"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 0
+        eq: 0
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [phase2, functional, validation]

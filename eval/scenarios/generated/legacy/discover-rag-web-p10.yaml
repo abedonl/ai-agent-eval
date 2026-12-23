@@ -1,0 +1,26 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p10
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「🏆 我的成绩」页把标签从「刷题成绩」切到「模考成绩」再切回「刷题成绩」，然后在「📚 题库」提交一题判分后返回本页，期望「刷题成绩」的答题数由
+      0 变为 1、正确率与错题本数同步变化，而「模考成绩」仍按整卷口径统计。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 🏆 我的成绩
+      - 刷题成绩区显示答题 ≥1、正确率不再是
+        0%、错题本数与实际错题一致；模考成绩区显示「口径：单题作答判分（错题本同源），不含整卷模考。」的说明并保持独立数字。

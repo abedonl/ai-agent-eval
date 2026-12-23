@@ -1,0 +1,12 @@
+{
+  "key": "8b68e37063dc5ac535dc6c65c9ccb21a3942635e586623a4fef8ed615e9911bb",
+  "scenario_id": "desktop-order-idempotent",
+  "persona_id": "p-lowtech-lowpatience-search",
+  "run_id": "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795672474371",
+  "outcome": "achieved",
+  "achieved": true,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "red_node_ids": [],
+  "finding_states": {},
+  "saved_at": "2026-11-26T13:21:14.498Z"
+}

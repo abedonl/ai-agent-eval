@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-22T07:01:52.798Z",
+  "scenario_id": "discover-web-www-douban-com-v3-www-douban-com-happy-path",
+  "app": "web-www-douban-com-v3",
+  "outcome": "false_success",
+  "page": {
+    "url": "https://www.douban.com/search?q=q",
+    "title": "搜索: q",
+    "text": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣社区\n搜索：\n搜索你感兴趣的内容和人...\n首页\n浏览发现\n话题广场\n全部\n \n电影\n \n书籍\n \n音乐\n \n小组\n \n人物\n \n成员\n \n日记\n \n小站\n \n同城活动\n \n舞台剧\n \n游戏\n \n市集\n \n播客\n \n播客单集\n> 对结果不满意？让我们知道\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司\n关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+    "alerts": [],
+    "console_errors": [
+      "console: Failed to load resource: the server responded with a status of 404 ()",
+      "pageerror: Do is not defined",
+      "pageerror: $ is not defined",
+      "pageerror: Loading script failed. (error: https://asset.doubanio.com/cuphead/federation/remoteEntry.js) while loading \"./lib/rc\" from 408"
+    ]
+  },
+  "expect": [],
+  "judge": {
+    "achieved": false,
+    "reasons": [
+      "已跳转到搜索页面，但界面仅显示搜索分类和“对结果不满意？让我们知道”，没有出现与“q”对应的结果条目或明确的无结果提示，无法证明搜索业务结果已达成。"
+    ]
+  },
+  "agent_final_text": "已在豆瓣搜索框填写“q”并提交搜索，页面已显示“搜索: q”及搜索分类结果界面。",
+  "duration_ms": 379768,
+  "tools": 5
+}

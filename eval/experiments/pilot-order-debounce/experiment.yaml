@@ -1,0 +1,76 @@
+id: pilot-order-debounce
+variant_kind: app
+experiment_tier: pilot
+hypothesis: "A 版（无输入防抖）相对 B 版（60ms 输入防抖）不提高 not_achieved_rate，且不增加重复提交"
+hypothesis_direction: A_better
+primary_metric: not_achieved_rate
+guardrail_metrics:
+  - repeated_submit_rate
+  - false_success_rate
+  - crash_rate
+  - hard_violation_count
+variants:
+  A:
+    app: demo-desktop
+    app_version: "1.2.0-baseline"
+    config: variants/a.yaml
+    build_hash: "demo-desktop-local"
+  B:
+    app: demo-desktop-debounce
+    app_version: "1.2.0-input-debounce-60ms"
+    config: variants/b.yaml
+    build_hash: "demo-desktop-local+DEMO_INPUT_DEBOUNCE_MS=60"
+population:
+  personas:
+    - p-lowtech-lowpatience-search
+    - p-hitech-highpatience-systematic
+  scenarios:
+    - desktop-order-create-ab
+design:
+  assignment: paired
+  replicates_per_cell: 10
+  max_replicates_per_cell: 40
+  order: ABBA
+  pacing: human
+  action_mode: physical
+  path_memory: none
+  cold_session_per_run: true
+  srm_check: between_only
+  complete_pairs_only_for_mcnemar: true
+  sensitivity_analysis: all_executed_error_as_failure
+  seed: 20261127
+  run_constraints_override:
+    enabled: false
+    max_minutes: 20
+    basis: "Phase 1 实测 human pacing 单 run p95 时长"
+analysis:
+  alpha: 0.05
+  correction: holm
+  bootstrap_iters: 10000
+  minimum_detectable_effect: 0.10
+  power: 0.8
+  combined_method: stratified_bootstrap
+  bootstrap_unit: pair
+  heterogeneity: cochran_q
+decision_policy:
+  metric_direction: lower_is_better
+  evaluation_order: [hypothesis_form, guardrails_veto, inconclusive, mixed, ship, do_not_ship]
+  two_sided_policy: no_ship
+  ship_if: [primary_favors_winner, ci_excludes_no_effect, no_new_blocker, guardrails_pass]
+  mixed_if: [primary_favors_winner, winner_has_new_major_or_blocker]
+  do_not_ship_if: [primary_favors_loser, ci_includes_no_effect]
+  inconclusive_if: [valid_yield_below_tier_threshold, complete_pair_rate_below_tier_threshold, both_error_rate_above_tier_threshold, ci_half_width_gt_mde, incomplete_pair_rate_above_tier_threshold, pacing_alignment_failed, abandon_timeout_diff_gt_5pp]
+guardrails:
+  min_valid_yield_on_design: { pilot: 0.75, confirmatory: 0.90 }
+  max_both_error_rate: { pilot: 0.10, confirmatory: 0.05 }
+  min_complete_pair_rate: { pilot: 0.55, confirmatory: 0.80 }
+  max_incomplete_pair_rate: { pilot: 0.45, confirmatory: 0.20 }
+  max_ci_half_width: 0.10
+  max_cost_usd: 120
+  max_wall_clock_hours: 16
+  cost_scope: [agent_tokens, judge_tokens, wall_clock]
+  repeated_submit_abs_increase_pp: 5
+  false_success_abs_increase_pp: 5
+  abandon_timeout_abs_increase_pp: 5
+  crash_rate_max: 0.01
+  hard_violation_count_max: 0

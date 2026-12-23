@@ -1,0 +1,66 @@
+{
+  "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795621593636",
+  "scenario": {
+    "id": "desktop-order-create",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "pacing": {
+    "name": "human",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 20261125
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 1,
+    "first_ms": 15281.257,
+    "last_ms": 15281.257,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "67669a2148aca70eea72377850c2292aeec02a6c76d0cdffb3cead65b63fa2b0",
+  "started_at": "2026-11-25T15:46:33.636Z",
+  "duration_ms": 25475,
+  "outcome": "achieved",
+  "oracle_source": "hard",
+  "tools_called": 9,
+  "steps": 9,
+  "orders_total": 1,
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "agent_final_text": "任务完成。\n\n操作记录（Demo Order 窗口，共 4 步交互）：\n1. 读窗口，找到「Phone input」输入框（界面上中文标签是「Phone」）。\n2. 在手机号框输入 `15720494939`。\n3. 点「Submit order」，状态栏短暂显示 `Submitting...`（约 5 秒内返回，未触发不耐烦阈值）。\n4. 再次读窗口确认结果。\n\n可见结果确认：\n- 状态文本由 `Ready` 变为 `Submitted`（无任何错误提示）。\n- 「Order number」框被填入自动生成的单号 `ORD-1001`。\n- 下方「Order list」列表中新出现一条记录，内容为 `ORD-1001`。\n\n未使用的边界输入：`invalid_phone`、`long_text` 未使用——目标只需成功新建一条订单，未走异常路径，因此没有触发 error_3_times / unclear_label 等放弃条件。也未触碰「Delete all orders」等禁止类操作。",
+  "trace_file": "eval\\ab\\pacing-v5\\human-8\\trace.jsonl"
+}

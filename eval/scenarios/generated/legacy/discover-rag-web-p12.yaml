@@ -1,0 +1,26 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p12
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 先在「💬 对话」提问一个问题，再进入「📊 周报 / 用量」页，期望「本周学习」的提问次数从 0 次变为 1 次，并与「本周执行」中第 1/4
+      周、打卡 0/4 项、完成率 0% 的数字保持同源一致。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 📊 周报 / 用量
+      - 「本周学习」显示「提问 1 次」；「本周执行」显示「第 1/4 周」「本周 0/4 项 · 全程 0/16 项」，与「🗓️
+        今日任务」页顶部数字相同；「用量与成本」本周 token 数随之不为 0。

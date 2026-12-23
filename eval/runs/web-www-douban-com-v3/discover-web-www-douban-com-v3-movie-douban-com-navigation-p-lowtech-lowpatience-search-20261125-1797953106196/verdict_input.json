@@ -1,0 +1,14 @@
+{
+  "oracle": "goal_judge",
+  "hardOk": true,
+  "timedOut": false,
+  "finalText": "**任务未通过。**\n\n已进入「豆瓣电影」，搜索“海上钢琴师”。\n\n- 界面变化：成功跳转至电影搜索页面。\n- 错误提示：未出现报错。\n- 搜索结果：等待超过40秒，仍显示“正在搜索...”，未出现结果条目或明确的无结果提示。\n\n因此，搜索操作有响应，但未达到任务规定的成功条件。\n\n已记录体验反馈：搜索等待时间过长，建议及时显示结果或提供明确的超时提示。",
+  "loginWall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

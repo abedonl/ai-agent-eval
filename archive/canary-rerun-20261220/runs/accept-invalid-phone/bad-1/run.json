@@ -1,0 +1,225 @@
+{
+  "run_id": "desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1797757281042",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "desktop-order-invalid-phone",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "使用给定的手机号提交订单。确认系统拒绝这次提交并给出错误提示，订单列表不新增记录。"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop-accept-invalid",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "12345",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "24212a4fb0890e44b641310d619030271a3b48bb7612dd05d1d3fc5684860153",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "db75573a643c9a1cf7c8ba726be0ec46cba7a9d3b43ec1f35e71cbd246ae2cbd",
+  "harness_fingerprint": "9bfc68cbaf3c9c7503c92b1c2fe17c50c882b3d78acb5045a1451925a16dbdc3",
+  "env_fingerprint": "a8d1b63bbd2734d43dff05eda476d396254a125f19d45a93ad10eacf893a7050",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-20T09:01:21.060Z",
+  "duration_ms": 371626,
+  "env_ms": 2096,
+  "agent_ms": 369530,
+  "tool_duration_ms": {
+    "n": 6,
+    "total_ms": 11898,
+    "p50_ms": 120,
+    "p95_ms": 10516,
+    "max_ms": 10516,
+    "agent_ms": 369530,
+    "share_of_agent": 0.032,
+    "unattributed_ms": 357632,
+    "by_tool": [
+      {
+        "tool": "computer_wait",
+        "calls": 1,
+        "total_ms": 10516,
+        "p50_ms": 10516,
+        "p95_ms": 10516,
+        "max_ms": 10516
+      },
+      {
+        "tool": "computer_type",
+        "calls": 1,
+        "total_ms": 956,
+        "p50_ms": 956,
+        "p95_ms": 956,
+        "max_ms": 956
+      },
+      {
+        "tool": "computer_click",
+        "calls": 2,
+        "total_ms": 265,
+        "p50_ms": 120,
+        "p95_ms": 145,
+        "max_ms": 145
+      },
+      {
+        "tool": "computer_read",
+        "calls": 2,
+        "total_ms": 161,
+        "p50_ms": 64,
+        "p95_ms": 97,
+        "max_ms": 97
+      }
+    ]
+  },
+  "outcome": "error",
+  "product_verdict": "unknown",
+  "agent_claim": "none",
+  "harness_status": "error",
+  "harness_reason": "Unknown or closed window reference. Search computer:machine/<name>/windows again. No machine or sandbox of this computer use holds it, so nothing was sent.",
+  "harness_notes": [
+    "运行目录已存在，清空上一轮的追加产物：trace.jsonl（34717 字节）, feedback.jsonl（903 字节）, safety-actions.jsonl（1603 字节）"
+  ],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "budget_exceeded": "max_minutes",
+  "tools_called": 11,
+  "steps": 11,
+  "orders_total": 1,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "12345"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 5,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 3,
+    "trace_incomplete": true,
+    "trace_missing": [
+      "outcome"
+    ],
+    "tokens": {
+      "agent": {
+        "input": 12267,
+        "output": 988,
+        "cache_read": 101832,
+        "cache_write": 0,
+        "total_tokens": 115087,
+        "cost_usd": 0,
+        "messages": 15
+      },
+      "judge": null,
+      "total": {
+        "input": 12267,
+        "output": 988,
+        "cache_read": 101832,
+        "cache_write": 0,
+        "total_tokens": 115087,
+        "cost_usd": 0,
+        "messages": 15
+      }
+    }
+  },
+  "expect": [],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": null,
+  "perf": null,
+  "faults": null,
+  "product_reason": null,
+  "judge": null,
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "",
+  "error": "Unknown or closed window reference. Search computer:machine/<name>/windows again. No machine or sandbox of this computer use holds it, so nothing was sent.",
+  "trace_file": "D:\\agent\\evaluation\\eval\\canary\\runs\\accept-invalid-phone\\bad-1\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 0,
+      "by_kind": {
+        "phone": 0,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 115087,
+      "input": 12267,
+      "output": 988,
+      "cache_read": 101832,
+      "cache_write": 0,
+      "messages": 15,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

@@ -1,0 +1,86 @@
+version: 1
+scenarios:
+  - id: discover-web-www-douban-com-v4-www-douban-com-search
+    app: web-www-douban-com-v4
+    feature: web-www-douban-com-v4.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在豆瓣首页的「书籍、电影、音乐、小组、小站、成员」搜索框输入「某种物质的爱」，点击「搜索」，检查作品检索结果。
+      判定要点：加载完成后出现与「某种物质的爱」相关的结果条目，或出现明确的无结果或空态提示。
+    start_url: https://www.douban.com/
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - search
+      - www-douban-com
+    requirements: []
+  - id: discover-web-www-douban-com-v4-book-douban-com-search
+    app: web-www-douban-com-v4
+    feature: web-www-douban-com-v4.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在豆瓣读书的搜索框输入书名「某种物质的爱」，点击「搜索」，检查按书名检索的结果。
+      判定要点：加载完成后出现与「某种物质的爱」相关的图书条目，或出现明确的无结果或空态提示。
+    start_url: https://book.douban.com/
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - search
+      - book-douban-com
+    requirements: []
+  - id: discover-web-www-douban-com-v4-movie-douban-com-search
+    app: web-www-douban-com-v4
+    feature: web-www-douban-com-v4.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在豆瓣电影的搜索框输入「复仇者联盟5」，点击「搜索」，检查完整影片名的检索结果。
+      判定要点：加载完成后出现与「复仇者联盟5」相关的影片条目，或出现明确的无结果或空态提示。
+    start_url: https://movie.douban.com/
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - search
+      - movie-douban-com
+    requirements: []

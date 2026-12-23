@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-12-22T06:47:16.684Z",
+  "scenario_id": "discover-web-www-douban-com-v2-book-douban-com-navigation",
+  "app": "web-www-douban-com-v2",
+  "outcome": "achieved",
+  "page": {
+    "url": "https://search.douban.com/book/subject_search?search_text=%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9&cat=1001",
+    "title": "哈利波特 - 读书 - 豆瓣搜索",
+    "text": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣读书\n搜索：\n购书单\n电子图书\n2026年度榜单\n2025年度报告\n正在搜索...\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司 关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+    "alerts": [],
+    "console_errors": [
+      "console: Failed to load resource: the server responded with a status of 404 ()",
+      "pageerror: Do is not defined",
+      "pageerror: $ is not defined",
+      "pageerror: Loading script failed. (error: https://asset.doubanio.com/cuphead/federation/remoteEntry.js) while loading \"./lib/rc\" from 408",
+      "pageerror: DetectBrowser is not defined"
+    ]
+  },
+  "expect": [],
+  "judge": {
+    "achieved": true,
+    "reasons": [
+      "点击搜索后页面跳转到豆瓣读书搜索结果地址，并出现“正在搜索...”的对应提示，且未出现报错提示。"
+    ]
+  },
+  "agent_final_text": "已在「豆瓣读书」输入“哈利波特”并点击搜索。页面已跳转到搜索结果地址，并显示“正在搜索...”，界面发生了对应变化，未出现报错。",
+  "duration_ms": 197116,
+  "tools": 5
+}

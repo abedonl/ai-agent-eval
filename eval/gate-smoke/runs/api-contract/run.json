@@ -1,0 +1,483 @@
+{
+  "run_id": "api-demo-contract-p-lowtech-lowpatience-search-20261207-1796658631453",
+  "run_seed": 4058370957,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "api-demo-contract",
+    "feature": "order.api",
+    "mode": "api",
+    "seed": 20261207,
+    "goal": "校验订单后端的对外契约：健康检查、列表结构、正常下单、非法手机号与空表单的 4xx、未知路由的 404"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": null,
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop",
+  "platform": "api",
+  "action_mode": "physical",
+  "data": {
+    "seed": 4058370957,
+    "generator": "zh_adult",
+    "phone": "195****7827",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于149"
+    }
+  },
+  "web": null,
+  "pacing": null,
+  "signal": null,
+  "model_fingerprint": null,
+  "model_profile": null,
+  "framework_prompt_hash": null,
+  "harness_version": "31d5f004f9123973d33126a18dc79c0bef68c8cf660981efd4631e00a253edcc",
+  "harness_fingerprint": "dca41204845881319956930be565f7b9ebddd6b6e538803f86a7ff13c2b38ae1",
+  "env_fingerprint": "2585f418a90b9cfc87720e620230dcdd49295966438888c7c4bd05d942c1d45f",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-07T15:50:31.455Z",
+  "duration_ms": 9628,
+  "env_ms": 576,
+  "agent_ms": 9052,
+  "tool_duration_ms": {
+    "n": 0,
+    "total_ms": 0,
+    "p50_ms": 0,
+    "p95_ms": 0,
+    "max_ms": 0,
+    "agent_ms": 9052,
+    "share_of_agent": 0,
+    "unattributed_ms": 9052,
+    "by_tool": []
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "none",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "hard",
+  "oracle_source": "api",
+  "oracle_conflict": false,
+  "budget_exceeded": null,
+  "tools_called": 0,
+  "steps": 0,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 0,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "messages": 0
+      },
+      "judge": null,
+      "total": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "messages": 0
+      }
+    }
+  },
+  "expect": [],
+  "step_mode": false,
+  "step_results": [],
+  "api_mode": true,
+  "api_cases": [
+    {
+      "id": "health",
+      "method": "GET",
+      "url": "/api/health",
+      "status": 200,
+      "expected_status": [
+        200
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 200 ∈ [200]"
+        },
+        {
+          "id": "json:$.ok",
+          "ok": true,
+          "detail": "$.ok=true eq true"
+        },
+        {
+          "id": "schema",
+          "ok": true,
+          "detail": "结构符合声明"
+        }
+      ],
+      "detail": "GET /api/health → HTTP 200，3 项检查通过",
+      "duration_ms": 2,
+      "response_body": "{\"ok\":true,\"validation_delay_ms\":3000,\"client\":null}"
+    },
+    {
+      "id": "orders-empty-after-reset",
+      "method": "GET",
+      "url": "/api/orders",
+      "status": 200,
+      "expected_status": [
+        200
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 200 ∈ [200]"
+        },
+        {
+          "id": "header:content-type",
+          "ok": true,
+          "detail": "content-type: \"application/json; charset=utf-8\" 包含 \"application/json\""
+        },
+        {
+          "id": "json:$.total",
+          "ok": true,
+          "detail": "$.total=0 eq 0"
+        },
+        {
+          "id": "json:$.orders.length",
+          "ok": true,
+          "detail": "$.orders.length=0 length == 0"
+        },
+        {
+          "id": "schema",
+          "ok": true,
+          "detail": "结构符合声明"
+        }
+      ],
+      "detail": "GET /api/orders → HTTP 200，5 项检查通过",
+      "duration_ms": 2,
+      "response_body": "{\"orders\":[],\"total\":0,\"rejected_total\":0,\"dropped_total\":0}"
+    },
+    {
+      "id": "create-order",
+      "method": "POST",
+      "url": "/api/orders",
+      "status": 201,
+      "expected_status": [
+        201
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 201 ∈ [201]"
+        },
+        {
+          "id": "json:$.phone",
+          "ok": true,
+          "detail": "$.phone=\"19533617827\" eq \"19533617827\""
+        },
+        {
+          "id": "json:$.order_no",
+          "ok": true,
+          "detail": "$.order_no=\"ORD-1001\" exists=true"
+        },
+        {
+          "id": "schema",
+          "ok": true,
+          "detail": "结构符合声明"
+        }
+      ],
+      "detail": "POST /api/orders → HTTP 201，4 项检查通过",
+      "duration_ms": 3009,
+      "request_body": "{\"phone\":\"19533617827\"}",
+      "response_body": "{\"order_no\":\"ORD-1001\",\"phone\":\"19533617827\",\"at\":\"2026-12-07T15:50:31.751Z\"}"
+    },
+    {
+      "id": "create-invalid-phone",
+      "method": "POST",
+      "url": "/api/orders",
+      "status": 400,
+      "expected_status": [
+        400
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 400 ∈ [400]"
+        },
+        {
+          "id": "json:$.error",
+          "ok": true,
+          "detail": "$.error=\"输入有误\" eq \"输入有误\""
+        },
+        {
+          "id": "schema",
+          "ok": true,
+          "detail": "结构符合声明"
+        }
+      ],
+      "detail": "POST /api/orders → HTTP 400，3 项检查通过",
+      "duration_ms": 3005,
+      "request_body": "{\"phone\":\"12345\"}",
+      "response_body": "{\"error\":\"输入有误\"}"
+    },
+    {
+      "id": "create-empty-body",
+      "method": "POST",
+      "url": "/api/orders",
+      "status": 400,
+      "expected_status": [
+        400
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 400 ∈ [400]"
+        }
+      ],
+      "detail": "POST /api/orders → HTTP 400，1 项检查通过",
+      "duration_ms": 3003,
+      "request_body": "{}",
+      "response_body": "{\"error\":\"输入有误\"}"
+    },
+    {
+      "id": "unknown-route",
+      "method": "GET",
+      "url": "/api/does-not-exist",
+      "status": 404,
+      "expected_status": [
+        404
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 404 ∈ [404]"
+        },
+        {
+          "id": "json:$.error",
+          "ok": true,
+          "detail": "$.error=\"not found\" eq \"not found\""
+        }
+      ],
+      "detail": "GET /api/does-not-exist → HTTP 404，2 项检查通过",
+      "duration_ms": 2,
+      "response_body": "{\"error\":\"not found\"}"
+    },
+    {
+      "id": "rejected-attempts-not-stored",
+      "method": "GET",
+      "url": "/api/orders",
+      "status": 200,
+      "expected_status": [
+        200
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 200 ∈ [200]"
+        },
+        {
+          "id": "json:$.total",
+          "ok": true,
+          "detail": "$.total=1 eq 1"
+        },
+        {
+          "id": "json:$.rejected_total",
+          "ok": true,
+          "detail": "$.rejected_total=2 eq 2"
+        }
+      ],
+      "detail": "GET /api/orders → HTTP 200，3 项检查通过",
+      "duration_ms": 2,
+      "response_body": "{\"orders\":[{\"order_no\":\"ORD-1001\",\"phone\":\"19533617827\",\"at\":\"2026-12-07T15:50:31.751Z\"}],\"total\":1,\"rejected_total\":2,\"dropped_total\":0}"
+    }
+  ],
+  "api_summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "by_status": {
+      "200": 3,
+      "201": 1,
+      "400": 2,
+      "404": 1
+    }
+  },
+  "judge": null,
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "",
+  "error": null,
+  "trace_file": "d:\\agent\\evaluation\\eval\\gate-smoke\\runs\\api-contract\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "api_request",
+        "action": "get",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "GET /api/health",
+        "step": 1,
+        "seq": 1
+      },
+      {
+        "tool": "api_request",
+        "action": "get",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "GET /api/orders",
+        "step": 2,
+        "seq": 2
+      },
+      {
+        "tool": "api_request",
+        "action": "post",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "POST /api/orders",
+        "step": 3,
+        "seq": 3
+      },
+      {
+        "tool": "api_request",
+        "action": "post",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "POST /api/orders",
+        "step": 4,
+        "seq": 4
+      },
+      {
+        "tool": "api_request",
+        "action": "post",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "POST /api/orders",
+        "step": 5,
+        "seq": 5
+      },
+      {
+        "tool": "api_request",
+        "action": "get",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "GET /api/does-not-exist",
+        "step": 6,
+        "seq": 6
+      },
+      {
+        "tool": "api_request",
+        "action": "get",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "GET /api/orders",
+        "step": 7,
+        "seq": 7
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 3,
+      "by_kind": {
+        "phone": 3,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 0,
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0,
+      "messages": 0,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

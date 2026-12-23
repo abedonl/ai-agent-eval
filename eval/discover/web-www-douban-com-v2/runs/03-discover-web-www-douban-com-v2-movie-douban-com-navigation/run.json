@@ -1,0 +1,632 @@
+{
+  "run_id": "discover-web-www-douban-com-v2-movie-douban-com-navigation-p-lowtech-lowpatience-search-20261125-1797922036800",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "discover-web-www-douban-com-v2-movie-douban-com-navigation",
+    "feature": "web-www-douban-com-v2.discover",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "在「豆瓣电影」点击「搜索」，确认界面出现与该操作对应的内容变化且没有报错。 判定要点：界面上出现与该操作对应的结果或明确提示"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "web-www-douban-com-v2",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "152****2911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": {
+    "url": "https://www.douban.com/",
+    "account": null,
+    "final_url": "https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88&cat=1002",
+    "final_title": "海上钢琴师 - 电影 - 豆瓣搜索",
+    "final_text": "登录/注册\n下载豆瓣客户端\n豆瓣 6.0 全新发布 ×\n\n豆瓣\n\n扫码直接下载\n\niPhone · Android\n豆瓣\n读书\n电影\n音乐\n播客\n游戏\n同城\n小组\n阅读\nFM\n时间\n豆品\n豆瓣电影\n搜索：\n影讯&购票\n选电影\n选剧集\n排行榜\n影评\n2025年度榜单\n2025年度报告\n正在搜索...\n© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司 关于豆瓣 · 在豆瓣工作 · 联系我们 · 法律声明 · 帮助中心 · 移动应用",
+    "console_errors": [
+      "console: Failed to load resource: the server responded with a status of 404 ()",
+      "pageerror: Do is not defined",
+      "pageerror: $ is not defined",
+      "pageerror: Loading script failed. (error: https://asset.doubanio.com/cuphead/federation/remoteEntry.js) while loading \"./lib/rc\" from 408",
+      "pageerror: DetectBrowser is not defined"
+    ],
+    "environment": {
+      "browser": "chromium",
+      "width": 1440,
+      "height": 1000
+    },
+    "auth": null
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "24212a4fb0890e44b641310d619030271a3b48bb7612dd05d1d3fc5684860153",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "c45285778f450a1998dd6b7f84fba2477b86c76d32362660eeb52a28e6e5df13",
+  "harness_fingerprint": "9bfc68cbaf3c9c7503c92b1c2fe17c50c882b3d78acb5045a1451925a16dbdc3",
+  "env_fingerprint": "252101d9fe5b6320b36afa635981685fa820e9810e5cd95a783ddf5b29f5bbe6",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-22T06:47:16.801Z",
+  "duration_ms": 198309,
+  "env_ms": 2947,
+  "agent_ms": 195362,
+  "tool_duration_ms": {
+    "n": 6,
+    "total_ms": 14277,
+    "p50_ms": 2398,
+    "p95_ms": 5015,
+    "max_ms": 5015,
+    "agent_ms": 195362,
+    "share_of_agent": 0.073,
+    "unattributed_ms": 181085,
+    "by_tool": [
+      {
+        "tool": "web_wait",
+        "calls": 2,
+        "total_ms": 8036,
+        "p50_ms": 3021,
+        "p95_ms": 5015,
+        "max_ms": 5015
+      },
+      {
+        "tool": "web_navigate",
+        "calls": 1,
+        "total_ms": 2574,
+        "p50_ms": 2574,
+        "p95_ms": 2574,
+        "max_ms": 2574
+      },
+      {
+        "tool": "web_type",
+        "calls": 1,
+        "total_ms": 2398,
+        "p50_ms": 2398,
+        "p95_ms": 2398,
+        "max_ms": 2398
+      },
+      {
+        "tool": "web_click",
+        "calls": 1,
+        "total_ms": 1268,
+        "p50_ms": 1268,
+        "p95_ms": 1268,
+        "max_ms": 1268
+      },
+      {
+        "tool": "note_feedback",
+        "calls": 1,
+        "total_ms": 1,
+        "p50_ms": 1,
+        "p95_ms": 1,
+        "max_ms": 1
+      }
+    ]
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [
+    "性能预算：perf.enforce 为真但没有任何 budget，本次只采集不设门槛"
+  ],
+  "login_wall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 5,
+  "steps": 5,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 1,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 3,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 12315,
+        "output": 697,
+        "cache_read": 53296,
+        "cache_write": 0,
+        "total_tokens": 66308,
+        "cost_usd": 0,
+        "messages": 8
+      },
+      "judge": {
+        "input": 3535,
+        "output": 225,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 3760,
+        "cost_usd": 0,
+        "messages": 1
+      },
+      "total": {
+        "input": 15850,
+        "output": 922,
+        "cache_read": 53296,
+        "cache_write": 0,
+        "total_tokens": 70068,
+        "cost_usd": 0,
+        "messages": 9
+      }
+    }
+  },
+  "expect": [],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": {
+    "status": "fail",
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "engine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "summary": {
+      "violations": 2,
+      "failing": 2,
+      "by_impact": {
+        "minor": 0,
+        "moderate": 0,
+        "serious": 2,
+        "critical": 0
+      },
+      "incomplete": 1,
+      "rules_checked": 70,
+      "keyboard": {
+        "ok": true,
+        "tab_stops": 92,
+        "tabbable_expected": 34,
+        "no_indicator": 0,
+        "obscured": 0,
+        "off_screen": 0,
+        "lost_focus": true,
+        "truncated": false
+      }
+    },
+    "violations": [
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "help_url": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+        "wcag": [
+          "2.5.8"
+        ],
+        "nodes_count": 4
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "help": "Links must have discernible text",
+        "help_url": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+        "wcag": [
+          "2.4.4",
+          "4.1.2"
+        ],
+        "nodes_count": 1
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "bypass",
+        "impact": "serious",
+        "help": "Page must have means to bypass repeated blocks",
+        "nodes_count": 1
+      }
+    ],
+    "coverage": {
+      "criteria_total": 55,
+      "automated": 23,
+      "manual": 32,
+      "automated_share": 0.418,
+      "manual_list": [
+        {
+          "id": "1.2.3",
+          "level": "A",
+          "title": "音频描述或媒体替代（预录）"
+        },
+        {
+          "id": "1.3.2",
+          "level": "A",
+          "title": "有意义的顺序"
+        },
+        {
+          "id": "1.3.3",
+          "level": "A",
+          "title": "感官特性"
+        },
+        {
+          "id": "2.1.2",
+          "level": "A",
+          "title": "无键盘陷阱"
+        },
+        {
+          "id": "2.1.4",
+          "level": "A",
+          "title": "字符快捷键"
+        },
+        {
+          "id": "2.3.1",
+          "level": "A",
+          "title": "三次闪烁或低于阈值"
+        },
+        {
+          "id": "2.4.3",
+          "level": "A",
+          "title": "焦点顺序"
+        },
+        {
+          "id": "2.5.1",
+          "level": "A",
+          "title": "指针手势"
+        },
+        {
+          "id": "2.5.2",
+          "level": "A",
+          "title": "指针取消"
+        },
+        {
+          "id": "2.5.4",
+          "level": "A",
+          "title": "动作激活"
+        },
+        {
+          "id": "3.2.1",
+          "level": "A",
+          "title": "获得焦点时"
+        },
+        {
+          "id": "3.2.2",
+          "level": "A",
+          "title": "输入时"
+        },
+        {
+          "id": "3.2.6",
+          "level": "A",
+          "title": "一致的帮助"
+        },
+        {
+          "id": "3.3.1",
+          "level": "A",
+          "title": "错误识别"
+        },
+        {
+          "id": "3.3.7",
+          "level": "A",
+          "title": "冗余输入"
+        },
+        {
+          "id": "1.2.4",
+          "level": "AA",
+          "title": "字幕（实时）"
+        },
+        {
+          "id": "1.2.5",
+          "level": "AA",
+          "title": "音频描述（预录）"
+        },
+        {
+          "id": "1.4.5",
+          "level": "AA",
+          "title": "文本图像"
+        },
+        {
+          "id": "1.4.10",
+          "level": "AA",
+          "title": "回流"
+        },
+        {
+          "id": "1.4.11",
+          "level": "AA",
+          "title": "非文本对比度"
+        },
+        {
+          "id": "1.4.13",
+          "level": "AA",
+          "title": "内容悬停或聚焦"
+        },
+        {
+          "id": "2.4.5",
+          "level": "AA",
+          "title": "多种方式"
+        },
+        {
+          "id": "2.4.6",
+          "level": "AA",
+          "title": "标题和标签"
+        },
+        {
+          "id": "2.4.7",
+          "level": "AA",
+          "title": "焦点可见"
+        },
+        {
+          "id": "2.4.11",
+          "level": "AA",
+          "title": "焦点不被遮挡（最低）"
+        },
+        {
+          "id": "2.5.7",
+          "level": "AA",
+          "title": "拖动操作"
+        },
+        {
+          "id": "3.2.3",
+          "level": "AA",
+          "title": "一致的导航"
+        },
+        {
+          "id": "3.2.4",
+          "level": "AA",
+          "title": "一致的识别"
+        },
+        {
+          "id": "3.3.3",
+          "level": "AA",
+          "title": "错误建议"
+        },
+        {
+          "id": "3.3.4",
+          "level": "AA",
+          "title": "错误预防（法律、财务、数据）"
+        },
+        {
+          "id": "3.3.8",
+          "level": "AA",
+          "title": "可访问认证（最低）"
+        },
+        {
+          "id": "4.1.3",
+          "level": "AA",
+          "title": "状态消息"
+        }
+      ]
+    },
+    "file": "eval/discover/web-www-douban-com-v2/runs/03-discover-web-www-douban-com-v2-movie-douban-com-navigation/a11y.json",
+    "duration_ms": 338
+  },
+  "perf": {
+    "enabled": true,
+    "status": "pass",
+    "enforced": true,
+    "budget": {},
+    "metrics": {
+      "ttfb_ms": 119.2,
+      "dom_content_loaded_ms": 198.4,
+      "load_ms": 214.9,
+      "lcp_ms": null,
+      "cls": null,
+      "resource_p50_ms": 40.2,
+      "resource_p95_ms": 60.6,
+      "transfer_kb": 0,
+      "long_task_total_ms": 0,
+      "long_task_count": 0,
+      "request_count": 14
+    },
+    "violations": [],
+    "unmeasured": [],
+    "slow_resources": [
+      {
+        "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/movie/bundle.js",
+        "duration_ms": 60.6,
+        "transfer_kb": 0
+      },
+      {
+        "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/shire/bundle.js",
+        "duration_ms": 60.4,
+        "transfer_kb": 0
+      },
+      {
+        "url": "https://img9.doubanio.com/dae/cdnlib/libs/browser-support/1.0.0/browser-support.css",
+        "duration_ms": 42.5,
+        "transfer_kb": 0
+      },
+      {
+        "url": "https://img9.doubanio.com/dae/cdnlib/libs/browser-support/1.0.0/browser-support.js?v=1",
+        "duration_ms": 41.7,
+        "transfer_kb": 0
+      },
+      {
+        "url": "https://asset.doubanio.com/cuphead/search-static/legacy/js/init_collect_btn.4c151.js",
+        "duration_ms": 41.5,
+        "transfer_kb": 0
+      }
+    ],
+    "environment": {
+      "url": "https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88&cat=1002",
+      "documents": 1,
+      "observer_installed": false
+    },
+    "notes": [
+      "LCP/CLS/长任务缺失：观察器未在首次导航前安装（页面对象复用了旧会话），这三项无法事后补采",
+      "14 个资源字节数读不到（跨域未带 Timing-Allow-Origin），传输体积偏低",
+      "CLS/LCP 覆盖整个运行过程（含 agent 操作引发的布局变化），不是首屏单次数值"
+    ],
+    "file": "eval/discover/web-www-douban-com-v2/runs/03-discover-web-www-douban-com-v2-movie-douban-com-navigation/perf.json",
+    "duration_ms": 4
+  },
+  "faults": null,
+  "product_reason": null,
+  "judge": {
+    "reasons": [
+      "搜索操作已产生对应的界面变化：页面跳转至电影搜索页并显示“正在搜索...”，且没有出现报错或提示。"
+    ],
+    "evidence": [
+      "observed_changes 第3步：URL 变为 https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E琴师&cat=1002",
+      "observed_changes 第3步：title_after 为“海上钢琴师 - 电影 - 豆瓣搜索”",
+      "final_web_page.text 包含“豆瓣电影”“搜索：”“正在搜索...”",
+      "observed_alerts 为空"
+    ],
+    "model_id": "gpt-6.2-astra",
+    "prompt_version": "judge-4",
+    "same_family": false,
+    "model_fallback": false,
+    "achieved": true,
+    "raw": "{\"achieved\":true,\"reasons\":[\"搜索操作已产生对应的界面变化：页面跳转至电影搜索页并显示“正在搜索...”，且没有出现报错或提示。\"],\"evidence\":[\"observed_changes 第3步：URL 变为 https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E琴师&cat=1002\",\"observed_changes 第3步：title_after 为“海上钢琴师 - 电影 - 豆瓣搜索”\",\"final_web_page.text 包含“豆瓣电影”“搜索：”“正在搜索...”\",\"observed_alerts 为空\"]}",
+    "agreement": "single",
+    "usage": {
+      "input": 3535,
+      "output": 225,
+      "cache_read": 0,
+      "cache_write": 0,
+      "total_tokens": 3760,
+      "cost_usd": 0,
+      "messages": 1
+    },
+    "input_file": "eval/discover/web-www-douban-com-v2/runs/03-discover-web-www-douban-com-v2-movie-douban-com-navigation/judge_input.json"
+  },
+  "feedback": [
+    {
+      "feedback_id": "FB-780101ccc7",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "搜索提交后长时间停留在“正在搜索...”",
+      "detail": "在豆瓣电影搜索“海上钢琴师”并提交后，页面已跳转到搜索结果 URL，但连续等待约 8 秒仍只显示“正在搜索...”，没有出现电影结果。",
+      "suggestion": "搜索提交后应尽快显示结果，或提供明确的加载失败/重试提示。",
+      "where": "豆瓣电影搜索结果页",
+      "app": "web-www-douban-com-v2",
+      "scenario_id": "discover-web-www-douban-com-v2-movie-douban-com-navigation",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "step": 5,
+      "surface": "https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88&cat=1002",
+      "at": "2026-12-22T06:50:21.259Z"
+    }
+  ],
+  "feedback_calls": 1,
+  "agent_final_text": "已在豆瓣电影中提交搜索“海上钢琴师”。页面已跳转到电影搜索结果页，搜索框保留了关键词，并显示“正在搜索...”，未出现报错。",
+  "trace_file": "D:\\agent\\evaluation\\eval\\discover\\web-www-douban-com-v2\\runs\\03-discover-web-www-douban-com-v2-movie-douban-com-navigation\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "web_navigate",
+        "action": "navigate",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 1
+      },
+      {
+        "tool": "web_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "link 豆瓣电影",
+        "step": null,
+        "seq": 2
+      },
+      {
+        "tool": "web_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "textbox 搜索电影、电视剧、综艺、影人",
+        "step": null,
+        "seq": 3
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 1,
+      "by_kind": {
+        "phone": 1,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 66308,
+      "input": 12315,
+      "output": 697,
+      "cache_read": 53296,
+      "cache_write": 0,
+      "messages": 8,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

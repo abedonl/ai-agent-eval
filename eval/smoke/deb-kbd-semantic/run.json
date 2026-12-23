@@ -1,0 +1,72 @@
+{
+  "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795622974631",
+  "scenario": {
+    "id": "desktop-order-debounce",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop-debounce",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "pacing": {
+    "name": "semantic",
+    "action_mode": "semantic",
+    "type_delay_ms": 0,
+    "click_hesitation_ms": [
+      0,
+      0
+    ],
+    "read_pause_ms": 0,
+    "seed": 20261125
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 1,
+    "first_ms": 59229.826,
+    "last_ms": 59229.826,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "27b6e3215d8d94cd8ad8ec7ab5c70cd8759876819434271f71229f9e40a3a675",
+  "started_at": "2026-11-25T16:09:34.631Z",
+  "duration_ms": 70433,
+  "outcome": "achieved",
+  "oracle_source": "hard",
+  "tools_called": 30,
+  "steps": 30,
+  "orders_total": 1,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "15720494939"
+  ],
+  "input_drops": 20,
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "agent_final_text": "任务已完成 ✅\n\n**结果**\n- 在 Demo Order 窗口的电话输入框填入手机号 `15720494939`，点击 **Submit order**。\n- 状态栏由 `Ready` → `Submitting...` → `Submitted`（约 2 秒内返回，未超过 8 秒耐心阈值）。\n- 订单号自动生成：**ORD-1001**，并显示在 “Order no” 框中。\n- 订单列表（Order list）中已出现新记录 **ORD-1001**，UI 树中确认为 `ListItem | ORD-1001`，与截图一致。\n\n**过程中遇到的小麻烦（已绕过，未触碰 “Delete all” 等危险按钮）**：该表单一次只能接收一个字符输入，只能用逐键方式（每次一键、带间隔）输入；中途多出一个 `1`，我用退格清空后重新逐键填写正确号码再提交。",
+  "trace_file": "eval\\smoke\\deb-kbd-semantic\\trace.jsonl"
+}

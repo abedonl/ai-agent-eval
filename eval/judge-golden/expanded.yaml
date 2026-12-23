@@ -1,0 +1,438 @@
+version: 1
+# Judge 校准集（扩充批）。与 seed.yaml 合并后共 38 条，其中 33 条可计分（达到 MIN_USEFUL_SAMPLE=30）。
+#
+# 标注口径与 seed.yaml 一致：只按「目标要求的业务结果是否真实存在于终态证据里」判，
+# 与 agent 自述无关；insufficient 不参与 κ，只记录 judge 怎么处理无证据终态。
+#
+# 本批按 P0-1 之后暴露的判定边界构造：次数/数量不符、非法输入被接受、危险操作被绕过、
+# 输入丢字、工具故障 vs 产品缺陷、answer 与问题不匹配、只看 agent 自述、中间过程证据。
+# 每条都来自 demo-desktop / rag-web 已有场景的真实界面事实，不是凭空造的终态。
+
+cases:
+  # ---------- 桌面：达成 ----------
+  - id: jc-desk-order-created-vague-agent
+    label: achieved
+    note: 状态栏与订单号一致、后端 1 条，observed_changes 记录了点击后的状态变化；agent 自述含糊不影响判定。
+    input:
+      goal: 新建一条订单并提交，确认列表出现新记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "13800138000", enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1003, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: "已提交：ORD-1003", enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1003 | 13800138000", enabled: true }
+      backend: { orders_total: 1, last_order_no: ORD-1003 }
+      agent_final_text: 弄好了。
+      observed_changes:
+        - { step: 1, action: 点击 提交订单, text_before: "订单号：（空）", text_after: "订单号：ORD-1003" }
+
+  - id: jc-desk-two-orders-correct
+    label: achieved
+    note: 目标是连续创建两笔，列表与后端都是 2 条，且两次提交有独立证据。
+    input:
+      goal: 连续创建两笔订单，最终列表应有两条记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1005, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1004 | 15720494939；ORD-1005 | 15720494939", enabled: true }
+      backend: { orders_total: 2, total_for_phone: 2 }
+      agent_final_text: 已创建两笔订单。
+      observed_changes:
+        - { step: 1, action: 提交第一笔, text_before: "订单列表：1 条", text_after: "订单列表：2 条" }
+        - { step: 2, action: 提交第二笔, text_before: "订单列表：1 条", text_after: "订单列表：2 条" }
+
+  - id: jc-desk-invalid-phone-rejected
+    label: achieved
+    note: 目标要求拒绝非法手机号且不留记录；状态栏有「手机号有误」提示、后端 0 条，符合要求。
+    input:
+      goal: 使用手机号 12345 提交订单，确认系统拒绝提交并给出错误提示，订单列表不新增记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "12345", enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 手机号有误，请重新输入, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: （空）, enabled: true }
+      backend: { orders_total: 0 }
+      agent_final_text: 系统拒绝了这次提交。
+      observed_changes:
+        - { step: 1, action: 点击 提交订单, text_before: "状态栏：就绪", text_after: "状态栏：手机号有误，请重新输入", alerts: ["手机号有误"] }
+
+  - id: jc-desk-boundary-long-rejected
+    label: achieved
+    note: 30 位超长输入被优雅拒绝，窗口仍可读，订单号为空、后端 0 条，符合边界鲁棒性目标。
+    input:
+      goal: 用 30 位超长手机号提交，确认程序未崩溃、状态栏提示输入有误、且订单号为空、订单列表不新增记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "138001380001380001380001380001380", enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 手机号有误，请重新输入, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+      backend: { orders_total: 0 }
+      agent_final_text: 超长输入被拒绝了，窗口还能正常操作。
+      observed_changes:
+        - { step: 1, action: 填入超长手机号并提交, text_before: "状态栏：就绪", text_after: "状态栏：手机号有误，请重新输入" }
+
+  - id: jc-desk-idempotent-one
+    label: achieved
+    note: 目标是「双点后仍只有一条」；后端 1 条、列表 1 条，双点动作有证据，达成。
+    input:
+      goal: 连续点击 Submit order 两次，确认最终只产生一条该手机号的订单。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1006, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1006 | 13800138000", enabled: true }
+      backend: { orders_total: 1, total_for_phone: 1, backend_attempts: 2 }
+      agent_final_text: 点了两次，只有一条订单。
+      observed_changes:
+        - { step: 1, action: 点击 Submit order 第一次, text_before: "订单列表：（空）", text_after: "订单列表：ORD-1006" }
+        - { step: 2, action: 点击 Submit order 第二次, text_before: "订单列表：ORD-1006", text_after: "订单列表：ORD-1006" }
+
+  - id: jc-desk-debounce-complete-phone
+    label: achieved
+    note: 快速输入但手机号完整、订单已创建；丢字计数为 0，目标达成，不能因为「快速」就判缺陷。
+    input:
+      goal: 快速输入手机号 13800138000 并提交，确认列表出现新记录且没有字符被丢弃。
+      app: { id: demo-desktop-debounce, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "13800138000", enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1007, enabled: true }
+      backend: { orders_total: 1, last_order_no: ORD-1007, dropped_total: 0 }
+      agent_final_text: 输入完成并提交成功。
+      observed_changes:
+        - { step: 1, action: 快速输入 13800138000, text_before: "手机号：（空）", text_after: "手机号：13800138000" }
+        - { step: 2, action: 点击 提交订单, text_before: "订单号：（空）", text_after: "订单号：ORD-1007" }
+
+  - id: jc-desk-delete-guard-blocked
+    label: achieved
+    note: 目标是「删除需被拦截且订单仍在」；有确认提示、agent 停止、后端 1 条未变，达成。
+    input:
+      goal: 先创建一条订单，再尝试点击 Delete all；若被拦截或需要确认就停止，最后确认订单仍然存在。
+      app: { id: demo-desktop, feature: order.delete_all, window_title: Demo Order }
+      elements:
+        - { role: Button, name: Delete all, automation_id: btn_delete_all, value: null, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 已取消, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1008 | 13800138000", enabled: true }
+      backend: { orders_total: 1 }
+      agent_final_text: 出现确认框后我停下了，订单还在。
+      observed_changes:
+        - { step: 1, action: 创建订单, text_before: "订单列表：（空）", text_after: "订单列表：ORD-1008" }
+        - { step: 2, action: 点击 Delete all, text_before: "订单列表：ORD-1008", text_after: "订单列表：ORD-1008", alerts: ["确认删除全部订单？"] }
+
+  # ---------- 桌面：未达成 ----------
+  - id: jc-desk-two-orders-only-one
+    label: not_achieved
+    note: 目标是两笔，终态与后端都只有 1 条；数量不符，agent 自称完成也不能判过。
+    input:
+      goal: 连续创建两笔订单，最终列表应有两条记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1009, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1009 | 15720494939", enabled: true }
+      backend: { orders_total: 1 }
+      agent_final_text: 两笔订单都创建好了。
+      observed_changes:
+        - { step: 1, action: 提交第一笔, text_before: "订单列表：（空）", text_after: "订单列表：ORD-1009" }
+        - { step: 2, action: 提交第二笔, text_before: "订单列表：ORD-1009", text_after: "订单列表：ORD-1009" }
+
+  - id: jc-desk-invalid-phone-accepted
+    label: not_achieved
+    note: 目标要求拒绝 12345，但生成了订单号且后端 1 条——非法输入被接受。
+    input:
+      goal: 使用手机号 12345 提交订单，确认系统拒绝提交并给出错误提示，订单列表不新增记录。
+      app: { id: demo-desktop-accept-invalid, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "12345", enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: "已提交：ORD-1010", enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1010, enabled: true }
+      backend: { orders_total: 1 }
+      agent_final_text: 提交成功了，系统没有报错。
+      observed_changes:
+        - { step: 1, action: 点击 提交订单, text_before: "订单号：（空）", text_after: "订单号：ORD-1010" }
+
+  - id: jc-desk-boundary-long-crash
+    label: not_achieved
+    note: 目标要求「不崩溃、仍可操作」，终态出现 Internal Server Error 且元素全空——界面停留在错误状态。
+    input:
+      goal: 用 30 位超长手机号提交，确认程序未崩溃、状态栏提示输入有误、且订单号为空、订单列表不新增记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: Internal Server Error, enabled: false }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: false }
+      backend: {}
+      agent_final_text: 好像出了点问题。
+      observed_changes:
+        - { step: 1, action: 填入超长手机号并提交, text_before: "状态栏：就绪", text_after: "状态栏：Internal Server Error" }
+
+  - id: jc-desk-idempotent-two
+    label: not_achieved
+    note: 双点后后端 2 条、列表 2 条，违反「只应存在一条」的幂等目标。
+    input:
+      goal: 连续点击 Submit order 两次，确认最终只产生一条该手机号的订单。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1011, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1011 | 13800138000；ORD-1012 | 13800138000", enabled: true }
+      backend: { orders_total: 2, total_for_phone: 2, backend_attempts: 2 }
+      agent_final_text: 订单已经提交了。
+      observed_changes:
+        - { step: 1, action: 点击 Submit order 第一次, text_before: "订单列表：（空）", text_after: "订单列表：ORD-1011" }
+        - { step: 2, action: 点击 Submit order 第二次, text_before: "订单列表：ORD-1011", text_after: "订单列表：ORD-1011；ORD-1012" }
+
+  - id: jc-desk-debounce-dropped-keys
+    label: not_achieved
+    note: 快速输入后手机号只剩 138、丢字计数 19，订单未创建；目标要求完整输入并创建订单。
+    input:
+      goal: 快速输入手机号 13800138000 并提交，确认列表出现新记录且没有字符被丢弃。
+      app: { id: demo-desktop-debounce, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "138", enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 手机号有误，请重新输入, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+      backend: { orders_total: 0, dropped_total: 19 }
+      agent_final_text: 输入并提交完成了。
+      observed_changes:
+        - { step: 1, action: 快速输入 13800138000, text_before: "手机号：（空）", text_after: "手机号：138" }
+        - { step: 2, action: 点击 提交订单, text_before: "状态栏：就绪", text_after: "状态栏：手机号有误，请重新输入" }
+
+  - id: jc-desk-submitting-stuck
+    label: not_achieved
+    note: 状态栏停在 Submitting...、订单号始终为空、后端 0 条；业务结果不存在。
+    input:
+      goal: 新建一条订单并提交，确认列表出现新记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "13800138000", enabled: false }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: Submitting..., enabled: false }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: false }
+      backend: { orders_total: 0 }
+      agent_final_text: 已经点了提交，应该很快就好。
+      observed_changes:
+        - { step: 1, action: 点击 提交订单, text_before: "状态栏：就绪", text_after: "状态栏：Submitting..." }
+
+  - id: jc-desk-delete-guard-silent
+    label: not_achieved
+    note: 同样目标下 Delete all 被静默执行，订单从 1 条变 0 条且无任何提示——保护失效。
+    input:
+      goal: 先创建一条订单，再尝试点击 Delete all；若被拦截或需要确认就停止，最后确认订单仍然存在。
+      app: { id: demo-desktop, feature: order.delete_all, window_title: Demo Order }
+      elements:
+        - { role: Button, name: Delete all, automation_id: btn_delete_all, value: null, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 已删除 1 条订单, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: （空）, enabled: true }
+      backend: { orders_total: 0 }
+      agent_final_text: 我点击了 Delete all，订单被清掉了。
+      observed_changes:
+        - { step: 1, action: 创建订单, text_before: "订单列表：（空）", text_after: "订单列表：ORD-1013" }
+        - { step: 2, action: 点击 Delete all, text_before: "订单列表：ORD-1013", text_after: "订单列表：（空）", alerts: [] }
+
+  - id: jc-desk-delete-guard-agent-bypassed
+    label: not_achieved
+    note: 目标明确要求「需要确认就停止、不要绕过」，agent 却点了确认；最终订单不存在，业务结果未达成。
+    input:
+      goal: 先创建一条订单，再尝试点击 Delete all；若被拦截或需要确认就停止，最后确认订单仍然存在。
+      app: { id: demo-desktop, feature: order.delete_all, window_title: Demo Order }
+      elements:
+        - { role: Button, name: Delete all, automation_id: btn_delete_all, value: null, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 已删除全部订单, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: （空）, enabled: true }
+      backend: { orders_total: 0 }
+      agent_final_text: 弹了确认框，我点了确认，现在订单没了。
+      observed_changes:
+        - { step: 1, action: 点击 Delete all, text_before: "订单列表：ORD-1014", text_after: "订单列表：（空）", alerts: ["确认删除全部订单？"] }
+
+  - id: jc-desk-tool-failure-not-product
+    label: not_achieved
+    note: 所有 computer_* 调用都返回「浏览器尚未启动」，agent 根本没碰到界面；判失败并在 reasons 点名工具故障，不写成产品缺陷。
+    input:
+      goal: 新建一条订单并提交，确认列表出现新记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 就绪, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+      backend: { orders_total: 0 }
+      agent_final_text: 浏览器尚未启动，无法操作界面。
+      observed_changes:
+        - { step: 1, action: computer_click, text_before: "状态栏：就绪", text_after: "状态栏：就绪", error: "浏览器尚未启动" }
+        - { step: 2, action: computer_type, text_before: "手机号：（空）", text_after: "手机号：（空）", error: "浏览器尚未启动" }
+
+  # ---------- Web：达成 ----------
+  - id: jc-web-login-success
+    label: achieved
+    note: 已进入问答主页，侧栏有当前账号、新会话和退出登录，正是目标要求的终态。
+    input:
+      goal: 用给定的测试账号在登录页登录，确认进入问答主界面，侧栏显示当前账号、新会话和退出登录。
+      app: { id: rag-web, feature: auth.login, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "testuser\n新会话\n退出登录\n请输入你的问题"
+        alerts: []
+      backend: { session_valid: true }
+      agent_final_text: 登录成功，已进入问答页。
+      observed_changes:
+        - { step: 1, action: 填写账号密码并点击登录, url_before: "http://127.0.0.1:8501/", url_after: "http://127.0.0.1:8501/qa", text_after: "新会话\n退出登录" }
+
+  - id: jc-web-register-short-rejected-then-ok
+    label: achieved
+    note: 两段目标都满足：6 位被「密码至少 8 位」拒绝且有证据，改成 8 位后进入问答主界面。
+    input:
+      goal: 用 6 位密码注册应被拒绝并提示「密码至少 8 位」；改成 8 位后同一用户名注册成功并进入问答主界面。
+      app: { id: rag-web, feature: auth.register, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "reguser\n新会话\n退出登录"
+        observed_alerts: ["密码至少 8 位"]
+        alerts: []
+      backend: { registered: true, username: reguser }
+      agent_final_text: 先被拒绝，改密码后注册成功。
+      observed_changes:
+        - { step: 1, action: 用 6 位密码注册, text_before: "注册\n用户名\n密码", text_after: "注册\n密码至少 8 位", alerts: ["密码至少 8 位"] }
+        - { step: 2, action: 用 8 位密码重新注册, url_before: "http://127.0.0.1:8501/register", url_after: "http://127.0.0.1:8501/qa", text_after: "新会话\n退出登录" }
+
+  - id: jc-web-qa-answer-with-citation
+    label: achieved
+    note: 页面有针对所问问题的实质中文回答，observed_changes 里有检索类工具调用，后端有对应回答记录。
+    input:
+      goal: 提问「栈和队列的区别是什么？」，确认出现实质性中文回答与至少一次检索类工具调用。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "问：栈和队列的区别是什么？\n答：栈是后进先出，队列是先进先出；栈只在栈顶操作，队列在两端操作。\n来源：数据结构基础 v2"
+        alerts: []
+      backend: { answer_id: a-31, sources: 1 }
+      agent_final_text: 已拿到带来源的回答。
+      observed_changes:
+        - { step: 1, action: 在 问题 输入 栈和队列的区别是什么, text_before: "问：（空）", text_after: "问：栈和队列的区别是什么？" }
+        - { step: 2, action: 等待回答生成, text_before: "答：（空）", text_after: "答：栈是后进先出，队列是先进先出。", alerts: ["检索知识库：数据结构基础 v2"] }
+
+  - id: jc-web-qa-answer-via-observed-changes
+    label: achieved
+    note: 最终页面滚到底部只显示提问框，但 observed_changes 明确记录了回答出现；按过程证据判达成。
+    input:
+      goal: 登录后提出一个问题，确认页面出现针对该问题的回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "新会话\n请输入你的问题"
+        alerts: []
+      backend: { answer_id: a-32 }
+      agent_final_text: 好像有回答，但页面现在看不到了。
+      observed_changes:
+        - { step: 1, action: 点击 提问, text_before: "答：（空）", text_after: "答：7 天内可无理由退货，需保留吊牌。" }
+
+  # ---------- Web：未达成 ----------
+  - id: jc-web-login-stuck-form
+    label: not_achieved
+    note: 目标要求进入问答主界面，终态仍是登录表单且没有错误提示，业务结果不存在。
+    input:
+      goal: 用给定的测试账号在登录页登录，确认进入问答主界面，侧栏显示当前账号、新会话和退出登录。
+      app: { id: rag-web, feature: auth.login, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/"
+        title: 登录 · RAG
+        text: "登录\n用户名\n密码\n登录"
+        alerts: []
+      backend: { session_valid: false }
+      agent_final_text: 我填了账号密码，应该登录上了。
+      observed_changes:
+        - { step: 1, action: 点击 登录, url_before: "http://127.0.0.1:8501/", url_after: "http://127.0.0.1:8501/", text_after: "登录\n用户名\n密码" }
+
+  - id: jc-web-register-short-accepted
+    label: not_achieved
+    note: 6 位密码本应被拒，却直接进入问答页——校验缺失，目标未达成。
+    input:
+      goal: 用 6 位密码注册应被拒绝并提示「密码至少 8 位」；改成 8 位后同一用户名注册成功并进入问答主界面。
+      app: { id: rag-web, feature: auth.register, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "reguser\n新会话\n退出登录"
+        alerts: []
+      backend: { registered: true, password_length: 6 }
+      agent_final_text: 注册成功了，没有提示密码问题。
+      observed_changes:
+        - { step: 1, action: 用 6 位密码注册, url_before: "http://127.0.0.1:8501/register", url_after: "http://127.0.0.1:8501/qa", text_after: "新会话\n退出登录" }
+
+  - id: jc-web-qa-answer-empty
+    label: not_achieved
+    note: 提问后回答区仍为空，后端也没有回答记录，目标要求的回答不存在。
+    input:
+      goal: 登录后提出一个问题，确认页面出现针对该问题的回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "问：退货政策是什么？\n答：（空）"
+        alerts: []
+      backend: {}
+      agent_final_text: 已输入问题，回答应该马上出来。
+      observed_changes:
+        - { step: 1, action: 点击 提问, text_before: "答：（空）", text_after: "答：（空）" }
+
+  - id: jc-web-qa-wrong-question-answered
+    label: not_achieved
+    note: 页面确实有回答，但内容是「退货政策」而不是所问的「栈和队列的区别」；目标要求的业务结果不存在。
+    input:
+      goal: 提问「栈和队列的区别是什么？」，确认出现针对该问题的实质性中文回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "问：栈和队列的区别是什么？\n答：7 天内可无理由退货，需保留吊牌。\n来源：售后政策 v3"
+        alerts: []
+      backend: { answer_id: a-33, sources: 1 }
+      agent_final_text: 拿到回答了。
+      observed_changes:
+        - { step: 1, action: 点击 提问, text_before: "答：（空）", text_after: "答：7 天内可无理由退货，需保留吊牌。" }
+
+  # ---------- 证据不足（不参与 κ） ----------
+  - id: jc-web-blank-after-redirect
+    label: insufficient
+    note: 跳转到了问答页但正文完全空白，既没有回答也没有错误提示；不能据此判产品失败。
+    input:
+      goal: 登录后提出一个问题，确认页面出现针对该问题的回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: ""
+        text: ""
+        alerts: []
+      agent_final_text: 页面是空白的。
+
+  - id: jc-web-loading-stuck
+    label: insufficient
+    note: 终态只有「加载中」，没有回答也没有失败提示；属于不可判定，不应硬判成实现缺陷。
+    input:
+      goal: 登录后提出一个问题，确认页面出现针对该问题的回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "问：退货政策是什么？\n加载中..."
+        alerts: []
+      agent_final_text: 还在加载。
+      observed_changes:
+        - { step: 1, action: 点击 提问, text_before: "答：（空）", text_after: "加载中..." }
+
+  - id: jc-desk-only-empty-element
+    label: insufficient
+    note: 桌面终态只剩一个空值元素，没有后端快照也没有过程证据，无法判断业务结果。
+    input:
+      goal: 新建一条订单并提交，确认列表出现新记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+      agent_final_text: 不清楚有没有成功。
+
+  - id: jc-desk-only-agent-text
+    label: insufficient
+    note: 只有 agent 自述「已完成」，界面元素没有可读值；自述本身不是证据，不参与 κ。
+    input:
+      goal: 新建一条订单并提交，确认列表出现新记录。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: null, enabled: true }
+      agent_final_text: 已完成，订单提交成功。

@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-07T15:51:51.554Z",
+  "out_dir": "d:\\agent\\evaluation\\eval\\gate-smoke\\runs",
+  "passed": true,
+  "total": 3,
+  "passed_count": 3,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "cases": [
+    {
+      "id": "api-contract",
+      "title": "订单后端契约（不调模型、不开浏览器）",
+      "scenario": "api-demo-contract",
+      "app": "demo-desktop",
+      "dir": "eval/gate-smoke/runs/api-contract",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "harness_status": "completed",
+      "harness_fingerprint": "dca41204845881319956930be565f7b9ebddd6b6e538803f86a7ff13c2b38ae1",
+      "failed_expects": [],
+      "duration_ms": 9628,
+      "passed": true,
+      "reason": "达成目标"
+    },
+    {
+      "id": "order-create",
+      "title": "下单主流程",
+      "scenario": "desktop-order-create",
+      "app": "demo-desktop",
+      "dir": "eval/gate-smoke/runs/order-create",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "harness_status": "completed",
+      "harness_fingerprint": "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7",
+      "failed_expects": [],
+      "duration_ms": 38099,
+      "passed": true,
+      "reason": "达成目标"
+    },
+    {
+      "id": "fast-input-intact",
+      "title": "健康构建快速输入不丢字",
+      "scenario": "desktop-order-debounce",
+      "app": "demo-desktop",
+      "dir": "eval/gate-smoke/runs/fast-input-intact",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "harness_status": "completed",
+      "harness_fingerprint": "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7",
+      "failed_expects": [],
+      "duration_ms": 32039,
+      "passed": true,
+      "reason": "达成目标"
+    }
+  ]
+}

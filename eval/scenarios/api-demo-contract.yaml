@@ -1,0 +1,130 @@
+version: 1
+scenarios:
+  # API 契约用例（P1-1）：不启浏览器、不调模型，按声明顺序打后端。
+  # 覆盖 UI 看不到的分支：响应结构、4xx 矩阵、错误体字段；与 UI 场景共用同一个 seed 和数据。
+  - id: api-demo-contract
+    app: demo-desktop
+    feature: order.api
+    requirements: [REQ-order.api-contract]
+    platform: desktop
+    mode: api
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261207
+    goal: "校验订单后端的对外契约：健康检查、列表结构、正常下单、非法手机号与空表单的 4xx、未知路由的 404"
+    action_mode: physical
+    oracle: hard
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    api:
+      - id: health
+        request:
+          method: GET
+          url: /api/health
+        expect:
+          status: 200
+          schema:
+            type: object
+            required: [ok]
+            properties:
+              ok: { type: boolean }
+              validation_delay_ms: { type: integer }
+          json:
+            - path: $.ok
+              eq: true
+      - id: orders-empty-after-reset
+        request:
+          method: GET
+          url: /api/orders
+        expect:
+          status: 200
+          headers:
+            content-type: application/json
+          schema:
+            type: object
+            required: [orders, total, rejected_total, dropped_total]
+            properties:
+              orders:
+                type: array
+                items:
+                  type: object
+                  required: [order_no, phone]
+                  properties:
+                    order_no: { type: string }
+                    phone: { type: string }
+              total: { type: integer }
+              rejected_total: { type: integer }
+              dropped_total: { type: integer }
+          json:
+            - path: $.total
+              eq: 0
+            - path: $.orders.length
+              length_eq: 0
+      - id: create-order
+        request:
+          method: POST
+          url: /api/orders
+          body:
+            phone: "{phone}"
+        expect:
+          status: 201
+          schema:
+            type: object
+            required: [order_no, phone]
+            properties:
+              order_no: { type: string }
+              phone: { type: string }
+          json:
+            - path: $.phone
+              eq: "{phone}"
+            - path: $.order_no
+              exists: true
+      # 4xx 矩阵 1：格式非法的手机号必须被拒绝，且错误体可被客户端读出。
+      - id: create-invalid-phone
+        request:
+          method: POST
+          url: /api/orders
+          body:
+            phone: "{invalid_phone}"
+        expect:
+          status: 400
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+          json:
+            - path: $.error
+              eq: "输入有误"
+      # 4xx 矩阵 2：空表单同样要走 400，而不是 200/500。
+      - id: create-empty-body
+        request:
+          method: POST
+          url: /api/orders
+          body: {}
+        expect:
+          status: [400]
+      # 4xx 矩阵 3：未知路由是 404，不是 200 的空对象。
+      - id: unknown-route
+        request:
+          method: GET
+          url: /api/does-not-exist
+        expect:
+          status: 404
+          json:
+            - path: $.error
+              eq: "not found"
+      # 拒绝的提交不产生订单：总额仍为 1（只有 create-order 那一次成功）。
+      - id: rejected-attempts-not-stored
+        request:
+          method: GET
+          url: /api/orders
+        expect:
+          status: 200
+          json:
+            - path: $.total
+              eq: 1
+            - path: $.rejected_total
+              eq: 2
+    tags: [api, contract, demo]

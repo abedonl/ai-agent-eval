@@ -1,0 +1,503 @@
+{
+  "app": "web-demo-playwright-dev",
+  "scenario": "web-todomvc-add",
+  "run_id": "web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796815871542",
+  "generated_at": "2026-12-09T11:33:16.973Z",
+  "config": {
+    "enabled": true,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "fail_on": [
+      "critical",
+      "serious"
+    ],
+    "include": [],
+    "exclude": [],
+    "keyboard": true,
+    "max_tab_stops": 40,
+    "max_nodes_per_rule": 20
+  },
+  "config_hash": "72e83d8587ed4cd0d939971ca23406ad0801ae099b596feb7837353ffa74bfc5",
+  "engine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "status": "fail",
+  "summary": {
+    "violations": 1,
+    "failing": 1,
+    "by_impact": {
+      "minor": 0,
+      "moderate": 0,
+      "serious": 1,
+      "critical": 0
+    },
+    "incomplete": 1,
+    "rules_checked": 70,
+    "keyboard": {
+      "ok": true,
+      "tab_stops": 9,
+      "tabbable_expected": 9,
+      "no_indicator": 0,
+      "obscured": 0,
+      "off_screen": 0,
+      "lost_focus": true,
+      "truncated": false
+    }
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "wcag": [
+        "1.4.3"
+      ],
+      "nodes_count": 9,
+      "nodes": [
+        {
+          "target": "h1",
+          "html": "<h1>todos</h1>",
+          "failure": ""
+        },
+        {
+          "target": ".selected",
+          "html": "<a href=\"#/\" class=\"selected\" data-eval-ref=\"e3\">All</a>",
+          "failure": ""
+        },
+        {
+          "target": "a[href$=\"#/active\"]",
+          "html": "<a href=\"#/active\" class=\"\" data-eval-ref=\"e4\">Active</a>",
+          "failure": ""
+        },
+        {
+          "target": "a[href$=\"#/completed\"]",
+          "html": "<a href=\"#/completed\" class=\"\" data-eval-ref=\"e5\">Completed</a>",
+          "failure": ""
+        },
+        {
+          "target": "p:nth-child(1)",
+          "html": "<p>Double-click to edit a todo</p>",
+          "failure": ""
+        },
+        {
+          "target": "p:nth-child(2)",
+          "html": "<p>Created by <a href=\"http://github.com/remojansen/\" data-eval-ref=\"e6\">Remo H. Jansen</a></p>",
+          "failure": ""
+        },
+        {
+          "target": "a[href$=\"remojansen/\"]",
+          "html": "<a href=\"http://github.com/remojansen/\" data-eval-ref=\"e6\">Remo H. Jansen</a>",
+          "failure": ""
+        },
+        {
+          "target": "p:nth-child(3)",
+          "html": "<p>Part of <a href=\"http://todomvc.com\" data-eval-ref=\"e7\">TodoMVC</a></p>",
+          "failure": ""
+        },
+        {
+          "target": "a[href$=\"todomvc.com\"]",
+          "html": "<a href=\"http://todomvc.com\" data-eval-ref=\"e7\">TodoMVC</a>",
+          "failure": ""
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "wcag": [
+        "1.4.3"
+      ],
+      "nodes_count": 3,
+      "nodes": [
+        {
+          "target": "label[data-testid=\"todo-title\"]",
+          "html": "<label data-testid=\"todo-title\">买牛奶</label>",
+          "failure": ""
+        },
+        {
+          "target": "span",
+          "html": "<span data-testid=\"todo-count\" class=\"todo-count\"><strong>1</strong> item left</span>",
+          "failure": ""
+        },
+        {
+          "target": "strong",
+          "html": "<strong>1</strong>",
+          "failure": ""
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "keyboard": {
+    "ok": true,
+    "stops": [
+      {
+        "key": "a||||real TodoMVC app.",
+        "index": 1,
+        "tag": "a",
+        "role": null,
+        "name": "real TodoMVC app.",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 819,
+          "y": 13,
+          "width": 120,
+          "height": 16
+        }
+      },
+      {
+        "key": "input||||",
+        "index": 2,
+        "tag": "input",
+        "role": null,
+        "name": "What needs to be done?",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 445,
+          "y": 175,
+          "width": 550,
+          "height": 66
+        }
+      },
+      {
+        "key": "input|toggle-all|||",
+        "index": 3,
+        "tag": "input",
+        "role": null,
+        "name": "",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 441,
+          "y": 237,
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "key": "input|||Toggle Todo|",
+        "index": 4,
+        "tag": "input",
+        "role": null,
+        "name": "Toggle Todo",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 445,
+          "y": 251,
+          "width": 40,
+          "height": 40
+        }
+      },
+      {
+        "key": "a||||All",
+        "index": 5,
+        "tag": "a",
+        "role": null,
+        "name": "All",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 625,
+          "y": 308,
+          "width": 32,
+          "height": 24
+        }
+      },
+      {
+        "key": "a||||Active",
+        "index": 6,
+        "tag": "a",
+        "role": null,
+        "name": "Active",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 667,
+          "y": 308,
+          "width": 54,
+          "height": 24
+        }
+      },
+      {
+        "key": "a||||Completed",
+        "index": 7,
+        "tag": "a",
+        "role": null,
+        "name": "Completed",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 731,
+          "y": 308,
+          "width": 84,
+          "height": 24
+        }
+      },
+      {
+        "key": "a||||Remo H. Jansen",
+        "index": 8,
+        "tag": "a",
+        "role": null,
+        "name": "Remo H. Jansen",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 709,
+          "y": 425,
+          "width": 74,
+          "height": 11
+        }
+      },
+      {
+        "key": "a||||TodoMVC",
+        "index": 9,
+        "tag": "a",
+        "role": null,
+        "name": "TodoMVC",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 714,
+          "y": 445,
+          "width": 44,
+          "height": 11
+        }
+      }
+    ],
+    "tab_stops": 9,
+    "tabbable_expected": 9,
+    "lost_focus": true,
+    "cycled": false,
+    "truncated": false,
+    "no_indicator": 0,
+    "obscured": 0,
+    "off_screen": 0
+  },
+  "coverage": {
+    "criteria_total": 55,
+    "automated": 23,
+    "manual": 32,
+    "automated_share": 0.418,
+    "automated_ids": [
+      "1.1.1",
+      "1.2.1",
+      "1.2.2",
+      "1.3.1",
+      "1.4.1",
+      "1.4.2",
+      "2.1.1",
+      "2.2.1",
+      "2.2.2",
+      "2.4.1",
+      "2.4.2",
+      "2.4.4",
+      "2.5.3",
+      "3.1.1",
+      "3.3.2",
+      "4.1.2",
+      "1.3.4",
+      "1.3.5",
+      "1.4.3",
+      "1.4.4",
+      "1.4.12",
+      "2.5.8",
+      "3.1.2"
+    ],
+    "manual_list": [
+      {
+        "id": "1.2.3",
+        "level": "A",
+        "title": "音频描述或媒体替代（预录）"
+      },
+      {
+        "id": "1.3.2",
+        "level": "A",
+        "title": "有意义的顺序"
+      },
+      {
+        "id": "1.3.3",
+        "level": "A",
+        "title": "感官特性"
+      },
+      {
+        "id": "2.1.2",
+        "level": "A",
+        "title": "无键盘陷阱"
+      },
+      {
+        "id": "2.1.4",
+        "level": "A",
+        "title": "字符快捷键"
+      },
+      {
+        "id": "2.3.1",
+        "level": "A",
+        "title": "三次闪烁或低于阈值"
+      },
+      {
+        "id": "2.4.3",
+        "level": "A",
+        "title": "焦点顺序"
+      },
+      {
+        "id": "2.5.1",
+        "level": "A",
+        "title": "指针手势"
+      },
+      {
+        "id": "2.5.2",
+        "level": "A",
+        "title": "指针取消"
+      },
+      {
+        "id": "2.5.4",
+        "level": "A",
+        "title": "动作激活"
+      },
+      {
+        "id": "3.2.1",
+        "level": "A",
+        "title": "获得焦点时"
+      },
+      {
+        "id": "3.2.2",
+        "level": "A",
+        "title": "输入时"
+      },
+      {
+        "id": "3.2.6",
+        "level": "A",
+        "title": "一致的帮助"
+      },
+      {
+        "id": "3.3.1",
+        "level": "A",
+        "title": "错误识别"
+      },
+      {
+        "id": "3.3.7",
+        "level": "A",
+        "title": "冗余输入"
+      },
+      {
+        "id": "1.2.4",
+        "level": "AA",
+        "title": "字幕（实时）"
+      },
+      {
+        "id": "1.2.5",
+        "level": "AA",
+        "title": "音频描述（预录）"
+      },
+      {
+        "id": "1.4.5",
+        "level": "AA",
+        "title": "文本图像"
+      },
+      {
+        "id": "1.4.10",
+        "level": "AA",
+        "title": "回流"
+      },
+      {
+        "id": "1.4.11",
+        "level": "AA",
+        "title": "非文本对比度"
+      },
+      {
+        "id": "1.4.13",
+        "level": "AA",
+        "title": "内容悬停或聚焦"
+      },
+      {
+        "id": "2.4.5",
+        "level": "AA",
+        "title": "多种方式"
+      },
+      {
+        "id": "2.4.6",
+        "level": "AA",
+        "title": "标题和标签"
+      },
+      {
+        "id": "2.4.7",
+        "level": "AA",
+        "title": "焦点可见"
+      },
+      {
+        "id": "2.4.11",
+        "level": "AA",
+        "title": "焦点不被遮挡（最低）"
+      },
+      {
+        "id": "2.5.7",
+        "level": "AA",
+        "title": "拖动操作"
+      },
+      {
+        "id": "3.2.3",
+        "level": "AA",
+        "title": "一致的导航"
+      },
+      {
+        "id": "3.2.4",
+        "level": "AA",
+        "title": "一致的识别"
+      },
+      {
+        "id": "3.3.3",
+        "level": "AA",
+        "title": "错误建议"
+      },
+      {
+        "id": "3.3.4",
+        "level": "AA",
+        "title": "错误预防（法律、财务、数据）"
+      },
+      {
+        "id": "3.3.8",
+        "level": "AA",
+        "title": "可访问认证（最低）"
+      },
+      {
+        "id": "4.1.3",
+        "level": "AA",
+        "title": "状态消息"
+      }
+    ]
+  },
+  "note": "incomplete 是 axe 无法判定、需要人工复核的项；coverage.manual_list 是本次运行完全没有自动检查的准则"
+}

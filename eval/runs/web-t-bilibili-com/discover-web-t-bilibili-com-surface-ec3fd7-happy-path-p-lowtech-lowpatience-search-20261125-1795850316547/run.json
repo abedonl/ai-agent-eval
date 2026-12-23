@@ -1,0 +1,140 @@
+{
+  "run_id": "discover-web-t-bilibili-com-surface-ec3fd7-happy-path-p-lowtech-lowpatience-search-20261125-1795850316547",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "discover-web-t-bilibili-com-surface-ec3fd7-happy-path",
+    "feature": "web-t-bilibili-com.discover",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "在“动态首页-哔哩哔哩”顶部搜索框（当前显示文案“逗比的雀巢”）输入“有兽焉”并按回车，期望进入搜索结果页或刷新出搜索结果区域，并出现与“有兽焉”相关的漫画/动态结果。"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "web-t-bilibili-com",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "15290322911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": {
+    "url": "https://t.bilibili.com/",
+    "account": null,
+    "final_url": "https://search.bilibili.com/all?keyword=%E6%9C%89%E5%85%BD%E7%84%89&from_source=web_search&spm_id_from=333.1365&search_source=5",
+    "final_title": "有兽焉-哔哩哔哩_bilibili",
+    "console_errors": [
+      "console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    ]
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "3f6d26f166dc5dc02297d9583432e1f8ebfde361e34ae9b43fd9bd1cd9792893",
+  "harness_version": "0393324f1aac86b7ea1e816022c3c169b5b822c298654fb1fbdcb0d3d4011d31",
+  "harness_fingerprint": "834e1f528db9f57e7f109048493e99dd21f84203af1260baea65c7e120cf7fc7",
+  "started_at": "2026-11-28T07:18:36.547Z",
+  "duration_ms": 14210,
+  "env_ms": 3534,
+  "agent_ms": 10676,
+  "tool_duration_ms": {
+    "n": 2,
+    "total_ms": 4436,
+    "p50_ms": 2026,
+    "p95_ms": 2410,
+    "max_ms": 2410,
+    "agent_ms": 10676,
+    "share_of_agent": 0.416,
+    "unattributed_ms": 6240,
+    "by_tool": [
+      {
+        "tool": "web_navigate",
+        "calls": 1,
+        "total_ms": 2410,
+        "p50_ms": 2410,
+        "p95_ms": 2410,
+        "max_ms": 2410
+      },
+      {
+        "tool": "web_type",
+        "calls": 1,
+        "total_ms": 2026,
+        "p50_ms": 2026,
+        "p95_ms": 2026,
+        "max_ms": 2026
+      }
+    ]
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [],
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 2,
+  "steps": 2,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 1,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 2,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [],
+  "judge": {
+    "reasons": [
+      "在动态首页顶部搜索框输入“有兽焉”并回车后，页面实际跳转到搜索结果页，URL 含 keyword=有兽焉，且结果区出现大量“有兽焉”相关番剧/漫画/视频动态内容，业务结果真实存在。"
+    ],
+    "evidence": [
+      "observed_changes 第2步：url_after = https://search.bilibili.com/all?keyword=%E6%9C%89%E5%85%BD%E7%84%89&from_source=web_search",
+      "final_web_page.title = \"有兽焉-哔哩哔哩_bilibili\"",
+      "页面文本含「国创 有兽焉 漫画改/萌系/治愈/搞笑 · 2023-04-14 · 全72话」及「立即观看」",
+      "页面文本含多条相关动态/视频，如「有兽焉-貔貅天禄」「【有兽焉二创】我是来绑你的，不是被你抱的！」「《有兽焉7》预告：旧友相伴，新兽到访！」",
+      "observed_alerts 与 alerts 均为空，无报错"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-3",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"在动态首页顶部搜索框输入“有兽焉”并回车后，页面实际跳转到搜索结果页，URL 含 keyword=有兽焉，且结果区出现大量“有兽焉”相关番剧/漫画/视频动态内容，业务结果真实存在。\"], \"evidence\": [\"observed_changes 第2步：url_after = https://search.bilibili.com/all?keyword=%E6%9C%89%E5%85%BD%E7%84%89&from_source=web_search\", \"final_web_page.title = \\\"有兽焉-哔哩哔哩_bilibili\\\"\", \"页面文本含「国创 有兽焉 漫画改/萌系/治愈/搞笑 · 2023-04-14 · 全72话」及「立即观看」\", \"页面文本含多条相关动态/视频，如「有兽焉-貔貅天禄」「【有兽焉二创】我是来绑你的，不是被你抱的！」「《有兽焉7》预告：旧友相伴，新兽到访！」\", \"observed_alerts 与 alerts 均为空，无报错\"]}"
+  },
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "任务已完成。\n\n**操作过程：**\n1. 打开 https://t.bilibili.com/ （动态首页）\n2. 在顶部搜索框输入“有兽焉”并按回车\n\n**结果：** 页面跳转到搜索结果页（`search.bilibili.com/all?keyword=有兽焉`），搜索框已显示“有兽焉”，并且已经刷新出结果：\n- 顶部综合结果就直接是国创番剧《有兽焉》（全72话），带“立即观看”和分集列表\n- 下方还有《有兽焉》原漫画相关的二次创作、解析等动态和视频，例如“有兽焉-貔貅天禄”“【有兽焉二创】…”“《有兽焉7》预告：旧友相伴，新兽到访！”等\n\n整个过程一次就通过，没有遇到操作不顺或报错，因此没有记录任何反馈。",
+  "trace_file": "D:\\agent\\evaluation\\eval\\runs\\web-t-bilibili-com\\discover-web-t-bilibili-com-surface-ec3fd7-happy-path-p-lowtech-lowpatience-search-20261125-1795850316547\\trace.jsonl"
+}

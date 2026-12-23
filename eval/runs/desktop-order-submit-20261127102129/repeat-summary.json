@@ -1,0 +1,48 @@
+{
+  "batch_id": "desktop-order-submit-20261127102129",
+  "scenario_id": "desktop-order-submit",
+  "repeat": 3,
+  "flake_class": "stable_pass",
+  "counts": {
+    "pass": 3,
+    "fail": 0,
+    "unknown": 0
+  },
+  "pass_rate": 1,
+  "generated_at": "2026-11-27T10:23:23.357Z",
+  "runs": [
+    {
+      "run_id": "desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774889911-r1",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\desktop-order-submit-20261127102129\\r1\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "success",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 15875,
+      "error": null
+    },
+    {
+      "run_id": "desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774905893-r2",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\desktop-order-submit-20261127102129\\r2\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "success",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 29248,
+      "error": null
+    },
+    {
+      "run_id": "desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795774935295-r3",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\desktop-order-submit-20261127102129\\r3\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "success",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 68050,
+      "error": null
+    }
+  ]
+}

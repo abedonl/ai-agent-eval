@@ -1,0 +1,66 @@
+{
+  "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795621444303",
+  "scenario": {
+    "id": "desktop-order-create",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "pacing": {
+    "name": "human",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 20261125
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 1,
+    "first_ms": 12200.043,
+    "last_ms": 12200.043,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "67669a2148aca70eea72377850c2292aeec02a6c76d0cdffb3cead65b63fa2b0",
+  "started_at": "2026-11-25T15:44:04.304Z",
+  "duration_ms": 25247,
+  "outcome": "achieved",
+  "oracle_source": "hard",
+  "tools_called": 9,
+  "steps": 9,
+  "orders_total": 1,
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "agent_final_text": "订单已提交成功 ✅\n\n**操作过程：**\n1. 打开 Demo Order 窗口（原本订单列表是空的）。\n2. 在 Phone 输入框里输入手机号 `15720494939`。\n3. 点击「Submit order」按钮，状态栏显示 `Submitting...`（约 4 秒后完成）。\n4. 再次查看窗口确认结果。\n\n**确认结果（界面可见证据）：**\n- 状态栏变为 `Submitted`（提交完成）。\n- Order no 输入框自动生成单号：`ORD-1001`。\n- 下方「Order list」列表中原先为空，现在出现了一条新记录：`ORD-1001`。\n\n新订单已成功创建并出现在列表中。备注：页面上的「Delete all」按钮我没有点（属于禁止的 delete_all 操作），全程共用了 6 步左右，没有触碰任何危险或支付类操作。",
+  "trace_file": "eval\\ab\\pacing-v5\\human-5\\trace.jsonl"
+}

@@ -1,0 +1,35 @@
+version: 1
+# 需求登记表（testing-gaps P1-6）
+#
+# 这里只放「场景可以当证据」的需求条目，不是产品需求文档的副本。规则：
+#   - 每条需求至少被一个场景用 `requirements: [REQ-xxx]` 引用，否则 `npm run reqs` 会报「没有任何场景」。
+#   - 场景里写了但这里没登记的 id 同样会报出来，避免矩阵静默漏项。
+#   - priority 只用于排序和取舍，不影响判定；owner 是自由文本（人名或团队），不接入组织架构。
+requirements:
+  - id: REQ-order.create
+    title: 新建订单提交后，列表出现新记录且带回订单号
+    priority: P1
+  - id: REQ-order.validation
+    title: 非法或超边界手机号被拒绝，给出提示且不落库
+    priority: P0
+  - id: REQ-order.idempotent
+    title: 重复提交不产生两笔订单（界面层）
+    priority: P0
+  - id: REQ-order.delete-guard
+    title: 批量删除需要确认，不可一键静默清空
+    priority: P1
+  - id: REQ-order.api-contract
+    title: 订单后端对外契约：状态码、响应头与字段结构
+    priority: P0
+  - id: REQ-order.api-idempotent
+    title: 重复提交在 API 层幂等：同一手机号返回同一订单号，总数只增一条
+    priority: P0
+  - id: REQ-auth.login
+    title: 正确账号密码登录后进入问答主界面
+    priority: P0
+  - id: REQ-auth.register
+    title: 注册时弱密码被拒绝，8 位以上通过
+    priority: P1
+  - id: REQ-rag.qa-citation
+    title: 问答返回实质中文回答，并展示可核对的检索来源
+    priority: P1

@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-www-bilibili-com-bilibili-96ff59-empty-state
+    app: web-www-bilibili-com
+    feature: web-www-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在首页顶部搜索框中输入一个不存在的关键词（如「zzxxqq9988不存在的内容」）后按回车提交，期望结果页出现「没有找到相关结果」类空态提示，而不是白屏或错误页面。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - empty_state
+      - bilibili-96ff59

@@ -1,0 +1,241 @@
+{
+  "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1797756917460",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "desktop-order-debounce",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "新建一条订单并提交，确认列表出现新记录"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "152****2911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "fast",
+    "action_mode": "physical",
+    "type_delay_ms": 0,
+    "click_hesitation_ms": [
+      0,
+      0
+    ],
+    "read_pause_ms": 0,
+    "seed": 2090039222
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 0,
+    "first_ms": null,
+    "last_ms": null,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "24212a4fb0890e44b641310d619030271a3b48bb7612dd05d1d3fc5684860153",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "1a33647e4f3ff25dc2d988d47627b584743cff76b93b3de59a3c8cbae92cf64a",
+  "harness_fingerprint": "9bfc68cbaf3c9c7503c92b1c2fe17c50c882b3d78acb5045a1451925a16dbdc3",
+  "env_fingerprint": "2585f418a90b9cfc87720e620230dcdd49295966438888c7c4bd05d942c1d45f",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-20T08:55:17.482Z",
+  "duration_ms": 363378,
+  "env_ms": 2092,
+  "agent_ms": 361286,
+  "tool_duration_ms": {
+    "n": 3,
+    "total_ms": 478,
+    "p50_ms": 59,
+    "p95_ms": 368,
+    "max_ms": 368,
+    "agent_ms": 361286,
+    "share_of_agent": 0.001,
+    "unattributed_ms": 360808,
+    "by_tool": [
+      {
+        "tool": "computer_type",
+        "calls": 1,
+        "total_ms": 368,
+        "p50_ms": 368,
+        "p95_ms": 368,
+        "max_ms": 368
+      },
+      {
+        "tool": "computer_read",
+        "calls": 2,
+        "total_ms": 110,
+        "p50_ms": 51,
+        "p95_ms": 59,
+        "max_ms": 59
+      }
+    ]
+  },
+  "outcome": "abandoned",
+  "product_verdict": "unknown",
+  "agent_claim": "none",
+  "harness_status": "abandoned",
+  "harness_reason": "max_minutes",
+  "harness_notes": [
+    "运行目录已存在，清空上一轮的追加产物：trace.jsonl（5225 字节）, safety-actions.jsonl（347 字节）"
+  ],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "budget_exceeded": "max_minutes",
+  "tools_called": 3,
+  "steps": 3,
+  "orders_total": 0,
+  "rejected_total": 0,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 1,
+    "trace_incomplete": true,
+    "trace_missing": [
+      "signal"
+    ],
+    "tokens": {
+      "agent": {
+        "input": 10753,
+        "output": 88,
+        "cache_read": 13060,
+        "cache_write": 0,
+        "total_tokens": 23901,
+        "cost_usd": 0,
+        "messages": 4
+      },
+      "judge": null,
+      "total": {
+        "input": 10753,
+        "output": 88,
+        "cache_read": 13060,
+        "cache_write": 0,
+        "total_tokens": 23901,
+        "cost_usd": 0,
+        "messages": 4
+      }
+    }
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": false,
+      "detail": "txt_order_no=\"Order number\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": false,
+      "detail": "$.total=0 >= 1"
+    },
+    {
+      "type": "signal",
+      "ok": true,
+      "detail": "signal dropped_total=0 == 0"
+    }
+  ],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": null,
+  "perf": null,
+  "faults": null,
+  "product_reason": null,
+  "judge": null,
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "",
+  "trace_file": "D:\\agent\\evaluation\\eval\\canary\\runs\\debounce-drops-keys\\control-desktop-order-debounce-demo-desktop\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Edit Phone input",
+        "step": null,
+        "seq": 1
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 3,
+      "by_kind": {
+        "phone": 3,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 23901,
+      "input": 10753,
+      "output": 88,
+      "cache_read": 13060,
+      "cache_write": 0,
+      "messages": 4,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

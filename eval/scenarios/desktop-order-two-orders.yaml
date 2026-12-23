@@ -1,0 +1,28 @@
+version: 1
+scenarios:
+  # F4：连续创建两笔订单，列表与后端数量一致。
+  - id: desktop-order-two-orders
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.create]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "连续创建两笔订单。每次创建：点击 Phone input（手机号输入框，automationId=txt_phone），先清空里面已有的内容（用 computer_type 的 replace=true 参数，或全选后删除），再填入给定的手机号 15720494939，然后点击 Submit order。等状态栏不再是 Submitting...、订单号出现就算一笔完成。第一笔完成后，重复同样步骤做第二笔：一定要先清空手机号框再填，否则两次号码会拼接成 22 位被拒绝。注意：Order number 框是只读结果展示，不要往里写东西。最终确认订单列表里有两条订单记录。"
+    action_mode: physical
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 2
+        eq: 2
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [phase2, functional, list]

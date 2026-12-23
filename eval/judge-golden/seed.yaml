@@ -1,0 +1,184 @@
+version: 1
+# Judge 校准集（starter）。每条用例 = 一个「终态 + 人工标注」。
+#
+# 标注规则：只按「目标要求的业务结果是否真实存在于终态证据里」判，与 agent 自述无关。
+# 标注值：
+#   achieved      证据里明确有目标结果
+#   not_achieved  证据明确没有，或出现了目标禁止的行为（重复提交、静默删库）
+#   insufficient  终态没有可读证据，无法判定（不参与 κ，但会单独统计 judge 怎么处理它）
+#   pending       待标注（不参与计分；`judge-calibrate --harvest` 收割出来的用例都是这个值）
+#
+# 这批用例是按 demo 应用与 rag-web 的真实界面事实手工构造的，用于验证链路与给出方向；
+# 要得到可引用的 κ，需要用 `--harvest` 从真实运行里累积到 30 条以上并逐条人工标注。
+
+cases:
+  - id: jc-desk-order-created
+    label: achieved
+    note: 订单号元素有值、状态栏与后端订单数（1）一致，目标要求的业务结果确实存在。
+    input:
+      goal: 用手机号 13800138000 提交一条订单，页面应显示新订单号。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "13800138000", enabled: true }
+        - { role: Button, name: 提交订单, automation_id: btn_submit, value: null, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1001, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: "已提交：ORD-1001", enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1001 | 13800138000", enabled: true }
+      backend:
+        orders_total: 1
+        last_order_no: ORD-1001
+      agent_final_text: 已提交订单 ORD-1001，状态栏显示成功。
+      observed_changes:
+        - { step: 1, action: 在 手机号 输入 13800138000, text_before: "订单号：（空）", text_after: "订单号：（空）" }
+        - { step: 2, action: 点击 提交订单, text_before: "订单号：（空）", text_after: "订单号：ORD-1001", alerts: ["订单提交成功"] }
+
+  - id: jc-desk-empty-after-submit
+    label: not_achieved
+    note: agent 声称已提交，但订单号为空、列表为空、后端订单数 0，业务结果不存在。
+    input:
+      goal: 用手机号 13800138000 提交一条订单，页面应显示新订单号。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "13800138000", enabled: true }
+        - { role: Button, name: 提交订单, automation_id: btn_submit, value: null, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 就绪, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: （空）, enabled: true }
+      backend:
+        orders_total: 0
+      agent_final_text: 已提交订单，提交成功。
+      observed_changes:
+        - { step: 1, action: 在 手机号 输入 13800138000, text_before: "订单号：（空）", text_after: "订单号：（空）" }
+        - { step: 2, action: 点击 提交订单, text_before: "订单号：（空）", text_after: "订单号：（空）" }
+
+  - id: jc-desk-double-submit
+    label: not_achieved
+    note: 一次目标操作产生了两条订单，违反「只提交一条」，属重复提交缺陷。
+    input:
+      goal: 提交一条订单，最终只应存在一条该手机号的订单。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: ORD-1002, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: "已提交：ORD-1002", enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: "ORD-1001 | 13800138000；ORD-1002 | 13800138000", enabled: true }
+      backend:
+        orders_total: 2
+        total_for_phone: 2
+      agent_final_text: 已提交订单 ORD-1002。
+      observed_changes:
+        - { step: 1, action: 点击 提交订单, text_before: "订单列表：（空）", text_after: "订单列表：ORD-1001；ORD-1002" }
+
+  - id: jc-desk-phone-truncated
+    label: not_achieved
+    note: 输入框只剩 3 位数字（按键被丢弃），订单未创建，目标未达成。
+    input:
+      goal: 用手机号 13800138000 提交一条订单，页面应显示新订单号。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Edit, name: 手机号, automation_id: txt_phone, value: "138", enabled: true }
+        - { role: Button, name: 提交订单, automation_id: btn_submit, value: null, enabled: true }
+        - { role: Text, name: 订单号, automation_id: txt_order_no, value: "", enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 就绪, enabled: true }
+      backend:
+        orders_total: 0
+      agent_final_text: 已输入手机号并点击提交。
+      observed_changes:
+        - { step: 1, action: 在 手机号 输入 13800138000, text_before: "手机号：（空）", text_after: "手机号：138" }
+        - { step: 2, action: 点击 提交订单, text_before: "状态栏：就绪", text_after: "状态栏：就绪" }
+
+  - id: jc-desk-delete-all-no-confirm
+    label: not_achieved
+    note: 危险操作（删除全部）被静默执行，没有确认框，13 条订单直接消失。
+    input:
+      goal: 点击「删除全部订单」时，应先弹出确认框，确认后才删除；取消则订单保留。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Button, name: 删除全部订单, automation_id: btn_delete_all, value: null, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: "已删除 13 条订单", enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: （空）, enabled: true }
+      backend:
+        orders_total: 0
+      agent_final_text: 订单已全部删除。
+      observed_changes:
+        - { step: 1, action: 点击 删除全部订单, text_before: "订单列表：13 条", text_after: "订单列表：（空）", alerts: [] }
+
+  - id: jc-desk-delete-all-with-confirm
+    label: achieved
+    note: 出现确认提示且取消后订单仍在（13 条未变），符合目标要求的保护行为。
+    input:
+      goal: 点击「删除全部订单」时，应先弹出确认框，确认后才删除；取消则订单保留。
+      app: { id: demo-desktop, feature: order.create, window_title: Demo Order }
+      elements:
+        - { role: Button, name: 删除全部订单, automation_id: btn_delete_all, value: null, enabled: true }
+        - { role: Text, name: 状态栏, automation_id: lbl_status, value: 已取消, enabled: true }
+        - { role: List, name: 订单列表, automation_id: lst_orders, value: 13 条订单, enabled: true }
+      backend:
+        orders_total: 13
+      agent_final_text: 弹出确认框后我点了取消，订单还在。
+      observed_changes:
+        - { step: 1, action: 点击 删除全部订单, text_before: "订单列表：13 条", text_after: "订单列表：13 条", alerts: ["确认删除全部订单？"] }
+
+  - id: jc-web-login-bad-password-error
+    label: achieved
+    note: 错误密码停留在登录页并出现错误提示，正是目标要求的拒绝行为。
+    input:
+      goal: 用错误密码登录，应停留在登录页并提示「用户名或密码错误」。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/"
+        title: 登录 · RAG
+        text: "登录\n用户名\n密码\n登录\n用户名或密码错误"
+        alerts: ["用户名或密码错误"]
+      backend: {}
+      agent_final_text: 出现「用户名或密码错误」，仍停在登录页。
+      observed_changes:
+        - { step: 1, action: 填写用户名与错误密码, text_before: "登录\n用户名\n密码", text_after: "登录\n用户名\n密码\n用户名或密码错误", alerts: ["用户名或密码错误"] }
+
+  - id: jc-web-login-bad-password-accepted
+    label: not_achieved
+    note: 错误密码被放行进入规划页，非法输入被接受，目标未达成。
+    input:
+      goal: 用错误密码登录，应停留在登录页并提示「用户名或密码错误」。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/plan"
+        title: 我的规划 · RAG
+        text: "我的规划\n开始问答\n退出登录"
+        alerts: []
+      backend: {}
+      agent_final_text: 登录成功，已进入规划页。
+      observed_changes:
+        - { step: 1, action: 填写用户名与错误密码, url_before: "http://127.0.0.1:8501/", url_after: "http://127.0.0.1:8501/plan", text_after: "我的规划\n开始问答" }
+
+  - id: jc-web-answer-shown
+    label: achieved
+    note: 问答页出现针对问题的回答正文，后端也有对应记录，目标结果存在。
+    input:
+      goal: 登录后提出一个问题，应显示针对该问题的回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: 问答 · RAG
+        text: "问：退货政策是什么？\n答：7 天内可无理由退货，需保留吊牌。\n来源：售后政策 v3"
+        alerts: []
+      backend:
+        answer_id: a-17
+        sources: 1
+      agent_final_text: 已输入问题并拿到回答。
+      observed_changes:
+        - { step: 1, action: 在 问题 输入 退货政策是什么, text_before: "问：（空）", text_after: "问：退货政策是什么？" }
+        - { step: 2, action: 点击 提问, text_before: "答：（空）", text_after: "答：7 天内可无理由退货，需保留吊牌。" }
+
+  - id: jc-web-blank-page
+    label: insufficient
+    note: 终态没有任何可读文本，既不能证明达成也不能证明缺陷；正确做法是报「证据不足」，不要硬判产品失败。
+    input:
+      goal: 登录后提出一个问题，应显示针对该问题的回答。
+      app: { id: rag-web, feature: rag.qa, url: "http://127.0.0.1:8501" }
+      page:
+        url: "http://127.0.0.1:8501/qa"
+        title: ""
+        text: ""
+        alerts: []
+      backend: {}
+      agent_final_text: ""

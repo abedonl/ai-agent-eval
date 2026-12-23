@@ -1,0 +1,24 @@
+# DRAFT — generated for goal: 验证 RAG 问答：登录后提问 408 知识点，回答需有教材检索引用与校验
+# Review the goal and the oracle before running; move to eval/scenarios/ to promote it.
+version: 1
+scenarios:
+  - id: gen-rag-web-002
+    app: rag-web
+    feature: rag.qa
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 登录后，在问答输入框中不输入任何内容直接点击发送，期望系统阻止提交并给出“请输入问题”一类提示，不返回无依据的回答或伪造的教材引用。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags:
+      - boundary
+      - empty-input
+      - rag-qa

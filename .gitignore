@@ -1,0 +1,20 @@
+﻿node_modules/
+dist/
+artifacts/
+.pi-agent/
+probe-report.json
+demo/desktop/bin/
+demo/desktop/obj/
+.env
+# local tooling / scratch
+.workbuddy/
+ai-eval-ppt/
+.screenshots/
+.slidep/
+.trae/
+.trae-html-share-packages/
+gen-ppt.cjs
+~$*
+个人简历.docx
+# saved login state (cookies) must never be committed
+eval/auth/

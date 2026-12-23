@@ -1,0 +1,88 @@
+{
+  "run_id": "discover-rag-web-p7-p-lowtech-lowpatience-search-20261125-1795765133495",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "discover-rag-web-p7",
+    "feature": "rag-web.discover",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "rag-web",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "15290322911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": {
+    "url": "http://127.0.0.1:8501",
+    "account": "qa_5765133495",
+    "final_url": "http://127.0.0.1:8501/_view_notebook?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwNjUwYjZkZWRjNGI0ZGNjIiwiaWF0IjoxNzk1NzY1MTQyLCJleHAiOjE3OTYzNjk5NDJ9.aJw0ggRUCYQ0evlN0sKaCwgqfAtAwup7YeKRQvm2iX8&p=_view_notebook",
+    "final_title": "408 备考 Agent"
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "3f6d26f166dc5dc02297d9583432e1f8ebfde361e34ae9b43fd9bd1cd9792893",
+  "harness_version": "f76888396036e662613072f939674bda38467f3c5f1f7aa7518d96aab5989760",
+  "started_at": "2026-11-27T07:38:53.504Z",
+  "duration_ms": 21207,
+  "outcome": "achieved",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 8,
+  "steps": 8,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [],
+  "judge": {
+    "reasons": [
+      "在题库对 2009-01 题选择 A. 栈并提交后出现答错且已进错题本的反馈，错题本页面也确实显示了该题条目并替代了空列表提示。",
+      "未发现重复提交或界面错误状态。"
+    ],
+    "evidence": [
+      "observed_alerts: \"❌答错（正确答案 B）→ 已进错题本\"",
+      "错题本页面文本: \"错题数\\n\\n1\\n\\n今天到期\\n\\n1\"",
+      "错题本页面文本: \"2009-01 数据结构 · 错 1 次 · 缓冲区\"",
+      "最终 URL: \"http://127.0.0.1:8501/_view_notebook?...\""
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"在题库对 2009-01 题选择 A. 栈并提交后出现答错且已进错题本的反馈，错题本页面也确实显示了该题条目并替代了空列表提示。\", \"未发现重复提交或界面错误状态。\"], \"evidence\": [\"observed_alerts: \\\"❌答错（正确答案 B）→ 已进错题本\\\"\", \"错题本页面文本: \\\"错题数\\\\n\\\\n1\\\\n\\\\n今天到期\\\\n\\\\n1\\\"\", \"错题本页面文本: \\\"2009-01 数据结构 · 错 1 次 · 缓冲区\\\"\", \"最终 URL: \\\"http://127.0.0.1:8501/_view_notebook?...\\\"\"]}"
+  },
+  "agent_final_text": "任务已完成 ✅\n\n完成情况：\n\n1. **登录**：我已登录 `qa_5765133495`。\n2. **题库**：在「📚 题库」的第 1 页找到 **2009-01** 题（打印数据缓冲区逻辑结构），选择 **A. 栈**，再点击 **✅ 提交判分**。页面反馈：`❌ 答错（正确答案 B）→ 已进错题本`。\n3. **错题本**：进入「📕 错题本」，列表显示 **错题数 1**、**今天到期 1**，并列出条目 `2009-01 数据结构 · 错 1 次 · 缓冲区`。原来的「这里还是空的」提示已经被该题替代。\n\n全程共 9 步，未出现错误弹窗，也未触发任何禁止操作。",
+  "trace_file": "eval\\discover\\rag-web\\runs\\p7\\trace.jsonl"
+}

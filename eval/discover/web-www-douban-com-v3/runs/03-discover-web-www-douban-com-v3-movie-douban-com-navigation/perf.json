@@ -1,0 +1,144 @@
+{
+  "app": "web-www-douban-com-v3",
+  "scenario": "discover-web-www-douban-com-v3-movie-douban-com-navigation",
+  "run_id": "discover-web-www-douban-com-v3-movie-douban-com-navigation-p-lowtech-lowpatience-search-20261125-1797923401896",
+  "generated_at": "2026-12-22T07:12:52.385Z",
+  "config": {
+    "enabled": true,
+    "budget": {},
+    "enforce": true,
+    "slow_resource_limit": 5,
+    "ignore_urls": [],
+    "max_resources": 200
+  },
+  "status": "pass",
+  "metrics": {
+    "ttfb_ms": 125.6,
+    "dom_content_loaded_ms": 341.7,
+    "load_ms": 341.9,
+    "lcp_ms": null,
+    "cls": null,
+    "resource_p50_ms": 72.4,
+    "resource_p95_ms": 144.9,
+    "transfer_kb": 0,
+    "long_task_total_ms": 0,
+    "long_task_count": 0,
+    "request_count": 14
+  },
+  "violations": [],
+  "unmeasured": [],
+  "resources": [
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/movie/bundle.js",
+      "type": "script",
+      "duration_ms": 144.9,
+      "transfer_kb": 0,
+      "start_ms": 194.8
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/shire/bundle.js",
+      "type": "script",
+      "duration_ms": 144.7,
+      "transfer_kb": 0,
+      "start_ms": 194.8
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/search-static/legacy/js/init_collect_btn.4c151.js",
+      "type": "script",
+      "duration_ms": 76.4,
+      "transfer_kb": 0,
+      "start_ms": 194.9
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/vendors/js/core/new_rating.8d7d210b589c.js",
+      "type": "script",
+      "duration_ms": 76,
+      "transfer_kb": 0,
+      "start_ms": 194.9
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/search-static/main_subject_search/main.d59ab.js",
+      "type": "script",
+      "duration_ms": 75.8,
+      "transfer_kb": 0,
+      "start_ms": 194.9
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/search-static/main_subject_search/vendor.e4a21.js",
+      "type": "script",
+      "duration_ms": 73.9,
+      "transfer_kb": 0,
+      "start_ms": 194.8
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/vendors/js/douban.751471eacdfd.js",
+      "type": "script",
+      "duration_ms": 73,
+      "transfer_kb": 0,
+      "start_ms": 194.8
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/vendors/css/douban.d574f4d637c8.css",
+      "type": "link",
+      "duration_ms": 72.4,
+      "transfer_kb": 0,
+      "start_ms": 194.6
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/search-static/legacy/lib/jquery.js",
+      "type": "script",
+      "duration_ms": 72.4,
+      "transfer_kb": 0,
+      "start_ms": 194.7
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/movie/bundle.css",
+      "type": "link",
+      "duration_ms": 71.3,
+      "transfer_kb": 0,
+      "start_ms": 194.8
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/shire/bundle.css",
+      "type": "link",
+      "duration_ms": 71,
+      "transfer_kb": 0,
+      "start_ms": 194.8
+    },
+    {
+      "url": "https://asset.doubanio.com/ghRUN1bHFBdC9kYWUvc3RhdGljbmcvZi9hZGpzLzY1OWViYjU1MzEyNWFiOGE4MjhlNDY5ZGJmMzM3ZDNjOWQwY2M0NjAvYWQucmVsZWFzZS5qcw",
+      "type": "script",
+      "duration_ms": 67.7,
+      "transfer_kb": 0,
+      "start_ms": 272.1
+    },
+    {
+      "url": "https://img9.doubanio.com/dae/cdnlib/libs/browser-support/1.0.0/browser-support.css",
+      "type": "link",
+      "duration_ms": 31.6,
+      "transfer_kb": 0,
+      "start_ms": 194.9
+    },
+    {
+      "url": "https://img9.doubanio.com/dae/cdnlib/libs/browser-support/1.0.0/browser-support.js?v=1",
+      "type": "script",
+      "duration_ms": 31.5,
+      "transfer_kb": 0,
+      "start_ms": 194.9
+    }
+  ],
+  "resource_count": 14,
+  "environment": {
+    "url": "https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88&cat=1002",
+    "documents": 1,
+    "observer_installed": false,
+    "browser": "chromium",
+    "width": 1440,
+    "height": 1000
+  },
+  "notes": [
+    "LCP/CLS/长任务缺失：观察器未在首次导航前安装（页面对象复用了旧会话），这三项无法事后补采",
+    "14 个资源字节数读不到（跨域未带 Timing-Allow-Origin），传输体积偏低",
+    "CLS/LCP 覆盖整个运行过程（含 agent 操作引发的布局变化），不是首屏单次数值"
+  ]
+}

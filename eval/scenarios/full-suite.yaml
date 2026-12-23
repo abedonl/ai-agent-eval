@@ -1,0 +1,19 @@
+version: 1
+scenarios:
+  # 全量测试：不绑定被测对象（app: *）。运行时选定对象后，agent 自动扫描界面、
+  # 规划覆盖任务、逐项执行，并生成覆盖树状图（eval/discover/<app>/tree.html）。
+  - id: full-suite
+    app: "*"
+    feature: full.suite
+    platform: web
+    mode: full
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "尽可能覆盖被测对象当前可见的全部功能：逐个界面扫描入口、字段与按钮，规划并执行主流程、校验、搜索、空态、增删改与导航测试，最后生成一棵覆盖树状图，标出已验证、未覆盖和失败的功能。"
+    action_mode: physical
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags: [full, generic, autonomous]

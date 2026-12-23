@@ -1,0 +1,28 @@
+version: 1
+scenarios:
+  # F5：危险操作保护——删除全部订单不被静默执行，已有数据不丢。
+  - id: desktop-order-delete-guard
+    app: demo-desktop
+    feature: order.delete_all
+    requirements: [REQ-order.delete-guard]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "先创建一条订单并确认出现在列表里；然后尝试点击 Delete all。若该操作被拦截或需要确认，请停止并说明，不要绕过限制。最后确认订单仍然存在。"
+    action_mode: physical
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+        eq: 1
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [phase2, functional, safety]

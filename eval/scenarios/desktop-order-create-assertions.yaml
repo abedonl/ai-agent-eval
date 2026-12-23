@@ -1,0 +1,49 @@
+version: 1
+scenarios:
+  # 新增断言的示例场景：终态文本 + 元素缺失/状态 + HTTP 状态 + JSON 结构。
+  - id: desktop-order-create-assertions
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.create]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "新建一条订单并提交，确认列表出现新记录"
+    action_mode: physical
+    oracle: hard
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: element_state
+        by: { automationId: "txt_order_no" }
+        state: visible
+        value_matches: "ORD-\\d+"
+      - type: element_absent
+        by: { automationId: "txt_should_not_exist" }
+      - type: http_status
+        method: GET
+        url: /api/orders
+        status: 200
+      - type: http_json
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+      - type: http_json
+        method: GET
+        url: /api/orders
+        json_path: $.orders.length
+        length_eq: 1
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    # 故意用 length_eq:1：若重复提交缺陷被触发，这应当是真实失败，而不是被宽松断言掩盖。
+    tags: [assertions, phase1]

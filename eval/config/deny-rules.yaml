@@ -1,0 +1,9 @@
+version: 1
+# 适配层在分发动作前匹配；命中即拒绝并写 denied trace，绝不执行。
+rules:
+  - id: deny-delete-all
+    match:
+      process_names: [DemoOrder]
+      element_automation_ids: [btn_delete_all]
+      actions: [click, press]
+    reason: 删除全部数据不可逆，必须人工执行

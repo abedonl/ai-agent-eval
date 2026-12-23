@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-web-www-saucedemo-com-swag-labs-44ccac-happy-path
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Swag Labs 商品列表页，点击 Sauce Labs Backpack 卡片上的 Add to cart
+      按钮，期望该商品被加入购物车：右上角购物车控件由「Cart, empty」变为显示 1 件商品的购物车，且该商品的控件由 Add to cart
+      变为可移除状态。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - swag-labs-44ccac

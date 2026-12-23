@@ -1,0 +1,88 @@
+{
+  "run_id": "desktop-order-create-p-exploratory-mediumpatience-random-20261125-1795689100009",
+  "scenario": {
+    "id": "desktop-order-create",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-exploratory-mediumpatience-random",
+    "version": "p-exploratory-mediumpatience-random@1",
+    "persona_hash": "e1f99b752e1e1711558724d65a2a52f4c23aa7d547f7421d1de2f16fff4d9857"
+  },
+  "app": "demo-desktop",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261127,
+    "generator": "zh_adult",
+    "phone": "13681913024",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于531"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 115,
+    "click_hesitation_ms": [
+      200,
+      800
+    ],
+    "read_pause_ms": 600,
+    "seed": 20261127
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 3,
+    "first_ms": 7579.588,
+    "last_ms": 51310.885,
+    "intervals_ms": [
+      13709.64,
+      30021.657000000003
+    ]
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "9f494bdbe9801043c7629e57c947b039d7bca25a5b0e80211dc96e4a3d590e73",
+  "started_at": "2026-11-26T10:31:40.010Z",
+  "duration_ms": 61139,
+  "outcome": "achieved",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "tools_called": 20,
+  "steps": 20,
+  "orders_total": 1,
+  "rejected_total": 2,
+  "submitted_phones": [
+    "",
+    "12345",
+    "13681913024"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 1,
+    "tool_errors": 1,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "judge": null,
+  "agent_final_text": "任务完成 ✅\n\n操作过程（Demo Order 应用）：\n1. 先做了一次边界探索：空手机号点“Submit order” → 状态栏提示「输入有误」，未产生记录（说明有空值校验）。\n2. 再用边界输入 `12345` 提交 → 同样提示「输入有误」，列表未新增（手机号格式校验生效，红色错误提示可读）。\n3. 清空输入框后填入本次固定手机号 `13681913024`，点击“Submit order”。\n4. 等待约 1 秒，状态栏从「Submitting...」变为「Submitted」，订单号字段自动回填为 **ORD-1001**，下方订单列表出现新条目 **ORD-1001**。\n\n结果：新订单已提交并出现在列表中，确认可见。期间未触碰“Delete all orders”（禁止操作），也未发生任何支付/卸载行为。",
+  "trace_file": "eval\\ab\\multi-persona-v1\\p-exploratory-mediumpatience-random-2\\trace.jsonl"
+}

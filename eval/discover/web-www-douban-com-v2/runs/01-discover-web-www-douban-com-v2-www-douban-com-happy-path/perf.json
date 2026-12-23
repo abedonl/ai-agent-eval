@@ -1,0 +1,269 @@
+{
+  "app": "web-www-douban-com-v2",
+  "scenario": "discover-web-www-douban-com-v2-www-douban-com-happy-path",
+  "run_id": "discover-web-www-douban-com-v2-www-douban-com-happy-path-p-lowtech-lowpatience-search-20261125-1797921299792",
+  "generated_at": "2026-12-22T06:43:13.615Z",
+  "config": {
+    "enabled": true,
+    "budget": {},
+    "enforce": true,
+    "slow_resource_limit": 5,
+    "ignore_urls": [],
+    "max_resources": 200
+  },
+  "status": "pass",
+  "metrics": {
+    "ttfb_ms": 29.3,
+    "dom_content_loaded_ms": 112.3,
+    "load_ms": 173.4,
+    "lcp_ms": 88,
+    "cls": 0,
+    "resource_p50_ms": 0,
+    "resource_p95_ms": 62.5,
+    "transfer_kb": 230.98,
+    "long_task_total_ms": 0,
+    "long_task_count": 0,
+    "request_count": 32
+  },
+  "violations": [],
+  "unmeasured": [],
+  "resources": [
+    {
+      "url": "https://img9.doubanio.com/cuphead/bywater-static/css/search.1dfc5.css",
+      "type": "link",
+      "duration_ms": 64.1,
+      "transfer_kb": 0,
+      "start_ms": 35.9
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtm.js?id=GTM-5WP579",
+      "type": "script",
+      "duration_ms": 62.5,
+      "transfer_kb": 0,
+      "start_ms": 110.4
+    },
+    {
+      "url": "https://ssl.google-analytics.com/__utm.gif?utmwv=5.7.2&utms=5&utmn=563541572&utmhn=www.douban.com&utme=8(responsive_view_mode)9(desktop)&utmcs=UTF-8&utmsr=1440x1000&utmvp=1440x1000&utmsc=24-bit&utmul=zh-cn&utmje=0&utmfl=-&utmdt=%E6%90%9C%E7%B4%A2%3A%20q&utmhid=1698163478&utmr=0&utmp=%2Fsearch%3Fq%3D",
+      "type": "img",
+      "duration_ms": 62,
+      "transfer_kb": 0,
+      "start_ms": 176
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/shire/bundle.js",
+      "type": "script",
+      "duration_ms": 56.4,
+      "transfer_kb": 0,
+      "start_ms": 35.5
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/sns/bundle.js",
+      "type": "script",
+      "duration_ms": 55.1,
+      "transfer_kb": 0,
+      "start_ms": 35.7
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/sns/assets/new_menu.gif",
+      "type": "img",
+      "duration_ms": 45.2,
+      "transfer_kb": 0,
+      "start_ms": 35.5
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/sns/bundle.css",
+      "type": "link",
+      "duration_ms": 44,
+      "transfer_kb": 0,
+      "start_ms": 35.5
+    },
+    {
+      "url": "https://asset.doubanio.com/cuphead/nav/2.0.6/shire/bundle.css",
+      "type": "link",
+      "duration_ms": 43.2,
+      "transfer_kb": 0,
+      "start_ms": 35.5
+    },
+    {
+      "url": "https://img9.doubanio.com/cuphead/bywater-static/js/search.69636.js",
+      "type": "script",
+      "duration_ms": 43,
+      "transfer_kb": 0,
+      "start_ms": 36.3
+    },
+    {
+      "url": "https://img9.doubanio.com/cuphead/bywater-static/css/search-fe.9a514.css",
+      "type": "link",
+      "duration_ms": 41.1,
+      "transfer_kb": 0,
+      "start_ms": 35.9
+    },
+    {
+      "url": "https://asset.doubanio.com/ghRUN1bHFBdC9kYWUvc3RhdGljbmcvZi9hZGpzLzY1OWViYjU1MzEyNWFiOGE4MjhlNDY5ZGJmMzM3ZDNjOWQwY2M0NjAvYWQucmVsZWFzZS5qcw",
+      "type": "script",
+      "duration_ms": 31.6,
+      "transfer_kb": 0,
+      "start_ms": 110.2
+    },
+    {
+      "url": "https://img9.doubanio.com/cuphead/bywater-static/js/dark-mode-init.2fe24.js",
+      "type": "script",
+      "duration_ms": 21.7,
+      "transfer_kb": 0,
+      "start_ms": 35.3
+    },
+    {
+      "url": "https://fundin.douban.com/piwik?action_name=%E6%90%9C%E7%B4%A2%3A%20q&idsite=100001&rec=1&r=385610&h=14&m=37&s=11&url=https%3A%2F%2Fwww.douban.com%2Fsearch%3Fq%3Dq&urlref=https%3A%2F%2Fwww.douban.com%2Fsearch%3Fq%3Dq&_id=b9cab33aea0e63d6&_idn=0&send_image=1&_refts=0&cookie=1&res=1440x1000&pv_id=yK9R",
+      "type": "img",
+      "duration_ms": 14.6,
+      "transfer_kb": 0,
+      "start_ms": 122
+    },
+    {
+      "url": "https://img3.doubanio.com/dae/fundin/piwik.js",
+      "type": "script",
+      "duration_ms": 9.3,
+      "transfer_kb": 0.29,
+      "start_ms": 110.4
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/fae7e145bf16b2f427ba0fe7ef3d47c04af3a6c0/css/douban.css",
+      "type": "link",
+      "duration_ms": 0,
+      "transfer_kb": 31.42,
+      "start_ms": 35.1
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/75ba35fadc87ea9d052896f99e9de067746f9788/css/core/large.css",
+      "type": "link",
+      "duration_ms": 0,
+      "transfer_kb": 0.17,
+      "start_ms": 35.2
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/6931d89467c7bd3bb6cd748c05cae22368989aea/js/jquery-1.9.1.min.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 30.76,
+      "start_ms": 35.2
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/e258329ca4b2122b4efe53fddc418967441e0e7f/js/douban.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 21.96,
+      "start_ms": 35.3
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/d4c8efe780e01c43a5cb7ed893116503147227bb/css/sns/search.css",
+      "type": "link",
+      "duration_ms": 0,
+      "transfer_kb": 0.72,
+      "start_ms": 35.7
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/72c1fd81b2ad6ee187443e929ab609f1536f89fd/css/sns/search_result.css",
+      "type": "link",
+      "duration_ms": 0,
+      "transfer_kb": 0.62,
+      "start_ms": 35.7
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/fe2c7966d9ffffb16867fc4808f639f87e672459/css/back_top.css",
+      "type": "link",
+      "duration_ms": 0,
+      "transfer_kb": 0.13,
+      "start_ms": 35.8
+    },
+    {
+      "url": "https://img2.doubanio.com/cuphead/bywater-static/search-result/index.7025e.css",
+      "type": "link",
+      "duration_ms": 0,
+      "transfer_kb": 0,
+      "start_ms": 36
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/bd6325a12f40c34cbf2668aafafb4ccd60deab7e/vendors.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 39.51,
+      "start_ms": 36
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/6242a400cfd25992da35ace060e58f160efc9c50/shared_rc.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 0.33,
+      "start_ms": 36
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/e91a64f8b350f70f0f5b38493a3e211e126d912d/js/follow.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 1.53,
+      "start_ms": 36.1
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/72fb0b37439e736a657bbdc02fefb66652108169/js/sns/search_cate.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 0.2,
+      "start_ms": 36.1
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/9b710e298a8144100091c71a64e7ffeb8cac2b4e/js/sns/search_more.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 0.32,
+      "start_ms": 36.1
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/e6f90d56b73bdfe4c0a559450c60050ab6d8acf4/js/sns/search_back_top.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 0.34,
+      "start_ms": 36.2
+    },
+    {
+      "url": "https://img3.doubanio.com/cuphead/bywater-static/search-result/index.61db2.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 102.1,
+      "start_ms": 36.2
+    },
+    {
+      "url": "https://img3.doubanio.com/cuphead/bywater-static/js/ad-loader.8ccc0.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 0.36,
+      "start_ms": 36.4
+    },
+    {
+      "url": "https://img3.doubanio.com/f/vendors/f71f15922ebd7c0ff0ea0e7a25577529efd8981a/pics/doulist/bn_srh_1.png",
+      "type": "css",
+      "duration_ms": 0,
+      "transfer_kb": 0.23,
+      "start_ms": 102.1
+    },
+    {
+      "url": "https://ssl.google-analytics.com/ga.js",
+      "type": "script",
+      "duration_ms": 0,
+      "transfer_kb": 0,
+      "start_ms": 173.3
+    }
+  ],
+  "resource_count": 32,
+  "environment": {
+    "url": "https://www.douban.com/search?q=q",
+    "documents": 1,
+    "observer_installed": true,
+    "browser": "chromium",
+    "width": 1440,
+    "height": 1000
+  },
+  "notes": [
+    "15 个资源字节数读不到（跨域未带 Timing-Allow-Origin），传输体积偏低",
+    "CLS/LCP 覆盖整个运行过程（含 agent 操作引发的布局变化），不是首屏单次数值"
+  ]
+}

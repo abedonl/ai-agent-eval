@@ -1,0 +1,10 @@
+{
+  "oracle": "hard",
+  "hardOk": false,
+  "timedOut": true,
+  "budgetExceeded": "max_minutes",
+  "finalText": "",
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

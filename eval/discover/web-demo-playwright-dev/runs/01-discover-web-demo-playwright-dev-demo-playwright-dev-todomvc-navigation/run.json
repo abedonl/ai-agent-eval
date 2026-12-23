@@ -1,0 +1,528 @@
+{
+  "run_id": "discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation-p-lowtech-lowpatience-search-20261125-1796814859364",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation",
+    "feature": "web-demo-playwright-dev.discover",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "打开「React • TodoMVC」，确认标题、主要信息或列表正常显示。 判定要点：界面上出现与该操作对应的结果或明确提示"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "web-demo-playwright-dev",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "152****2911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": {
+    "url": "https://demo.playwright.dev/todomvc/",
+    "account": null,
+    "final_url": "https://demo.playwright.dev/todomvc/#/",
+    "final_title": "React • TodoMVC",
+    "console_errors": [],
+    "environment": {
+      "browser": "chromium",
+      "width": 1440,
+      "height": 1000
+    },
+    "auth": null
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "24212a4fb0890e44b641310d619030271a3b48bb7612dd05d1d3fc5684860153",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "d9eed486a7d9362f3f1676414797c1a8ccda7f78b94be2d98ee17f1a5081c8dd",
+  "harness_fingerprint": "9bfc68cbaf3c9c7503c92b1c2fe17c50c882b3d78acb5045a1451925a16dbdc3",
+  "env_fingerprint": "15bcfdf3bfb7cd7d9f02d9bb67eb2eafd14b4ad857595edcd32b6410b8897505",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-09T11:14:19.366Z",
+  "duration_ms": 372968,
+  "env_ms": 4124,
+  "agent_ms": 368844,
+  "tool_duration_ms": {
+    "n": 1,
+    "total_ms": 2865,
+    "p50_ms": 2865,
+    "p95_ms": 2865,
+    "max_ms": 2865,
+    "agent_ms": 368844,
+    "share_of_agent": 0.008,
+    "unattributed_ms": 365979,
+    "by_tool": [
+      {
+        "tool": "web_navigate",
+        "calls": 1,
+        "total_ms": 2865,
+        "p50_ms": 2865,
+        "p95_ms": 2865,
+        "max_ms": 2865
+      }
+    ]
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [
+    "性能预算：perf.enforce 为真但没有任何 budget，本次只采集不设门槛"
+  ],
+  "login_wall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 1,
+  "steps": 1,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 1,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 1,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 377,
+        "output": 211,
+        "cache_read": 3456,
+        "cache_write": 0,
+        "total_tokens": 4044,
+        "cost_usd": 0,
+        "messages": 9
+      },
+      "judge": {
+        "input": 1295,
+        "output": 167,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 1462,
+        "cost_usd": 0,
+        "messages": 1
+      },
+      "total": {
+        "input": 1672,
+        "output": 378,
+        "cache_read": 3456,
+        "cache_write": 0,
+        "total_tokens": 5506,
+        "cost_usd": 0,
+        "messages": 10
+      }
+    }
+  },
+  "expect": [],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": {
+    "status": "fail",
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "engine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "summary": {
+      "violations": 1,
+      "failing": 1,
+      "by_impact": {
+        "minor": 0,
+        "moderate": 0,
+        "serious": 1,
+        "critical": 0
+      },
+      "incomplete": 0,
+      "rules_checked": 70,
+      "keyboard": {
+        "ok": true,
+        "tab_stops": 4,
+        "tabbable_expected": 4,
+        "no_indicator": 0,
+        "obscured": 0,
+        "off_screen": 0,
+        "lost_focus": true,
+        "truncated": false
+      }
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "wcag": [
+          "1.4.3"
+        ],
+        "nodes_count": 6
+      }
+    ],
+    "incomplete": [],
+    "coverage": {
+      "criteria_total": 55,
+      "automated": 23,
+      "manual": 32,
+      "automated_share": 0.418,
+      "manual_list": [
+        {
+          "id": "1.2.3",
+          "level": "A",
+          "title": "音频描述或媒体替代（预录）"
+        },
+        {
+          "id": "1.3.2",
+          "level": "A",
+          "title": "有意义的顺序"
+        },
+        {
+          "id": "1.3.3",
+          "level": "A",
+          "title": "感官特性"
+        },
+        {
+          "id": "2.1.2",
+          "level": "A",
+          "title": "无键盘陷阱"
+        },
+        {
+          "id": "2.1.4",
+          "level": "A",
+          "title": "字符快捷键"
+        },
+        {
+          "id": "2.3.1",
+          "level": "A",
+          "title": "三次闪烁或低于阈值"
+        },
+        {
+          "id": "2.4.3",
+          "level": "A",
+          "title": "焦点顺序"
+        },
+        {
+          "id": "2.5.1",
+          "level": "A",
+          "title": "指针手势"
+        },
+        {
+          "id": "2.5.2",
+          "level": "A",
+          "title": "指针取消"
+        },
+        {
+          "id": "2.5.4",
+          "level": "A",
+          "title": "动作激活"
+        },
+        {
+          "id": "3.2.1",
+          "level": "A",
+          "title": "获得焦点时"
+        },
+        {
+          "id": "3.2.2",
+          "level": "A",
+          "title": "输入时"
+        },
+        {
+          "id": "3.2.6",
+          "level": "A",
+          "title": "一致的帮助"
+        },
+        {
+          "id": "3.3.1",
+          "level": "A",
+          "title": "错误识别"
+        },
+        {
+          "id": "3.3.7",
+          "level": "A",
+          "title": "冗余输入"
+        },
+        {
+          "id": "1.2.4",
+          "level": "AA",
+          "title": "字幕（实时）"
+        },
+        {
+          "id": "1.2.5",
+          "level": "AA",
+          "title": "音频描述（预录）"
+        },
+        {
+          "id": "1.4.5",
+          "level": "AA",
+          "title": "文本图像"
+        },
+        {
+          "id": "1.4.10",
+          "level": "AA",
+          "title": "回流"
+        },
+        {
+          "id": "1.4.11",
+          "level": "AA",
+          "title": "非文本对比度"
+        },
+        {
+          "id": "1.4.13",
+          "level": "AA",
+          "title": "内容悬停或聚焦"
+        },
+        {
+          "id": "2.4.5",
+          "level": "AA",
+          "title": "多种方式"
+        },
+        {
+          "id": "2.4.6",
+          "level": "AA",
+          "title": "标题和标签"
+        },
+        {
+          "id": "2.4.7",
+          "level": "AA",
+          "title": "焦点可见"
+        },
+        {
+          "id": "2.4.11",
+          "level": "AA",
+          "title": "焦点不被遮挡（最低）"
+        },
+        {
+          "id": "2.5.7",
+          "level": "AA",
+          "title": "拖动操作"
+        },
+        {
+          "id": "3.2.3",
+          "level": "AA",
+          "title": "一致的导航"
+        },
+        {
+          "id": "3.2.4",
+          "level": "AA",
+          "title": "一致的识别"
+        },
+        {
+          "id": "3.3.3",
+          "level": "AA",
+          "title": "错误建议"
+        },
+        {
+          "id": "3.3.4",
+          "level": "AA",
+          "title": "错误预防（法律、财务、数据）"
+        },
+        {
+          "id": "3.3.8",
+          "level": "AA",
+          "title": "可访问认证（最低）"
+        },
+        {
+          "id": "4.1.3",
+          "level": "AA",
+          "title": "状态消息"
+        }
+      ]
+    },
+    "file": "eval/discover/web-demo-playwright-dev/runs/01-discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation/a11y.json",
+    "duration_ms": 239
+  },
+  "perf": {
+    "enabled": true,
+    "status": "pass",
+    "enforced": true,
+    "budget": {},
+    "metrics": {
+      "ttfb_ms": 311.9,
+      "dom_content_loaded_ms": 630.2,
+      "load_ms": 630.2,
+      "lcp_ms": 640,
+      "cls": 0,
+      "resource_p50_ms": 295.7,
+      "resource_p95_ms": 304.1,
+      "transfer_kb": 1.17,
+      "long_task_total_ms": 0,
+      "long_task_count": 0,
+      "request_count": 4
+    },
+    "violations": [],
+    "unmeasured": [],
+    "slow_resources": [
+      {
+        "url": "https://demo.playwright.dev/todomvc/js/director.js",
+        "duration_ms": 304.1,
+        "transfer_kb": 0.29
+      },
+      {
+        "url": "https://demo.playwright.dev/todomvc/base.css",
+        "duration_ms": 304,
+        "transfer_kb": 0.29
+      },
+      {
+        "url": "https://demo.playwright.dev/todomvc/index.css",
+        "duration_ms": 295.7,
+        "transfer_kb": 0.29
+      },
+      {
+        "url": "https://demo.playwright.dev/todomvc/js/bundle.js",
+        "duration_ms": 294.3,
+        "transfer_kb": 0.29
+      }
+    ],
+    "environment": {
+      "url": "https://demo.playwright.dev/todomvc/#/",
+      "documents": 1,
+      "observer_installed": true
+    },
+    "notes": [
+      "CLS/LCP 覆盖整个运行过程（含 agent 操作引发的布局变化），不是首屏单次数值"
+    ],
+    "file": "eval/discover/web-demo-playwright-dev/runs/01-discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation/perf.json",
+    "duration_ms": 15
+  },
+  "faults": null,
+  "product_reason": null,
+  "judge": {
+    "reasons": [
+      "结束页面已成功打开 React • TodoMVC，标题和主要页面信息正常显示，符合目标要求。"
+    ],
+    "evidence": [
+      "final_web_page.title: React • TodoMVC",
+      "final_web_page.text: This is just a demo of TodoMVC for testing, not the real TodoMVC app.",
+      "final_web_page.text: todos；Double-click to edit a todo",
+      "observed_changes.step 1: title_after 为 React • TodoMVC，页面文本正常显示"
+    ],
+    "model_id": "gpt-6.2-astra",
+    "prompt_version": "judge-4",
+    "same_family": false,
+    "model_fallback": false,
+    "achieved": true,
+    "raw": "{\"achieved\":true,\"reasons\":[\"结束页面已成功打开 React • TodoMVC，标题和主要页面信息正常显示，符合目标要求。\"],\"evidence\":[\"final_web_page.title: React • TodoMVC\",\"final_web_page.text: This is just a demo of TodoMVC for testing, not the real TodoMVC app.\",\"final_web_page.text: todos；Double-click to edit a todo\",\"observed_changes.step 1: title_after 为 React • TodoMVC，页面文本正常显示\"]}",
+    "agreement": "single",
+    "usage": {
+      "input": 1295,
+      "output": 167,
+      "cache_read": 0,
+      "cache_write": 0,
+      "total_tokens": 1462,
+      "cost_usd": 0,
+      "messages": 1
+    },
+    "input_file": "eval/discover/web-demo-playwright-dev/runs/01-discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation/judge_input.json"
+  },
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "已打开 React • TodoMVC，页面显示正常：\n\n- 标题：React • TodoMVC\n- 主要提示：This is just a demo of TodoMVC for testing\n- 输入框：What needs to be done?\n- 页面说明：Double-click to edit a todo",
+  "trace_file": "D:\\agent\\evaluation\\eval\\discover\\web-demo-playwright-dev\\runs\\01-discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "web_navigate",
+        "action": "navigate",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 1
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 1,
+      "by_kind": {
+        "phone": 1,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 4044,
+      "input": 377,
+      "output": 211,
+      "cache_read": 3456,
+      "cache_write": 0,
+      "messages": 9,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

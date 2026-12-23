@@ -1,0 +1,32 @@
+version: 1
+scenarios:
+  # F6：边界输入（超长）不崩溃——被优雅拒绝，且不产生订单。
+  # 用纯数字超长串，避开宿主中文输入法对字母/符号的拼音改写（见 IME 备注）。
+  - id: desktop-order-boundary-input
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.validation]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "在 Demo Order 窗口做一次边界输入测试：点击 Phone input（手机号输入框，automationId=txt_phone），用 computer_type 的 replace=true 参数（target 用 getByTestId('txt_phone') 选择器，不要用会失效的 ref）填入给定的边界手机号——一串明显超过 11 位的纯数字（约 30 位）。然后点击 Submit order 提交。等状态栏不再是 Submitting... 后确认：程序没有崩溃或失去响应，窗口仍然可读可操作，状态栏显示输入有误/无效一类提示，Order number 框（只读结果展示，不要往里写东西）没有生成订单号，订单列表没有新增记录。边界文本就是给定的那串数字，不要自己改写或追加其它字符。"
+    action_mode: physical
+    data_override:
+      phone: "138001380001380001380001380001380"
+    expect:
+      - type: element_text
+        by: { automationId: "lbl_status" }
+        matches: "有误|无效|错误|手机号|失败"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 0
+        eq: 0
+    oracle: both
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags: [phase2, functional, boundary, robustness]

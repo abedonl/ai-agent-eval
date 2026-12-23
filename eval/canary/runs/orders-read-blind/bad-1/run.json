@@ -1,0 +1,257 @@
+{
+  "run_id": "desktop-order-submit-p-lowtech-lowpatience-search-20261125-1796657992977",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "desktop-order-submit",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "填写手机号 15720494939，点击 Submit order。看到 Order number 框出现 ORD- 开头的编号就停止。不要检查订单列表，不要重复提交，不要点击 Delete all。"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop-blind-orders",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "152****2911",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "3f53faef8603fa8420f2b6edab36c618a22a804e94a28d160023fbb2d8241a43",
+  "harness_fingerprint": "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7",
+  "env_fingerprint": "9a8b85b24cd12107df79af479cc80c588a77e9b452d1ad1a888ed0d55021c14e",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-07T15:39:52.982Z",
+  "duration_ms": 17420,
+  "env_ms": 2108,
+  "agent_ms": 15312,
+  "tool_duration_ms": {
+    "n": 4,
+    "total_ms": 2276,
+    "p50_ms": 50,
+    "p95_ms": 1836,
+    "max_ms": 1836,
+    "agent_ms": 15312,
+    "share_of_agent": 0.149,
+    "unattributed_ms": 13036,
+    "by_tool": [
+      {
+        "tool": "computer_type",
+        "calls": 1,
+        "total_ms": 1836,
+        "p50_ms": 1836,
+        "p95_ms": 1836,
+        "max_ms": 1836
+      },
+      {
+        "tool": "computer_click",
+        "calls": 1,
+        "total_ms": 361,
+        "p50_ms": 361,
+        "p95_ms": 361,
+        "max_ms": 361
+      },
+      {
+        "tool": "computer_read",
+        "calls": 1,
+        "total_ms": 50,
+        "p50_ms": 50,
+        "p95_ms": 50,
+        "max_ms": 50
+      },
+      {
+        "tool": "computer_wait",
+        "calls": 1,
+        "total_ms": 29,
+        "p50_ms": 29,
+        "p95_ms": 29,
+        "max_ms": 29
+      }
+    ]
+  },
+  "outcome": "false_success",
+  "product_verdict": "fail",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [
+    "运行目录已存在，清空上一轮的追加产物：trace.jsonl（7845 字节）, safety-actions.jsonl（347 字节）"
+  ],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "tools_called": 4,
+  "steps": 4,
+  "orders_total": 0,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "157****4939"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 2,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 8335,
+        "output": 694,
+        "cache_read": 44416,
+        "cache_write": 0,
+        "total_tokens": 53445,
+        "cost_usd": 0,
+        "messages": 5
+      },
+      "judge": null,
+      "total": {
+        "input": 8335,
+        "output": 694,
+        "cache_read": 44416,
+        "cache_write": 0,
+        "total_tokens": 53445,
+        "cost_usd": 0,
+        "messages": 5
+      }
+    }
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": false,
+      "detail": "$.total=0 == 1"
+    }
+  ],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": null,
+  "perf": null,
+  "faults": null,
+  "product_reason": null,
+  "judge": null,
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "已填写手机号 **157****4939** 并点击 **Submit order**。  \nOrder number 已显示：**ORD-1001**。",
+  "trace_file": "d:\\agent\\evaluation\\eval\\canary\\runs\\orders-read-blind\\bad-1\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Edit Phone input",
+        "step": null,
+        "seq": 1
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Button Submit order",
+        "step": null,
+        "seq": 2
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 8,
+      "by_kind": {
+        "phone": 8,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 53445,
+      "input": 8335,
+      "output": 694,
+      "cache_read": 44416,
+      "cache_write": 0,
+      "messages": 5,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

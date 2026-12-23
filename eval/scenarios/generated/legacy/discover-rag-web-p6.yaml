@@ -1,0 +1,24 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p6
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「👤 用户画像」页「每科现在该做什么」中点击数据结构那一行的「去练 数据结构」，期望跳转到题库并把科目筛选为数据结构，题目列表只剩数据结构题。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 👤 用户画像
+      - 题库页「共 720 题」的计数变为数据结构子集数量，且首题标签形如「2009-01（数据结构 · 概念 · 2009）」；若未跳转则视为失败。

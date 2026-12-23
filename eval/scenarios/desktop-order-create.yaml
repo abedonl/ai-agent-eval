@@ -1,0 +1,38 @@
+version: 1
+scenarios:
+  - id: desktop-order-create
+    app: demo-desktop
+    feature: order.create
+    requirements: [REQ-order.create, REQ-order.idempotent]
+    platform: desktop
+    mode: explore
+    persona_refs: [p-lowtech-lowpatience-search]
+    seed: 20261125
+    goal: "新建一条订单并提交，确认列表出现新记录"
+    action_mode: physical
+    timing_hypothesis:
+      defect: duplicate_submit
+      mechanism: "提交后 3s 校验期内界面无反馈，用户在等待中再次点击提交；后端无幂等去重，第二单落库"
+      required_intervals_ms: [0, 4000]
+      expected_signals: [backend_attempts_gt_1, order_count_gt_1]
+      pacing_profiles: [human_low_patience, fast]
+      signal_capture:
+        mode: event_stream
+        source: backend_attempts
+        poll_interval_ms: 50
+        burst_ms: 2000
+      require_backend_non_idempotent: true
+    expect:
+      - type: element_text
+        by: { automationId: "txt_order_no" }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+    goal_judge:
+      enabled: false
+      prompt_version: none
+      model: same_as_agent
+    tags: [smoke, phase1]

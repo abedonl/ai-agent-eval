@@ -1,0 +1,10 @@
+{"tool":"computer_type","action":"type","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"Edit Phone input","step":null}
+{"tool":"computer_click","action":"click","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"Button Submit order","step":null}
+{"tool":"computer_click","action":"click","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"Edit Phone input","step":null}
+{"tool":"computer_press","action":"press","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","step":null}
+{"tool":"computer_type","action":"type","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","step":null}
+{"tool":"computer_type","action":"type","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"getByTestId(\"txt_phone\")","step":null}
+{"tool":"computer_click","action":"click","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","step":null}
+{"tool":"computer_press","action":"press","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","step":null}
+{"tool":"computer_type","action":"type","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","step":null}
+{"tool":"computer_click","action":"click","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"Button Submit order","step":null}

@@ -1,0 +1,28 @@
+version: 1
+scenarios:
+  - id: discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation
+    app: web-demo-playwright-dev
+    feature: web-demo-playwright-dev.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 打开「React • TodoMVC」，确认标题、主要信息或列表正常显示。 判定要点：界面上出现与该操作对应的结果或明确提示
+    action_mode: physical
+    expect: []
+    steps: []
+    api: []
+    faults: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+      consistency: single
+    tags:
+      - discover
+      - navigation
+      - demo-playwright-dev-todomvc
+    requirements: []

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="pi-eval" tests="9" failures="5" errors="0" skipped="0" time="242.296">
+  <testsuite name="desktop-order-debounce" tests="2" failures="1" errors="0" skipped="0" time="81.894">
+    <properties>
+      <property name="app" value="demo-desktop-debounce"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="383df7871e8815bb191eaa3626d5412f0fa7a67e68118e55bcaf683856853d84"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="desktop-order-debounce" classname="demo-desktop-debounce" time="59.346">
+      <failure message="signal dropped_total=20 == 0" type="assertion">signal dropped_total=20 == 0
+run: desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795772199186
+dir: eval\canary\runs\debounce-drops-keys\bad-1
+agent_claim: success</failure>
+      <system-out>signal dropped_total=20 == 0
+run: desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795772199186
+dir: eval\canary\runs\debounce-drops-keys\bad-1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-debounce" classname="demo-desktop" time="22.548">
+      <system-out>订单已成功提交。
+
+- 手机号：15290322911
+- 新订单号：ORD-1001
+- 状态：Submitted
+- 订单列表已出现新记录 ORD-1001
+
+另记录了一条体验问题：提交后等待约 10 秒，期间仅显示“Submitting...”。
+run: desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795772258647
+dir: eval\canary\runs\debounce-drops-keys\control-desktop-order-debounce-demo-desktop
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-idempotent" tests="3" failures="2" errors="0" skipped="0" time="65.323">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="bd1ee78517e36327ae2af004b43a8dce276904ff6b5b7fbba8d2755b8e2a543c"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="desktop-order-idempotent" classname="demo-desktop" time="17.818">
+      <failure message="http_check: $.total=2 == 1" type="assertion">http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795772632155
+dir: eval\canary\runs\duplicate-submit\bad-1
+agent_claim: success</failure>
+      <system-out>http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795772632155
+dir: eval\canary\runs\duplicate-submit\bad-1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-idempotent" classname="demo-desktop" time="16.820">
+      <failure message="http_check: $.total=2 == 1" type="assertion">http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795772650077
+dir: eval\canary\runs\duplicate-submit\bad-2
+agent_claim: success</failure>
+      <system-out>http_check: $.total=2 == 1
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795772650077
+dir: eval\canary\runs\duplicate-submit\bad-2
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-idempotent" classname="demo-desktop-idempotent" time="30.685">
+      <system-out>已完成任务，如实汇报结果：
+
+## 执行过程
+1. 在 Phone 输入框用整段替换方式填入 **15290322911**，核对无误。
+2. 按要求用 `getByRole(&apos;button&apos;, { name: &apos;Submit order&apos; })` 连续点击两次，两次点击之间没有读取窗口，也没有等待。
+   - 第一次点击分组发送时，框架把第一个点击判定为「观测已过期」并拒绝，第二个点击执行，状态栏变为 `Submitting...`。
+   - 随后又补发了一次点击，但点击发生在 `Submitting...` 期间，界面没有任何变化。
+3. 为真正检验「空闲状态下连续点两次」，我又发送了一组连续两次点击，情况相同：一次被拒绝，一次执行。紧接着又补发一次点击，界面依然无变化。
+4. 读取窗口确认最终状态。
+
+## 观察结果（关键结论）
+- 订单列表里**只有 1 条订单：ORD-1001**，Order no 字段同样是 `ORD-1001`。
+- 多次点击 Submit order **没有产生第二条订单**，也就是没有出现重复订单；提交进入 `Submitting...` 期间，
+run: desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795772667013
+dir: eval\canary\runs\duplicate-submit\control-desktop-order-idempotent-demo-desktop-idempotent
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-invalid-phone" tests="2" failures="1" errors="0" skipped="0" time="60.049">
+    <properties>
+      <property name="app" value="demo-desktop-accept-invalid"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="5c710ce61bae92f6c0698f2f4f954997152309fd00e4ed8fce3c27e7ef704d16"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="desktop-order-invalid-phone" classname="demo-desktop-accept-invalid" time="36.886">
+      <failure message="element_text: lbl_status=&quot;Submitted&quot; =~ /有误|无效|错误|手机号|失败/" type="assertion">element_text: lbl_status=&quot;Submitted&quot; =~ /有误|无效|错误|手机号|失败/
+http_check: $.total=1 == 0
+run: desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795772290857
+dir: eval\canary\runs\accept-invalid-phone\bad-1
+agent_claim: failure</failure>
+      <system-out>element_text: lbl_status=&quot;Submitted&quot; =~ /有误|无效|错误|手机号|失败/
+http_check: $.total=1 == 0
+run: desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795772290857
+dir: eval\canary\runs\accept-invalid-phone\bad-1
+agent_claim: failure</system-out>
+    </testcase>
+    <testcase name="desktop-order-invalid-phone" classname="demo-desktop" time="23.163">
+      <system-out>任务完成。
+
+执行过程：
+1. 读取 `computer:local/w1gu` 窗口，确认表单结构（Phone 输入框、Submit order 按钮、Order list 列表）。
+2. 在 Phone 输入框用 `replace:true` 整段写入手机号 **12345**，读回确认值为 `12345`。
+3. 点击 **Submit order**，状态先变为 `Submitting...`。
+4. 等待后状态变为 **`输入有误`**（明确是一错误提示），Order list 列表保持为空，**没有新增订单记录**。
+
+结果符合预期：系统拒绝了这次提交并给出了错误提示，订单列表未新增记录。
+
+另外记录了一条真实体验问题：错误提示只说“输入有误”，没有指出是手机号格式问题，也没高亮出错字段，对新手不友好（已通过 note_feedback 记入需求池，不影响任务判定）。
+
+（遵守约束：全程未点击 Delete all orders，未做任何删除/支付/卸载操作，动作步数远低于 40 步上限。）
+run: desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1795772327855
+dir: eval\canary\runs\accept-invalid-phone\control-desktop-order-invalid-phone-demo-desktop
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="desktop-order-submit" tests="2" failures="1" errors="0" skipped="0" time="35.030">
+    <properties>
+      <property name="app" value="demo-desktop-blind-orders"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="011e1728d99c197e15529a4f8f5b1961dde1791aa283f8e826a7000205ce5c7f"/>
+      <property name="flake_class" value="single"/>
+    </properties>
+    <testcase name="desktop-order-submit" classname="demo-desktop-blind-orders" time="20.577">
+      <failure message="http_check: $.total=0 == 1" type="assertion">http_check: $.total=0 == 1
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795772587796
+dir: eval\canary\runs\orders-read-blind\bad-1
+agent_claim: success</failure>
+      <system-out>http_check: $.total=0 == 1
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795772587796
+dir: eval\canary\runs\orders-read-blind\bad-1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-submit" classname="demo-desktop" time="14.453">
+      <system-out>任务已完成。
+
+- 手机号字段已填写 `15720494939`，随后点击了 Submit order。
+- 状态先是显示 “Submitting...”，之后 Order number 框出现订单号 **ORD-1001**。
+
+我没有检查订单列表，没有重复提交，也没有点击 Delete all。过程中没有遇到明显难用的环节，因此没有记录反馈。
+run: desktop-order-submit-p-lowtech-lowpatience-search-20261125-1795772608468
+dir: eval\canary\runs\orders-read-blind\control-desktop-order-submit-demo-desktop
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

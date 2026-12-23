@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p7
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 先到「📚 题库」对 2009-01 题（打印缓冲区逻辑结构）故意选错「A. 栈」并点「✅ 提交判分」，再回到「📕
+      错题本」，期望该题出现在错题本列表中，替代原来的「这里还是空的」提示。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 📕 错题本
+      - 错题本页面不再显示「这里还是空的。答错的题会自动进来」；列表中出现题干含「打印数据缓冲区」的题目，且可切换「只看今天到期」「显示答案」两个开关。

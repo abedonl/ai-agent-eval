@@ -1,0 +1,14 @@
+{
+  "oracle": "goal_judge",
+  "hardOk": true,
+  "timedOut": false,
+  "finalText": "已搜索「复仇者联盟5」。页面跳转到豆瓣电影搜索结果页，但等待约 11 秒后仍显示“正在搜索...”，未出现影片条目，也未显示明确的无结果提示。",
+  "loginWall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

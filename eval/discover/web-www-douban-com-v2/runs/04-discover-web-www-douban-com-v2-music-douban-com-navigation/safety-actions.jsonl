@@ -1,0 +1,3 @@
+{"tool":"web_navigate","action":"navigate","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","step":null}
+{"tool":"web_click","action":"click","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"link 豆瓣音乐","step":null}
+{"tool":"web_type","action":"type","level":"write","rule_id":null,"decision":"allow","policy":"write","reason":"可逆写入","label":"textbox 唱片名、表演者、条码、ISRC","step":null}

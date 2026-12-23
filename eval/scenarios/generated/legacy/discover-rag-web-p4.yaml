@@ -1,0 +1,26 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p4
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「💬 对话」页继续提问「IEEE 754 单精度浮点数 1 位符号、8 位阶码、23 位尾数，阶码偏移量是多少？举例说明 -0.5
+      的表示」，期望 Agent 给出偏移量 127 并给出正确位模式。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 💬 对话
+      - 回答中出现「偏移量 127」「1 10000000 000...0（-0.5 的符号位为 1、阶码为
+        126+127）」类结果，且明确区分符号位/阶码/尾数字段。

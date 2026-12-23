@@ -1,0 +1,14 @@
+{
+  "oracle": "goal_judge",
+  "hardOk": true,
+  "timedOut": false,
+  "finalText": "已在豆瓣首页搜索「某种物质的爱」并提交。等待两次后，搜索结果页仍未显示相关作品，也没有明确的“无结果”或空态提示，结果区域为空白。",
+  "loginWall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

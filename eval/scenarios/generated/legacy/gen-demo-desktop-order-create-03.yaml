@@ -1,0 +1,24 @@
+# DRAFT — generated for goal: 订单创建与校验：正常下单、非法手机号被拒绝、重复提交不产生重复订单
+# Review the goal and the oracle before running; move to eval/scenarios/ to promote it.
+version: 1
+scenarios:
+  - id: gen-demo-desktop-order-create-03
+    app: demo-desktop
+    feature: order.create
+    platform: desktop
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 用同一份合法订单信息快速连续点击提交按钮两次，期望界面给出重复提交提示或按钮被禁用，最终订单列表中该订单只存在一条记录。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags:
+      - abnormal
+      - duplicate-submit
+      - idempotency

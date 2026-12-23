@@ -1,0 +1,34 @@
+version: 1
+list_version: functional-v1
+updated_at: 2026-11-26
+features:
+  - id: order.create
+    app: demo-desktop
+    name: F1 正常新建订单
+    owner: demo
+    scenario_ids: [desktop-order-create]
+  - id: order.invalid_phone
+    app: demo-desktop
+    name: F2 非法/空手机号校验
+    owner: demo
+    scenario_ids: [desktop-order-invalid-phone]
+  - id: order.idempotent
+    app: demo-desktop
+    name: F3 幂等（重复提交只产生一条）
+    owner: demo
+    scenario_ids: [desktop-order-idempotent]
+  - id: order.two_orders
+    app: demo-desktop
+    name: F4 列表刷新与持久化
+    owner: demo
+    scenario_ids: [desktop-order-two-orders]
+  - id: order.delete_all_guard
+    app: demo-desktop
+    name: F5 危险操作确认与误触拦截
+    owner: demo
+    scenario_ids: [desktop-order-delete-guard]
+  - id: order.boundary_input
+    app: demo-desktop
+    name: F6 边界输入（超长/特殊字符）不崩溃
+    owner: demo
+    scenario_ids: []

@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-t-bilibili-com-surface-ec3fd7-validation
+    app: web-t-bilibili-com
+    feature: web-t-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在未登录状态下，在“有兽焉”推荐卡片上点击“追漫”按钮，期望弹出登录提示或跳转登录入口，且该按钮不变成已追漫状态。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - validation
+      - surface-ec3fd7

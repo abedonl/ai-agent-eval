@@ -1,0 +1,72 @@
+{
+  "app": "web-demo-playwright-dev",
+  "scenario": "web-todomvc-add",
+  "run_id": "web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824468847-r1",
+  "generated_at": "2026-12-09T13:55:04.731Z",
+  "config": {
+    "enabled": true,
+    "budget": {},
+    "enforce": true,
+    "slow_resource_limit": 5,
+    "ignore_urls": [],
+    "max_resources": 200
+  },
+  "status": "pass",
+  "metrics": {
+    "ttfb_ms": 599,
+    "dom_content_loaded_ms": 1746.3,
+    "load_ms": 1746.3,
+    "lcp_ms": 1748,
+    "cls": 0,
+    "resource_p50_ms": 208,
+    "resource_p95_ms": 1108,
+    "transfer_kb": 247.45,
+    "long_task_total_ms": 0,
+    "long_task_count": 0,
+    "request_count": 4
+  },
+  "violations": [],
+  "unmeasured": [],
+  "resources": [
+    {
+      "url": "https://demo.playwright.dev/todomvc/js/bundle.js",
+      "type": "script",
+      "duration_ms": 1108,
+      "transfer_kb": 237.96,
+      "start_ms": 602.8
+    },
+    {
+      "url": "https://demo.playwright.dev/todomvc/index.css",
+      "type": "link",
+      "duration_ms": 252.9,
+      "transfer_kb": 2.39,
+      "start_ms": 602.7
+    },
+    {
+      "url": "https://demo.playwright.dev/todomvc/base.css",
+      "type": "link",
+      "duration_ms": 208,
+      "transfer_kb": 0.95,
+      "start_ms": 602.5
+    },
+    {
+      "url": "https://demo.playwright.dev/todomvc/js/director.js",
+      "type": "script",
+      "duration_ms": 207.6,
+      "transfer_kb": 6.14,
+      "start_ms": 602.7
+    }
+  ],
+  "resource_count": 4,
+  "environment": {
+    "url": "https://demo.playwright.dev/todomvc/#/",
+    "documents": 1,
+    "observer_installed": true,
+    "browser": "chromium",
+    "width": 1440,
+    "height": 1000
+  },
+  "notes": [
+    "CLS/LCP 覆盖整个运行过程（含 agent 操作引发的布局变化），不是首屏单次数值"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-07T15:51:51.566Z",
+  "passed": true,
+  "stages": [
+    {
+      "name": "canary",
+      "status": "passed",
+      "detail": "4/4 检出（复用已有运行）",
+      "artifacts": [
+        "d:\\agent\\evaluation\\eval\\canary\\report.json",
+        "d:\\agent\\evaluation\\eval\\canary\\report.md"
+      ],
+      "duration_ms": 25
+    },
+    {
+      "name": "smoke",
+      "status": "passed",
+      "detail": "3/3 冒烟通过",
+      "artifacts": [
+        "d:\\agent\\evaluation\\eval\\gate-smoke\\report.json",
+        "d:\\agent\\evaluation\\eval\\gate-smoke\\report.md"
+      ],
+      "duration_ms": 80132
+    },
+    {
+      "name": "junit",
+      "status": "passed",
+      "detail": "12 tests / 5 failures / 0 errors / 0 skipped",
+      "artifacts": [
+        "d:\\agent\\evaluation\\eval\\reports\\junit.xml"
+      ],
+      "duration_ms": 10
+    },
+    {
+      "name": "gate",
+      "status": "passed",
+      "detail": "canary、冒烟与红节点均在门槛内",
+      "artifacts": [],
+      "duration_ms": 0
+    }
+  ],
+  "canary": {
+    "verdicts": {
+      "debounce-drops-keys": "detected",
+      "accept-invalid-phone": "detected",
+      "orders-read-blind": "detected",
+      "duplicate-submit": "detected"
+    },
+    "totals": {
+      "total": 4,
+      "detected": 4,
+      "missed": 0,
+      "invalid": 0,
+      "inconclusive": 0,
+      "skipped": 0
+    },
+    "harness_versions": [
+      "1a33647e4f3ff25dc2d988d47627b584743cff76b93b3de59a3c8cbae92cf64a",
+      "3f53faef8603fa8420f2b6edab36c618a22a804e94a28d160023fbb2d8241a43",
+      "cb31a56022b1db21a710681bbb2b79e1104b935346253766694351415a101d8d",
+      "db75573a643c9a1cf7c8ba726be0ec46cba7a9d3b43ec1f35e71cbd246ae2cbd"
+    ],
+    "harness_fingerprints": [
+      "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7"
+    ]
+  },
+  "smoke": {
+    "total": 3,
+    "passed_count": 3,
+    "failed_count": 0,
+    "cases": [
+      {
+        "id": "api-contract",
+        "passed": true,
+        "reason": "达成目标"
+      },
+      {
+        "id": "order-create",
+        "passed": true,
+        "reason": "达成目标"
+      },
+      {
+        "id": "fast-input-intact",
+        "passed": true,
+        "reason": "达成目标"
+      }
+    ]
+  },
+  "junit": {
+    "file": "d:\\agent\\evaluation\\eval\\reports\\junit.xml",
+    "counts": {
+      "tests": 12,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "gate": {
+    "red": null,
+    "canary": {
+      "passed": true,
+      "present": true,
+      "totals": {
+        "total": 4,
+        "detected": 4,
+        "missed": 0,
+        "invalid": 0,
+        "inconclusive": 0,
+        "skipped": 0
+      },
+      "generated_at": "2026-12-07T15:50:31.417Z",
+      "age_hours": 0,
+      "harness_versions": [
+        "1a33647e4f3ff25dc2d988d47627b584743cff76b93b3de59a3c8cbae92cf64a",
+        "3f53faef8603fa8420f2b6edab36c618a22a804e94a28d160023fbb2d8241a43",
+        "cb31a56022b1db21a710681bbb2b79e1104b935346253766694351415a101d8d",
+        "db75573a643c9a1cf7c8ba726be0ec46cba7a9d3b43ec1f35e71cbd246ae2cbd"
+      ],
+      "harness_fingerprints": [
+        "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7"
+      ],
+      "blocking": [],
+      "reasons": []
+    }
+  }
+}

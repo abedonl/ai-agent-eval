@@ -1,0 +1,72 @@
+{
+  "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795623322797",
+  "scenario": {
+    "id": "desktop-order-debounce",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop-debounce",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "pacing": {
+    "name": "semantic",
+    "action_mode": "semantic",
+    "type_delay_ms": 0,
+    "click_hesitation_ms": [
+      0,
+      0
+    ],
+    "read_pause_ms": 0,
+    "seed": 20261125
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 1,
+    "first_ms": 44693.694,
+    "last_ms": 44693.694,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "27b6e3215d8d94cd8ad8ec7ab5c70cd8759876819434271f71229f9e40a3a675",
+  "started_at": "2026-11-25T16:15:22.798Z",
+  "duration_ms": 53803,
+  "outcome": "achieved",
+  "oracle_source": "hard",
+  "tools_called": 19,
+  "steps": 19,
+  "orders_total": 1,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "15720494939"
+  ],
+  "input_drops": 20,
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "agent_final_text": "任务完成。我通过界面操作已成功新建并提交了一条订单，列表中也确认出现了新记录。\n\n操作过程（Demo Order 应用）：\n1. 打开窗口后先扫了一眼可用的按钮（Submit order / Delete all），没有去点 Delete all。\n2. 在 **Phone** 输入框填入本次手机号 `15720494939`。这里遇到一点小问题：直接输入时只进了一位数字，又补出多余的 \"1\"，变成 `11720494939`——于是按习惯清空重填（改成逐位输入），最终确认内容是 `15720494939`。\n   - 顺带一提：`Ctrl+A` / `Delete` 对这个输入框不生效，只能用 Backspace 逐个删，这点对新手不太友好。\n3. 点击 **Submit order** 按钮，状态栏先显示 \"Submitting...\"，随后变为 \"Submitted\"。\n4. **Order no** 字段自动生成了订单号 `ORD-1001`，下方 **Order list** 中出现新的一条记录 `ORD-1001`。\n\n结果确认：列表新增记录 `ORD-1001` 已出现，状态为 Submitted，任务达成。全程没有使用 Delete all、也没有涉及支付；边界输入（invalid_phone / long_text）在正常路径下不需要，未触发异常测试。",
+  "trace_file": "eval\\ab\\debounce-v1\\semantic-2\\trace.jsonl"
+}

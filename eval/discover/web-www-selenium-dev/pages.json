@@ -1,0 +1,117 @@
+{
+  "app": "web-www-selenium-dev",
+  "platform": "web",
+  "started_at": "2026-12-09T11:33:43.386Z",
+  "entry_url": "https://www.selenium.dev/selenium/web/web-form.html",
+  "account": null,
+  "auth": {
+    "attempted": false,
+    "ok": false,
+    "detail": "页面要求登录，但没有提供账号（--username/--password）"
+  },
+  "surfaces": [
+    {
+      "id": "www-selenium-dev-selenium-web-web-form",
+      "label": "Web form",
+      "kind": "page",
+      "path": [],
+      "url": "https://www.selenium.dev/selenium/web/web-form.html",
+      "title": "Web form",
+      "headings": [
+        "Web form"
+      ],
+      "text": "Web form Text input Password Textarea Disabled input Readonly input Return to index Dropdown (select) Open this select menu One Two Three Dropdown (datalist) File input Checked checkbox Default checkbox Checked radio Default radio Submit Color picker Date picker Example range",
+      "controls": [
+        "textbox: Textarea",
+        "link: Return to index",
+        "combobox: Dropdown (select) Open this select menu One Two Three",
+        "checkbox: Checked checkbox",
+        "checkbox: Default checkbox",
+        "radio: Checked radio",
+        "radio: Default radio",
+        "button: Submit"
+      ],
+      "fields": [
+        {
+          "label": "Text input",
+          "role": "textbox",
+          "input_type": "text",
+          "required": false
+        },
+        {
+          "label": "Password",
+          "role": "textbox",
+          "input_type": "password",
+          "required": false
+        },
+        {
+          "label": "Textarea",
+          "role": "textbox",
+          "input_type": "textarea",
+          "required": false
+        },
+        {
+          "label": "Disabled input",
+          "role": "textbox",
+          "input_type": "text",
+          "required": false
+        },
+        {
+          "label": "Readonly input",
+          "role": "textbox",
+          "input_type": "text",
+          "required": false
+        },
+        {
+          "label": "Dropdown (select) Open this select menu One Two Three",
+          "role": "combobox",
+          "input_type": "select",
+          "required": false
+        },
+        {
+          "label": "Dropdown (datalist)",
+          "role": "textbox",
+          "input_type": "input",
+          "required": false
+        },
+        {
+          "label": "Color picker",
+          "role": "textbox",
+          "input_type": "color",
+          "required": false
+        },
+        {
+          "label": "Date picker",
+          "role": "textbox",
+          "input_type": "text",
+          "required": false
+        },
+        {
+          "label": "Example range",
+          "role": "textbox",
+          "input_type": "range",
+          "required": false
+        }
+      ],
+      "buttons": [
+        "Submit"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "entry",
+      "navigable": true,
+      "signature": "https://www.selenium.dev/selenium/web/web-form.html|Web form|Color picker,Date picker,Disabled input,Dropdown (datalist),Dropdown (select) Open this select menu One Two Three,Example range,Password,Readonly input,Text input,Textarea|Submit|button: Submit,checkbox: Checked checkbox,checkbox: Default checkbox,combobox: Dropdown (select) Open this select menu One Two Three,link: Return to index,radio: Checked radio,radio: Default radio,textbox: Textarea"
+    }
+  ],
+  "skipped": [
+    {
+      "label": "Return to index",
+      "reason": "目标没有可见内容"
+    }
+  ],
+  "budget": {
+    "max_surfaces": 24,
+    "elapsed_ms": 6993,
+    "exhausted": false
+  }
+}

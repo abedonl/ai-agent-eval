@@ -1,0 +1,69 @@
+{
+  "batch_id": "web-todomvc-add-20261209135428",
+  "scenario_id": "web-todomvc-add",
+  "repeat": 3,
+  "flake_class": "inconclusive",
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "unknown": 3
+  },
+  "pass_rate": 0,
+  "token_usage": {
+    "input": 8192,
+    "output": 129,
+    "cache_read": 3328,
+    "cache_write": 0,
+    "total_tokens": 11649,
+    "cost_usd": 0,
+    "messages": 9
+  },
+  "generated_at": "2026-12-09T13:56:15.300Z",
+  "runs": [
+    {
+      "run_id": "web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824468847-r1",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\web-demo-playwright-dev\\web-todomvc-add-20261209135428\\r1\\run.json",
+      "outcome": "abandoned",
+      "product_verdict": "unknown",
+      "agent_claim": "none",
+      "harness_status": "abandoned",
+      "flake_class": "inconclusive",
+      "duration_ms": 36090,
+      "env_ms": 4459,
+      "agent_ms": 31631,
+      "tokens_total": 3883,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "run_id": "web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824505029-r2",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\web-demo-playwright-dev\\web-todomvc-add-20261209135428\\r2\\run.json",
+      "outcome": "abandoned",
+      "product_verdict": "unknown",
+      "agent_claim": "success",
+      "harness_status": "abandoned",
+      "flake_class": "inconclusive",
+      "duration_ms": 35458,
+      "env_ms": 4246,
+      "agent_ms": 31212,
+      "tokens_total": 3883,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "run_id": "web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824540575-r3",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\web-demo-playwright-dev\\web-todomvc-add-20261209135428\\r3\\run.json",
+      "outcome": "abandoned",
+      "product_verdict": "unknown",
+      "agent_claim": "none",
+      "harness_status": "abandoned",
+      "flake_class": "inconclusive",
+      "duration_ms": 34720,
+      "env_ms": 4087,
+      "agent_ms": 30633,
+      "tokens_total": 3883,
+      "cost_usd": 0,
+      "error": null
+    }
+  ]
+}

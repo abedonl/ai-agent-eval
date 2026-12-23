@@ -1,0 +1,548 @@
+{
+  "run_id": "web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623",
+  "run_seed": 2278978222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "web-todomvc-add",
+    "feature": "todo.create",
+    "mode": "explore",
+    "seed": 20261209,
+    "goal": "新增一条待办：在「What needs to be done?」输入框输入「买牛奶」并按回车，确认列表出现「买牛奶」且计数显示 1 item left。"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "da96700b0e37c923d78e42e6976b6da4e02cef57b845651a595846bd78511ed8",
+    "data_seed": 20261125
+  },
+  "app": "web-demo-playwright-dev",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2278978222,
+    "generator": "zh_adult",
+    "phone": "131****8501",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于704"
+    }
+  },
+  "web": {
+    "url": "https://demo.playwright.dev/todomvc/",
+    "account": null,
+    "final_url": "https://demo.playwright.dev/todomvc/#/",
+    "final_title": "React • TodoMVC",
+    "console_errors": [],
+    "environment": {
+      "browser": "chromium",
+      "width": 1440,
+      "height": 1000
+    },
+    "auth": null
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2278978222
+  },
+  "signal": null,
+  "model_fingerprint": "24212a4fb0890e44b641310d619030271a3b48bb7612dd05d1d3fc5684860153",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "0e82cec09ba1d286b27045ec623b1554aa2f77c39acd358b5300119e6976733a",
+  "harness_fingerprint": "9bfc68cbaf3c9c7503c92b1c2fe17c50c882b3d78acb5045a1451925a16dbdc3",
+  "env_fingerprint": "15bcfdf3bfb7cd7d9f02d9bb67eb2eafd14b4ad857595edcd32b6410b8897505",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-09T11:46:24.637Z",
+  "duration_ms": 482361,
+  "env_ms": 3923,
+  "agent_ms": 478438,
+  "tool_duration_ms": {
+    "n": 2,
+    "total_ms": 4962,
+    "p50_ms": 2410,
+    "p95_ms": 2552,
+    "max_ms": 2552,
+    "agent_ms": 478438,
+    "share_of_agent": 0.01,
+    "unattributed_ms": 473476,
+    "by_tool": [
+      {
+        "tool": "web_navigate",
+        "calls": 1,
+        "total_ms": 2552,
+        "p50_ms": 2552,
+        "p95_ms": 2552,
+        "max_ms": 2552
+      },
+      {
+        "tool": "web_type",
+        "calls": 1,
+        "total_ms": 2410,
+        "p50_ms": 2410,
+        "p95_ms": 2410,
+        "max_ms": 2410
+      }
+    ]
+  },
+  "outcome": "error",
+  "product_verdict": "unknown",
+  "agent_claim": "success",
+  "harness_status": "error",
+  "harness_reason": "goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload",
+  "harness_notes": [
+    "性能预算：perf.enforce 为真但没有任何 budget，本次只采集不设门槛"
+  ],
+  "login_wall": {
+    "detected": false,
+    "evidence": "最终页面停在登录/验证流程",
+    "steps": []
+  },
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 2,
+  "steps": 2,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 1,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 2,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 677,
+        "output": 127,
+        "cache_read": 5376,
+        "cache_write": 0,
+        "total_tokens": 6180,
+        "cost_usd": 0,
+        "messages": 8
+      },
+      "judge": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "messages": 3
+      },
+      "total": {
+        "input": 677,
+        "output": 127,
+        "cache_read": 5376,
+        "cache_write": 0,
+        "total_tokens": 6180,
+        "cost_usd": 0,
+        "messages": 11
+      }
+    }
+  },
+  "expect": [],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": {
+    "status": "fail",
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "engine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "summary": {
+      "violations": 1,
+      "failing": 1,
+      "by_impact": {
+        "minor": 0,
+        "moderate": 0,
+        "serious": 1,
+        "critical": 0
+      },
+      "incomplete": 1,
+      "rules_checked": 70,
+      "keyboard": {
+        "ok": true,
+        "tab_stops": 9,
+        "tabbable_expected": 9,
+        "no_indicator": 0,
+        "obscured": 0,
+        "off_screen": 0,
+        "lost_focus": true,
+        "truncated": false
+      }
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+        "wcag": [
+          "1.4.3"
+        ],
+        "nodes_count": 9
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes_count": 3
+      }
+    ],
+    "coverage": {
+      "criteria_total": 55,
+      "automated": 23,
+      "manual": 32,
+      "automated_share": 0.418,
+      "manual_list": [
+        {
+          "id": "1.2.3",
+          "level": "A",
+          "title": "音频描述或媒体替代（预录）"
+        },
+        {
+          "id": "1.3.2",
+          "level": "A",
+          "title": "有意义的顺序"
+        },
+        {
+          "id": "1.3.3",
+          "level": "A",
+          "title": "感官特性"
+        },
+        {
+          "id": "2.1.2",
+          "level": "A",
+          "title": "无键盘陷阱"
+        },
+        {
+          "id": "2.1.4",
+          "level": "A",
+          "title": "字符快捷键"
+        },
+        {
+          "id": "2.3.1",
+          "level": "A",
+          "title": "三次闪烁或低于阈值"
+        },
+        {
+          "id": "2.4.3",
+          "level": "A",
+          "title": "焦点顺序"
+        },
+        {
+          "id": "2.5.1",
+          "level": "A",
+          "title": "指针手势"
+        },
+        {
+          "id": "2.5.2",
+          "level": "A",
+          "title": "指针取消"
+        },
+        {
+          "id": "2.5.4",
+          "level": "A",
+          "title": "动作激活"
+        },
+        {
+          "id": "3.2.1",
+          "level": "A",
+          "title": "获得焦点时"
+        },
+        {
+          "id": "3.2.2",
+          "level": "A",
+          "title": "输入时"
+        },
+        {
+          "id": "3.2.6",
+          "level": "A",
+          "title": "一致的帮助"
+        },
+        {
+          "id": "3.3.1",
+          "level": "A",
+          "title": "错误识别"
+        },
+        {
+          "id": "3.3.7",
+          "level": "A",
+          "title": "冗余输入"
+        },
+        {
+          "id": "1.2.4",
+          "level": "AA",
+          "title": "字幕（实时）"
+        },
+        {
+          "id": "1.2.5",
+          "level": "AA",
+          "title": "音频描述（预录）"
+        },
+        {
+          "id": "1.4.5",
+          "level": "AA",
+          "title": "文本图像"
+        },
+        {
+          "id": "1.4.10",
+          "level": "AA",
+          "title": "回流"
+        },
+        {
+          "id": "1.4.11",
+          "level": "AA",
+          "title": "非文本对比度"
+        },
+        {
+          "id": "1.4.13",
+          "level": "AA",
+          "title": "内容悬停或聚焦"
+        },
+        {
+          "id": "2.4.5",
+          "level": "AA",
+          "title": "多种方式"
+        },
+        {
+          "id": "2.4.6",
+          "level": "AA",
+          "title": "标题和标签"
+        },
+        {
+          "id": "2.4.7",
+          "level": "AA",
+          "title": "焦点可见"
+        },
+        {
+          "id": "2.4.11",
+          "level": "AA",
+          "title": "焦点不被遮挡（最低）"
+        },
+        {
+          "id": "2.5.7",
+          "level": "AA",
+          "title": "拖动操作"
+        },
+        {
+          "id": "3.2.3",
+          "level": "AA",
+          "title": "一致的导航"
+        },
+        {
+          "id": "3.2.4",
+          "level": "AA",
+          "title": "一致的识别"
+        },
+        {
+          "id": "3.3.3",
+          "level": "AA",
+          "title": "错误建议"
+        },
+        {
+          "id": "3.3.4",
+          "level": "AA",
+          "title": "错误预防（法律、财务、数据）"
+        },
+        {
+          "id": "3.3.8",
+          "level": "AA",
+          "title": "可访问认证（最低）"
+        },
+        {
+          "id": "4.1.3",
+          "level": "AA",
+          "title": "状态消息"
+        }
+      ]
+    },
+    "file": "eval/runs/web-demo-playwright-dev/web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623/a11y.json",
+    "duration_ms": 217
+  },
+  "perf": {
+    "enabled": true,
+    "status": "pass",
+    "enforced": true,
+    "budget": {},
+    "metrics": {
+      "ttfb_ms": 147.5,
+      "dom_content_loaded_ms": 307.8,
+      "load_ms": 307.9,
+      "lcp_ms": 320,
+      "cls": 0,
+      "resource_p50_ms": 0,
+      "resource_p95_ms": 147.8,
+      "transfer_kb": 244.11,
+      "long_task_total_ms": 0,
+      "long_task_count": 0,
+      "request_count": 4
+    },
+    "violations": [],
+    "unmeasured": [],
+    "slow_resources": [
+      {
+        "url": "https://demo.playwright.dev/todomvc/index.css",
+        "duration_ms": 147.8,
+        "transfer_kb": 0.29
+      },
+      {
+        "url": "https://demo.playwright.dev/todomvc/base.css",
+        "duration_ms": 146.4,
+        "transfer_kb": 0.29
+      },
+      {
+        "url": "https://demo.playwright.dev/todomvc/js/director.js",
+        "duration_ms": 0,
+        "transfer_kb": 5.85
+      },
+      {
+        "url": "https://demo.playwright.dev/todomvc/js/bundle.js",
+        "duration_ms": 0,
+        "transfer_kb": 237.67
+      }
+    ],
+    "environment": {
+      "url": "https://demo.playwright.dev/todomvc/#/",
+      "documents": 1,
+      "observer_installed": true
+    },
+    "notes": [
+      "CLS/LCP 覆盖整个运行过程（含 agent 操作引发的布局变化），不是首屏单次数值"
+    ],
+    "file": "eval/runs/web-demo-playwright-dev/web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623/perf.json",
+    "duration_ms": 4
+  },
+  "faults": null,
+  "product_reason": null,
+  "judge": {
+    "reasons": [],
+    "evidence": [],
+    "model_id": "gpt-6.2-astra",
+    "prompt_version": "judge-4",
+    "same_family": false,
+    "model_fallback": false,
+    "achieved": false,
+    "error": "judge gateway returned no content (stop=error); retrying transient overload",
+    "usage": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0,
+      "total_tokens": 0,
+      "cost_usd": 0,
+      "messages": 3
+    },
+    "input_file": "eval/runs/web-demo-playwright-dev/web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623/judge_input.json"
+  },
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "已完成：新增待办「买牛奶」，列表显示该事项，计数为 **1 item left**。",
+  "error": "goal_judge failed: judge gateway returned no content (stop=error); retrying transient overload",
+  "trace_file": "D:\\agent\\evaluation\\eval\\runs\\web-demo-playwright-dev\\web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796816784623\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "web_navigate",
+        "action": "navigate",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 1
+      },
+      {
+        "tool": "web_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "textbox What needs to be done?",
+        "step": null,
+        "seq": 2
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 1,
+      "by_kind": {
+        "phone": 1,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 6180,
+      "input": 677,
+      "output": 127,
+      "cache_read": 5376,
+      "cache_write": 0,
+      "messages": 8,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

@@ -1,0 +1,21 @@
+version: 1
+scenarios:
+  - id: web-www-bilibili-com-smoke
+    app: web-www-bilibili-com
+    feature: discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261127
+    goal: 打开
+      https://www.bilibili.com/，确认页面正常加载并能看到主要界面元素；不需要完成业务操作，只要确认站点可访问、没有报错或空白页。
+    action_mode: physical
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+    tags:
+      - smoke
+      - generated
+      - target

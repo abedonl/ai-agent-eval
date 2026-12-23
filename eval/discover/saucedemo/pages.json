@@ -1,0 +1,353 @@
+{
+  "app": "web-www-saucedemo-com",
+  "platform": "web",
+  "started_at": "2026-11-27T08:07:49.618Z",
+  "entry_url": "https://www.saucedemo.com/inventory.html",
+  "account": "standard_user",
+  "auth": {
+    "attempted": true,
+    "ok": true,
+    "detail": "登录成功，当前地址 https://www.saucedemo.com/inventory.html"
+  },
+  "surfaces": [
+    {
+      "id": "swag-labs-44ccac",
+      "label": "Swag Labs",
+      "kind": "page",
+      "path": [],
+      "url": "https://www.saucedemo.com/inventory.html",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Products Name (A to Z) Name (A to Z) Name (Z to A) Price (low to high) Price (high to low) Sauce Labs Backpack carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99 Add to cart Sauce Labs Bike Light A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99 Add to cart Sauce Labs Bolt T-Shirt Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99 Add to cart Sauce Labs Fleece Jacket It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99 Add to cart Sauce Labs Onesie Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99 Add to cart Test.allTheThings() T-Shirt (Red) This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: View details for Sauce Labs Backpack",
+        "button: Add to cart",
+        "button: View details for Sauce Labs Bike Light",
+        "button: View details for Sauce Labs Bolt T-Shirt",
+        "button: View details for Sauce Labs Fleece Jacket",
+        "button: View details for Sauce Labs Onesie",
+        "button: View details for Test.allTheThings() T-Shirt (Red)",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [
+        {
+          "label": "Sort products",
+          "role": "combobox",
+          "input_type": "select",
+          "required": false
+        }
+      ],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "View details for Sauce Labs Backpack",
+        "View details for Sauce Labs Backpack",
+        "Add to cart",
+        "View details for Sauce Labs Bike Light",
+        "View details for Sauce Labs Bike Light",
+        "Add to cart",
+        "View details for Sauce Labs Bolt T-Shirt",
+        "View details for Sauce Labs Bolt T-Shirt",
+        "Add to cart",
+        "View details for Sauce Labs Fleece Jacket",
+        "View details for Sauce Labs Fleece Jacket",
+        "Add to cart",
+        "View details for Sauce Labs Onesie",
+        "View details for Sauce Labs Onesie",
+        "Add to cart",
+        "View details for Test.allTheThings() T-Shirt (Red)",
+        "View details for Test.allTheThings() T-Shirt (Red)",
+        "Add to cart"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "entry",
+      "navigable": true
+    },
+    {
+      "id": "cart-empty-fc86f8",
+      "label": "Cart, empty",
+      "kind": "page",
+      "path": [
+        "Cart, empty"
+      ],
+      "url": "https://www.saucedemo.com/cart.html",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Your Cart QTYDescription Continue Shopping Checkout X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: Continue Shopping",
+        "button: Checkout",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "Continue Shopping",
+        "Checkout"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "Cart, empty",
+      "navigable": true
+    },
+    {
+      "id": "view-details-for-sauce-labs-backpack-b45618",
+      "label": "View details for Sauce Labs Backpack",
+      "kind": "page",
+      "path": [
+        "View details for Sauce Labs Backpack"
+      ],
+      "url": "https://www.saucedemo.com/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Back to products Sauce Labs Backpack carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: Back to products",
+        "button: Add to cart",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "Back to products",
+        "Add to cart"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "View details for Sauce Labs Backpack",
+      "navigable": true
+    },
+    {
+      "id": "view-details-for-sauce-labs-bike-light-2f18b5",
+      "label": "View details for Sauce Labs Bike Light",
+      "kind": "page",
+      "path": [
+        "View details for Sauce Labs Bike Light"
+      ],
+      "url": "https://www.saucedemo.com/inventory-item.html?id=0",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Back to products Sauce Labs Bike Light A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: Back to products",
+        "button: Add to cart",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "Back to products",
+        "Add to cart"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "View details for Sauce Labs Bike Light",
+      "navigable": true
+    },
+    {
+      "id": "view-details-for-sauce-labs-bolt-t-shirt-69f867",
+      "label": "View details for Sauce Labs Bolt T-Shirt",
+      "kind": "page",
+      "path": [
+        "View details for Sauce Labs Bolt T-Shirt"
+      ],
+      "url": "https://www.saucedemo.com/inventory-item.html?id=1",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Back to products Sauce Labs Bolt T-Shirt Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: Back to products",
+        "button: Add to cart",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "Back to products",
+        "Add to cart"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "View details for Sauce Labs Bolt T-Shirt",
+      "navigable": true
+    },
+    {
+      "id": "view-details-for-sauce-labs-fleece-jacket-c7ed19",
+      "label": "View details for Sauce Labs Fleece Jacket",
+      "kind": "page",
+      "path": [
+        "View details for Sauce Labs Fleece Jacket"
+      ],
+      "url": "https://www.saucedemo.com/inventory-item.html?id=5",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Back to products Sauce Labs Fleece Jacket It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: Back to products",
+        "button: Add to cart",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "Back to products",
+        "Add to cart"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "View details for Sauce Labs Fleece Jacket",
+      "navigable": true
+    },
+    {
+      "id": "view-details-for-sauce-labs-onesie-a9bfe1",
+      "label": "View details for Sauce Labs Onesie",
+      "kind": "page",
+      "path": [
+        "View details for Sauce Labs Onesie"
+      ],
+      "url": "https://www.saucedemo.com/inventory-item.html?id=2",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu Swag Labs Back to products Sauce Labs Onesie Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: Cart, empty",
+        "button: Back to products",
+        "button: Add to cart",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [],
+      "buttons": [
+        "Open Menu",
+        "Cart, empty",
+        "Back to products",
+        "Add to cart"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "View details for Sauce Labs Onesie",
+      "navigable": true
+    },
+    {
+      "id": "dynamic-catalog-26b321",
+      "label": "Dynamic Catalog",
+      "kind": "page",
+      "path": [
+        "Open Menu",
+        "Dynamic Catalog"
+      ],
+      "url": "https://www.saucedemo.com/inventory.html",
+      "title": "Swag Labs",
+      "headings": [],
+      "text": "Open Menu All Items Dynamic Catalog Lazy LoadSpinnerSlider About Logout Reset App State Close Menu Swag Labs Products Name (A to Z) Name (A to Z) Name (Z to A) Price (low to high) Price (high to low) Sauce Labs Backpack carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99 Add to cart Sauce Labs Bike Light A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99 Add to cart Sauce Labs Bolt T-Shirt Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99 Add to cart Sauce Labs Fleece Jacket It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99 Add to cart Sauce Labs Onesie Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99 Add to cart Test.allTheThings() T-Shirt (Red) This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99 Add to cart X Facebook LinkedIn © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+      "controls": [
+        "button: Open Menu",
+        "button: All Items",
+        "button: Dynamic Catalog",
+        "button: Lazy Load",
+        "button: Spinner",
+        "button: Slider",
+        "link: About",
+        "button: Logout",
+        "button: Reset App State",
+        "button: Close Menu",
+        "button: Cart, empty",
+        "button: View details for Sauce Labs Backpack",
+        "button: Add to cart",
+        "button: View details for Sauce Labs Bike Light",
+        "button: View details for Sauce Labs Bolt T-Shirt",
+        "button: View details for Sauce Labs Fleece Jacket",
+        "button: View details for Sauce Labs Onesie",
+        "button: View details for Test.allTheThings() T-Shirt (Red)",
+        "link: X",
+        "link: Facebook",
+        "link: LinkedIn"
+      ],
+      "fields": [
+        {
+          "label": "Sort products",
+          "role": "combobox",
+          "input_type": "select",
+          "required": false
+        }
+      ],
+      "buttons": [
+        "Open Menu",
+        "All Items",
+        "Dynamic Catalog",
+        "Lazy Load",
+        "Spinner",
+        "Slider",
+        "Logout",
+        "Reset App State",
+        "Close Menu",
+        "Cart, empty",
+        "View details for Sauce Labs Backpack",
+        "View details for Sauce Labs Backpack",
+        "Add to cart",
+        "View details for Sauce Labs Bike Light",
+        "View details for Sauce Labs Bike Light",
+        "Add to cart",
+        "View details for Sauce Labs Bolt T-Shirt",
+        "View details for Sauce Labs Bolt T-Shirt",
+        "Add to cart",
+        "View details for Sauce Labs Fleece Jacket",
+        "View details for Sauce Labs Fleece Jacket",
+        "Add to cart",
+        "View details for Sauce Labs Onesie",
+        "View details for Sauce Labs Onesie"
+      ],
+      "columns": [],
+      "alerts": [],
+      "via": "Dynamic Catalog",
+      "navigable": true
+    }
+  ],
+  "skipped": [
+    {
+      "label": "Open Menu",
+      "reason": "展开式菜单，仅用于发现其中导航项"
+    },
+    {
+      "label": "All Items",
+      "reason": "点击后页面内容没有变化"
+    }
+  ],
+  "budget": {
+    "max_surfaces": 8,
+    "elapsed_ms": 38655,
+    "exhausted": true
+  }
+}

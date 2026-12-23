@@ -1,0 +1,135 @@
+version: 1
+scenarios:
+  - id: discover-web-www-saucedemo-com-www-saucedemo-com-inventory-happy-path
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Swag Labs 商品列表界面点击 Sauce Labs Backpack 对应的 Add to
+      cart，期望购物车按钮不再显示为空（出现商品数量标记或购物车状态更新）。 判定要点：购物车入口出现数量标记或图标状态更新，页面不报错
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-saucedemo-com-inventory
+  - id: discover-web-www-saucedemo-com-www-saucedemo-com-inventory-navigation
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Swag Labs 商品列表界面点击 View details for Sauce Labs Backpack，期望进入该商品详情页并显示
+      Sauce Labs Backpack 的名称与价格。 判定要点：页面详情内容包含 Sauce Labs Backpack 和 $29.99，并出现
+      Back to products
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-saucedemo-com-inventory
+  - id: discover-web-www-saucedemo-com-www-saucedemo-com-cart-empty-state
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Cart, empty 界面查看 QTYDescription 表格区域，期望没有商品行。
+      判定要点：购物车内容区为空或仅显示空表头，不出现商品名称、价格和数量行
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - empty_state
+      - www-saucedemo-com-cart
+  - id: discover-web-www-saucedemo-com-www-saucedemo-com-cart-navigation
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Cart, empty 界面点击 Continue Shopping，期望返回商品列表界面。 判定要点：页面切换到 Swag Labs
+      Products 商品列表，能看到商品条目和 Add to cart
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-saucedemo-com-cart
+  - id: discover-web-www-saucedemo-com-www-saucedemo-com-inventory-item-happy-path
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 View details for Sauce Labs Backpack 详情页点击 Add to
+      cart，期望该商品被加入购物车且购物车状态更新。 判定要点：购物车入口出现数量标记或不再显示 empty，页面不报错
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - www-saucedemo-com-inventory-item
+  - id: discover-web-www-saucedemo-com-www-saucedemo-com-inventory-item-navigation
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 View details for Sauce Labs Backpack 详情页点击 Back to products，期望返回商品列表界面。
+      判定要点：页面回到 Swag Labs Products 商品列表，能看到多个商品条目
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - navigation
+      - www-saucedemo-com-inventory-item

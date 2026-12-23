@@ -1,0 +1,56 @@
+{
+  "app": "web-demo-playwright-dev",
+  "platform": "web",
+  "started_at": "2026-12-09T11:14:19.189Z",
+  "updated_at": "2026-12-09T11:20:32.343Z",
+  "status": "done",
+  "nodes": [
+    {
+      "id": "app",
+      "parent_id": null,
+      "kind": "app",
+      "label": "web-demo-playwright-dev",
+      "hint": "Web 网站",
+      "status": "pass",
+      "retests": 0
+    },
+    {
+      "id": "surface:demo-playwright-dev-todomvc",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "React • TodoMVC",
+      "hint": "https://demo.playwright.dev/todomvc/#/",
+      "surface_id": "demo-playwright-dev-todomvc",
+      "status": "pass",
+      "retests": 0
+    },
+    {
+      "id": "task:demo-playwright-dev-todomvc:0",
+      "parent_id": "surface:demo-playwright-dev-todomvc",
+      "kind": "task",
+      "label": "打开「React • TodoMVC」，确认标题、主要信息或列表正常显示。",
+      "hint": "navigation",
+      "status": "pass",
+      "surface_id": "demo-playwright-dev-todomvc",
+      "scenario_id": "discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation",
+      "task_kind": "navigation",
+      "retests": 0,
+      "started_at": "2026-12-09T11:14:19.192Z",
+      "ended_at": "2026-12-09T11:20:32.341Z",
+      "outcome": "achieved",
+      "run_id": "discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation-p-lowtech-lowpatience-search-20261125-1796814859364",
+      "run_dir": "discover/web-demo-playwright-dev/runs/01-discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation",
+      "snapshot": "discover/web-demo-playwright-dev/runs/01-discover-web-demo-playwright-dev-demo-playwright-dev-todomvc-navigation/snapshot.json",
+      "duration_ms": 372968,
+      "tools": 1
+    }
+  ],
+  "totals": {
+    "tasks": 1,
+    "pending": 0,
+    "running": 0,
+    "pass": 1,
+    "fail": 0,
+    "error": 0
+  }
+}

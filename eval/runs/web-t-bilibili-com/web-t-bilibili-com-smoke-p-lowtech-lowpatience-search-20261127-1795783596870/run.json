@@ -1,0 +1,132 @@
+{
+  "run_id": "web-t-bilibili-com-smoke-p-lowtech-lowpatience-search-20261127-1795783596870",
+  "run_seed": 2735143427,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "web-t-bilibili-com-smoke",
+    "feature": "discover",
+    "mode": "explore",
+    "seed": 20261127
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "4cf58236d09f5bab44f2536568baa9bcb94b7550d4674607cb4c6566836f4cc0",
+    "data_seed": 20261125
+  },
+  "app": "web-t-bilibili-com",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2735143427,
+    "generator": "zh_adult",
+    "phone": "19162702166",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于831"
+    }
+  },
+  "web": {
+    "url": "https://t.bilibili.com/",
+    "account": null,
+    "final_url": "https://t.bilibili.com/",
+    "final_title": "动态首页-哔哩哔哩",
+    "console_errors": []
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2735143427
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "3f6d26f166dc5dc02297d9583432e1f8ebfde361e34ae9b43fd9bd1cd9792893",
+  "harness_version": "f2bef41fa9a4058a28120165304f74051ecfb89ad93f959bc1675fffcb106587",
+  "harness_fingerprint": "834e1f528db9f57e7f109048493e99dd21f84203af1260baea65c7e120cf7fc7",
+  "started_at": "2026-11-27T12:46:36.872Z",
+  "duration_ms": 14499,
+  "env_ms": 3657,
+  "agent_ms": 10842,
+  "tool_duration_ms": {
+    "n": 2,
+    "total_ms": 4399,
+    "p50_ms": 2017,
+    "p95_ms": 2382,
+    "max_ms": 2382,
+    "agent_ms": 10842,
+    "share_of_agent": 0.406,
+    "unattributed_ms": 6443,
+    "by_tool": [
+      {
+        "tool": "web_navigate",
+        "calls": 1,
+        "total_ms": 2382,
+        "p50_ms": 2382,
+        "p95_ms": 2382,
+        "max_ms": 2382
+      },
+      {
+        "tool": "web_wait",
+        "calls": 1,
+        "total_ms": 2017,
+        "p50_ms": 2017,
+        "p95_ms": 2017,
+        "max_ms": 2017
+      }
+    ]
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "goal_judge",
+  "oracle_source": "goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 2,
+  "steps": 2,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [],
+  "judge": {
+    "reasons": [
+      "页面已正常加载，URL 与标题正确，且顶部导航、登录入口、侧边栏和热门动态信息流等主要界面元素均可见，无报错或空白页迹象。"
+    ],
+    "evidence": [
+      "URL: https://t.bilibili.com/",
+      "title: 动态首页-哔哩哔哩",
+      "页面文本包含：首页 番剧 直播 游戏中心 会员购 漫画 赛事 下载客户端",
+      "页面文本包含：登录后你可以: 免费看高清视频 立即登录",
+      "页面文本包含：消息 动态 收藏 历史 创作中心 投稿",
+      "页面文本包含：热门动态 哔哩哔哩番剧 哔哩哔哩漫画",
+      "observed_alerts 为空数组"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"页面已正常加载，URL 与标题正确，且顶部导航、登录入口、侧边栏和热门动态信息流等主要界面元素均可见，无报错或空白页迹象。\"], \"evidence\": [\"URL: https://t.bilibili.com/\", \"title: 动态首页-哔哩哔哩\", \"页面文本包含：首页 番剧 直播 游戏中心 会员购 漫画 赛事 下载客户端\", \"页面文本包含：登录后你可以: 免费看高清视频 立即登录\", \"页面文本包含：消息 动态 收藏 历史 创作中心 投稿\", \"页面文本包含：热门动态 哔哩哔哩番剧 哔哩哔哩漫画\", \"observed_alerts 为空数组\"]}"
+  },
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "任务完成：站点可正常访问。\n\n**检查结果（https://t.bilibili.com/）**\n- 页面标题：动态首页-哔哩哔哩，URL 正常，无跳转错误\n- 无空白页、无报错提示、无加载失败占位\n- 主要界面元素均已渲染，2 秒后复查仍稳定存在：\n  - 顶部导航：首页 / 番剧 / 直播 / 游戏中心 / 会员购 / 漫画 / 赛事 / 下载客户端\n  - 顶部搜索框（当前占位为热搜内容）\n  - 右上角「注册」「登录」按钮及大会员入口\n  - 侧边栏：消息、动态、收藏、历史、创作中心、投稿\n  - 未登录提示块：「登录后你可以…」+「立即登录」\n  - 「热门动态」信息流：哔哩哔哩番剧、哔哩哔哩漫画等多条动态正常展示，含封面文字、点赞/评论/转发数、以及「追漫」按钮\n\n未进行登录或任何业务操作（按任务要求），仅做可访问性与界面完整性确认。本次访问过程顺利，没有遇到需要记录的体验问题。",
+  "trace_file": "D:\\agent\\evaluation\\eval\\runs\\web-t-bilibili-com\\web-t-bilibili-com-smoke-p-lowtech-lowpatience-search-20261127-1795783596870\\trace.jsonl"
+}

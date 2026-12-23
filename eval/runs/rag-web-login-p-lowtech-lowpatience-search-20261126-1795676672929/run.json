@@ -1,0 +1,90 @@
+{
+  "run_id": "rag-web-login-p-lowtech-lowpatience-search-20261126-1795676672929",
+  "scenario": {
+    "id": "rag-web-login",
+    "feature": "auth.login",
+    "mode": "explore",
+    "seed": 20261126
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "rag-web",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "web": {
+    "url": "http://127.0.0.1:8501",
+    "account": "qa_5676672929",
+    "final_url": "http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmYjEyOTBhYzAzZjg0ZmU3IiwiaWF0IjoxNzk1Njc2NjgxLCJleHAiOjE3OTYyODE0ODF9.2js5RmzDEcZIMHNoXRkdN3xOfUWHYKjntJL_spxJvbk",
+    "final_title": "408 备考 Agent"
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 20261125
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "d14b95bf908bcab5efffe4d87e7f08b2fb6fd8781ce2bcc465246ee2bf532406",
+  "started_at": "2026-11-26T07:04:32.929Z",
+  "duration_ms": 13943,
+  "outcome": "achieved",
+  "oracle": "both",
+  "oracle_source": "hard+goal_judge",
+  "tools_called": 4,
+  "steps": 4,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "web_text",
+      "ok": true,
+      "detail": "page =~ /新会话|退出登录/"
+    }
+  ],
+  "judge": {
+    "reasons": [
+      "登录后页面已离开登录表单进入问答主界面，侧栏显示当前账号 qa_5676672929，且【新建会话/新会话】与【退出登录】按钮均可见，符合目标全部条件。"
+    ],
+    "evidence": [
+      "页面 URL 含 JWT：http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIs...",
+      "页面文本：「账号 ✅ qa_5676672929 · 数据绑定此账号」",
+      "页面文本：「退出登录」",
+      "页面文本：「➕ 新建会话」和「新会话」",
+      "页面标题：「408 备考 Agent」，可见对话/备考工具等主界面导航，无登录表单字段",
+      "observed_alerts：「新会话已开始，直接提问即可。」"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"登录后页面已离开登录表单进入问答主界面，侧栏显示当前账号 qa_5676672929，且【新建会话/新会话】与【退出登录】按钮均可见，符合目标全部条件。\"], \"evidence\": [\"页面 URL 含 JWT：http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIs...\", \"页面文本：「账号 ✅ qa_5676672929 · 数据绑定此账号」\", \"页面文本：「退出登录」\", \"页面文本：「➕ 新建会话」和「新会话」\", \"页面标题：「408 备考 Agent」，可见对话/备考工具等主界面导航，无登录表单字段\", \"observed_alerts：「新会话已开始，直接提问即可。」\"]}"
+  },
+  "agent_final_text": "登录成功，任务目标已达成。\n\n**确认结果（依据最新页面快照）：**\n\n1. **已离开登录表单**：页面 URL 带 JWT token，登录/注册表单消失，进入问答主界面「🤖 408 备考 Agent · 对话」。\n2. **侧栏显示当前账号**：「账号 ✅ qa_5676672929 · 数据绑定此账号」。\n3. **【新会话】按钮存在**：侧栏「➕ 新建会话」及聊天区标题旁「新会话」按钮均在。\n4. **【退出登录】按钮存在**：侧栏账号下方「退出登录」按钮可见。\n5. **提示信息**：「新会话已开始，直接提问即可。」聊天输入框「提问、追问，或「帮我规划复习」「我的画像」」与发送按钮可用。\n\n**操作过程**：共 3 步——打开页面观察 → 输入用户名 `qa_5676672929` → 输入密码 `QaPass2026!` → 点「登录」，一次成功，无报错、无重复尝试，未触及任何禁止操作。",
+  "trace_file": "D:\\agent\\evaluation\\eval\\runs\\rag-web-login-p-lowtech-lowpatience-search-20261126-1795676672929\\trace.jsonl"
+}

@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p1
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在首页点击「➕ 新建会话」开启一个新会话，在输入框提问「哈夫曼树的构造过程是什么？带权路径长度怎么算？」，期望 Agent
+      给出哈夫曼树构造步骤（选最小两个权值合并）与 WPL 计算方法的回答，而不是泛泛而谈。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 首页/对话
+      - 回答中应出现「带权路径长度/WPL」「每次取两个最小权值合并」「前缀编码」等关键内容；会话列表中新增一条会话，「新会话已开始，直接提问即可」消失。

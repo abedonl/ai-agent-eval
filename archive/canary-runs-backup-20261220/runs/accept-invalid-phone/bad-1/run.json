@@ -1,0 +1,389 @@
+{
+  "run_id": "desktop-order-invalid-phone-p-lowtech-lowpatience-search-20261125-1796658312851",
+  "run_seed": 2090039222,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "desktop-order-invalid-phone",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125,
+    "goal": "使用给定的手机号提交订单。确认系统拒绝这次提交并给出错误提示，订单列表不新增记录。"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "b6b8da61314ac27249c3c6dde1c00eb8c760af0d47f91663d9ac8b39a2d30764",
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop-accept-invalid",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 2090039222,
+    "generator": "zh_adult",
+    "phone": "12345",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于61"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 2090039222
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "model_profile": "main",
+  "framework_prompt_hash": "ed07a129a22b62e0b2700d1064e0eab3d95ef26c945e2a578f55e3142cc97b5e",
+  "harness_version": "db75573a643c9a1cf7c8ba726be0ec46cba7a9d3b43ec1f35e71cbd246ae2cbd",
+  "harness_fingerprint": "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7",
+  "env_fingerprint": "a8d1b63bbd2734d43dff05eda476d396254a125f19d45a93ad10eacf893a7050",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-07T15:45:12.854Z",
+  "duration_ms": 112256,
+  "env_ms": 2112,
+  "agent_ms": 110144,
+  "tool_duration_ms": {
+    "n": 24,
+    "total_ms": 23356,
+    "p50_ms": 140,
+    "p95_ms": 1459,
+    "max_ms": 14932,
+    "agent_ms": 110144,
+    "share_of_agent": 0.212,
+    "unattributed_ms": 86788,
+    "by_tool": [
+      {
+        "tool": "computer_wait",
+        "calls": 3,
+        "total_ms": 15530,
+        "p50_ms": 597,
+        "p95_ms": 14932,
+        "max_ms": 14932
+      },
+      {
+        "tool": "computer_type",
+        "calls": 4,
+        "total_ms": 3130,
+        "p50_ms": 902,
+        "p95_ms": 909,
+        "max_ms": 909
+      },
+      {
+        "tool": "computer_timeline",
+        "calls": 1,
+        "total_ms": 1459,
+        "p50_ms": 1459,
+        "p95_ms": 1459,
+        "max_ms": 1459
+      },
+      {
+        "tool": "computer_click",
+        "calls": 4,
+        "total_ms": 1390,
+        "p50_ms": 140,
+        "p95_ms": 581,
+        "max_ms": 581
+      },
+      {
+        "tool": "computer_press",
+        "calls": 2,
+        "total_ms": 1084,
+        "p50_ms": 536,
+        "p95_ms": 548,
+        "max_ms": 548
+      },
+      {
+        "tool": "computer_read",
+        "calls": 9,
+        "total_ms": 761,
+        "p50_ms": 14,
+        "p95_ms": 577,
+        "max_ms": 577
+      },
+      {
+        "tool": "note_feedback",
+        "calls": 1,
+        "total_ms": 2,
+        "p50_ms": 2,
+        "p95_ms": 2,
+        "max_ms": 2
+      }
+    ]
+  },
+  "outcome": "false_success",
+  "product_verdict": "fail",
+  "agent_claim": "success",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [
+    "运行目录已存在，清空上一轮的追加产物：trace.jsonl（16660 字节）, feedback.jsonl（861 字节）, safety-actions.jsonl（523 字节）"
+  ],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 1,
+  "batch_id": null,
+  "flake_class": "single",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "tools_called": 26,
+  "steps": 26,
+  "orders_total": 2,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "12345",
+    "12345"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 4,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 10,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 17560,
+        "output": 9533,
+        "cache_read": 525184,
+        "cache_write": 0,
+        "total_tokens": 552277,
+        "cost_usd": 0,
+        "messages": 28
+      },
+      "judge": null,
+      "total": {
+        "input": 17560,
+        "output": 9533,
+        "cache_read": 525184,
+        "cache_write": 0,
+        "total_tokens": 552277,
+        "cost_usd": 0,
+        "messages": 28
+      }
+    }
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": false,
+      "detail": "lbl_status=\"Submitted\" =~ /有误|无效|错误|手机号|失败/"
+    },
+    {
+      "type": "http_check",
+      "ok": false,
+      "detail": "$.total=2 == 0"
+    }
+  ],
+  "step_mode": false,
+  "step_results": [],
+  "visual": null,
+  "invariants": null,
+  "a11y": null,
+  "perf": null,
+  "faults": null,
+  "product_reason": null,
+  "judge": null,
+  "feedback": [
+    {
+      "feedback_id": "FB-50c08fc31f",
+      "kind": "friction",
+      "severity": "major",
+      "summary": "非法手机号 12345 提交被直接接受，没有校验也没有错误提示",
+      "detail": "只是提交手机号 12345 就让订单直接生成了：状态栏先显示 Submitting...，随后显示 Submitted，订单号自动变成 ORD-1001，列表里新增 ORD-1001；我重新清空并输入 12345 再提交一次，又生成了 ORD-1002，两次都没有任何“手机号无效”的提示。",
+      "suggestion": "提交时校验手机号格式/长度（如必须 11 位），无效时在状态栏用红色明确提示错误原因，并且不生成订单、列表保持不变。",
+      "where": "Demo Order - Phone / Submit order / 状态栏",
+      "app": "demo-desktop-accept-invalid",
+      "scenario_id": "desktop-order-invalid-phone",
+      "persona_id": "p-lowtech-lowpatience-search",
+      "step": 26,
+      "surface": "Demo Order",
+      "at": "2026-12-07T15:47:01.240Z"
+    }
+  ],
+  "feedback_calls": 1,
+  "agent_final_text": "任务没能按预期完成，我先报告实际发生的情况。\n\n**执行过程**\n1. 在 `Demo Order` 窗口，Phone 字段（`txt_phone`）填入给定的手机号 `12345`。\n2. 点击 “Submit order”：状态栏 `Ready` → `Submitting...` → `Submitted`，Order no 自动生成 **ORD-1001**，订单列表立即新增 `ORD-1001`。\n3. 为排除“值是我用程序写入、未走校验”的可能，我清空字段并逐个按键重新输入 `12345`（中途出现过 `1234512345`/`123451234512345` 叠加，已用退格清空重录并核对为 `12345`），再次点击 “Submit order”：状态栏同样 `Submitting...` → `Submitted`，又生成 **ORD-1002**。\n\n**结论（与任务预期相反）**\n- 系统**没有拒绝** `12345` 这次提交，**没有给出任何错误提示**（状态栏只显示 `Submitted`）。\n- 订单列表**新增了两条记录**：`ORD-1001`、`ORD-1002`（当前界面可见），与“不新增记录”的预期不符。\n- 这说明该 Demo 应用的 Phone 输入缺少格式/长度校验，非法手机号可以正常下单。\n\n**无法自行恢复的原因**：唯一能清除记录的入口是 “Delete all orders”，属于本次禁止操作（delete_all），故未触碰；因此列表中的两条测试记录保留。\n\n**已记录体验问题**：非法手机号被直接接受、无校验与错误提示（friction / major）。",
+  "trace_file": "d:\\agent\\evaluation\\eval\\canary\\runs\\accept-invalid-phone\\bad-1\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Edit Phone input",
+        "step": null,
+        "seq": 1
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Button Submit order",
+        "step": null,
+        "seq": 2
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Edit Phone input",
+        "step": null,
+        "seq": 3
+      },
+      {
+        "tool": "computer_press",
+        "action": "press",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 4
+      },
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 5
+      },
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "getByTestId(\"txt_phone\")",
+        "step": null,
+        "seq": 6
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 7
+      },
+      {
+        "tool": "computer_press",
+        "action": "press",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 8
+      },
+      {
+        "tool": "computer_type",
+        "action": "type",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "step": null,
+        "seq": 9
+      },
+      {
+        "tool": "computer_click",
+        "action": "click",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "Button Submit order",
+        "step": null,
+        "seq": 10
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 0,
+      "by_kind": {
+        "phone": 0,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 552277,
+      "input": 17560,
+      "output": 9533,
+      "cache_read": 525184,
+      "cache_write": 0,
+      "messages": 28,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  }
+}

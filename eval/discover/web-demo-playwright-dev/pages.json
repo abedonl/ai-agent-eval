@@ -1,0 +1,52 @@
+{
+  "app": "web-demo-playwright-dev",
+  "platform": "web",
+  "started_at": "2026-12-09T11:13:39.828Z",
+  "entry_url": "https://demo.playwright.dev/todomvc/#/",
+  "account": null,
+  "auth": {
+    "attempted": false,
+    "ok": true,
+    "detail": "页面没有密码输入框，按公开访问处理"
+  },
+  "surfaces": [
+    {
+      "id": "demo-playwright-dev-todomvc",
+      "label": "React • TodoMVC",
+      "kind": "page",
+      "path": [],
+      "url": "https://demo.playwright.dev/todomvc/#/",
+      "title": "React • TodoMVC",
+      "headings": [
+        "todos"
+      ],
+      "text": "This is just a demo of TodoMVC for testing, not the real TodoMVC app. todos Double-click to edit a todo Created by Remo H. Jansen Part of TodoMVC",
+      "controls": [
+        "link: real TodoMVC app.",
+        "textbox: What needs to be done?",
+        "link: Remo H. Jansen",
+        "link: TodoMVC"
+      ],
+      "fields": [
+        {
+          "label": "What needs to be done?",
+          "role": "textbox",
+          "input_type": "input",
+          "required": false
+        }
+      ],
+      "buttons": [],
+      "columns": [],
+      "alerts": [],
+      "via": "entry",
+      "navigable": true,
+      "signature": "https://demo.playwright.dev/todomvc/|React • TodoMVC|What needs to be done?||link: Remo H. Jansen,link: TodoMVC,link: real TodoMVC app.,textbox: What needs to be done?"
+    }
+  ],
+  "skipped": [],
+  "budget": {
+    "max_surfaces": 24,
+    "elapsed_ms": 4334,
+    "exhausted": false
+  }
+}

@@ -1,0 +1,63 @@
+version: 1
+# 套件与周期（testing-gaps P1-9）
+#
+# 一条套件就是一句承诺：「这些问题在 N 小时内至少被跑过一次」。`npm run suites` 只回答
+# 「哪句承诺现在断了」——超期、从未跑、指向已删除的场景。它不排期、不自动重跑：
+# 一个会偷偷补跑的调度器，恰好会掩盖「没人看」这个真实故障。
+#
+# cadence_hours: 0 表示「按需手动跑」，永不判超期。
+# required: false 只报告不判失败。
+suites:
+  - id: gate-smoke
+    description: 发布门禁冒烟（健康构建上的核心流程）
+    cadence_hours: 24
+    required: true
+    # 冒烟运行落在 eval/gate-smoke/runs，运行库按设计跳过该目录（同 canary）；
+    # 只看 pipeline/smoke 现场生成的那份报告，否则每次跑完仍会被读成「从未运行」。
+    evidence: smoke_report
+    scenarios:
+      - api-demo-contract
+      - desktop-order-create
+      - desktop-order-debounce
+      # rag-web-login 需要本地 RAG 站点（127.0.0.1:8501）在线，当前门禁环境里起不来，
+      # smoke.yaml 也从未包含它。留在套件里只会让「报告覆盖 3/4」被算成整条套件通过；
+      # 它仍挂在 ui-regression（可选）下，等站点进环境后再加回发布门禁。
+
+  - id: canary
+    description: 缺陷注入回归（证明测试本身还能抓到已知缺陷）
+    cadence_hours: 168
+    required: true
+    # canary 的运行记录在 eval/canary/runs，按设计不进通过率统计；这里以报告为准。
+    evidence: canary_report
+    scenarios:
+      - desktop-order-idempotent
+      - desktop-order-debounce
+      # desktop-order-delete-guard 没有对应的 canary（canaries.yaml 里没有这一条），
+      # 列在这里会让「4 条 canary 全检出」被当成 5 个场景都验过。等真做了删除守卫的注入再加。
+
+  - id: contract
+    description: 后端契约与幂等
+    cadence_hours: 24
+    required: true
+    scenarios:
+      - api-demo-contract
+      - api-demo-idempotent
+
+  - id: ui-regression
+    description: 界面主流程与校验
+    cadence_hours: 72
+    required: false
+    scenarios:
+      - desktop-order-create
+      - desktop-order-invalid-phone
+      - desktop-order-two-orders
+      - desktop-order-boundary-input
+      - rag-web-register-validation
+      - rag-web-qa-citation
+
+  - id: on-demand
+    description: 按需探索（全量扫描，不设周期）
+    cadence_hours: 0
+    required: false
+    scenarios:
+      - full-suite

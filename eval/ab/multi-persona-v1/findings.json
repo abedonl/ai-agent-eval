@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "scenario_id": "desktop-order-create",
+  "updated_at": "2026-11-26T10:40:29.150Z",
+  "findings": [
+    {
+      "finding_id": "F-4bfaf7c9",
+      "node_ids": [
+        "a494e01258ed758c",
+        "1b2eda74ecd91647",
+        "0f74989a2044274d"
+      ],
+      "title": "backend attempts=#",
+      "defect": "duplicate_submit",
+      "kind": "signal",
+      "severity": "S2",
+      "status": "not_seen",
+      "scenario_id": "desktop-order-create",
+      "first_seen": "2026-11-26T10:33:58.173Z",
+      "last_seen": "2026-11-26T10:33:58.174Z",
+      "seen_runs": 3,
+      "seen_arms": [
+        "human"
+      ],
+      "evidence": {
+        "fail_count": 3,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 0,
+        "sample_runs": [
+          "desktop-order-create-p-exploratory-mediumpatience-random-20261125-1795689013501",
+          "desktop-order-create-p-exploratory-mediumpatience-random-20261125-1795689100009"
+        ]
+      }
+    },
+    {
+      "finding_id": "F-70f734d3",
+      "node_ids": [
+        "4a74abf78d5bc681",
+        "84111921b6415e1c"
+      ],
+      "title": "duplicate submit #",
+      "defect": "duplicate_submit",
+      "kind": "signal",
+      "severity": "S2",
+      "status": "not_seen",
+      "scenario_id": "desktop-order-create",
+      "first_seen": "2026-11-26T10:33:58.173Z",
+      "last_seen": "2026-11-26T10:33:58.174Z",
+      "seen_runs": 2,
+      "seen_arms": [
+        "human"
+      ],
+      "evidence": {
+        "fail_count": 2,
+        "ok_count": 0,
+        "warn_count": 0,
+        "drops": 0,
+        "sample_runs": [
+          "desktop-order-create-p-exploratory-mediumpatience-random-20261125-1795689013501",
+          "desktop-order-create-p-exploratory-mediumpatience-random-20261125-1795689100009"
+        ]
+      }
+    }
+  ]
+}

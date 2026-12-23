@@ -1,0 +1,36 @@
+{
+  "app": "web-www-selenium-dev",
+  "platform": "web",
+  "started_at": "2026-12-09T11:33:50.439Z",
+  "updated_at": "2026-12-09T11:33:50.439Z",
+  "status": "running",
+  "nodes": [
+    {
+      "id": "app",
+      "parent_id": null,
+      "kind": "app",
+      "label": "web-www-selenium-dev",
+      "hint": "Web 网站",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-selenium-dev-selenium-web-web-form",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "Web form",
+      "hint": "https://www.selenium.dev/selenium/web/web-form.html",
+      "surface_id": "www-selenium-dev-selenium-web-web-form",
+      "status": "pending",
+      "retests": 0
+    }
+  ],
+  "totals": {
+    "tasks": 0,
+    "pending": 0,
+    "running": 0,
+    "pass": 0,
+    "fail": 0,
+    "error": 0
+  }
+}

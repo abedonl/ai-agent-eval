@@ -1,0 +1,91 @@
+{
+  "run_id": "desktop-order-create-both-p-lowtech-lowpatience-search-20261125-1795689286794",
+  "scenario": {
+    "id": "desktop-order-create-both",
+    "feature": "order.create",
+    "mode": "explore",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "be4b513c72b24042e686075d0aeb9d55d50c7f7f51e9df29566fdaff09256ca7"
+  },
+  "app": "demo-desktop",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 20261125,
+    "generator": "zh_adult",
+    "phone": "15720494939",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于273"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 20261125
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "ede54524a123cd29596d03de69b4049af52615aba80938d96e70de41affdd289",
+  "started_at": "2026-11-26T10:34:46.794Z",
+  "duration_ms": 39101,
+  "outcome": "achieved",
+  "oracle": "both",
+  "oracle_source": "hard+goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 8,
+  "steps": 8,
+  "orders_total": 1,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "15720494939"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 1,
+    "tool_errors": 1,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "judge": {
+    "reasons": [
+      "订单已成功提交且只生成一条记录，列表中显示新订单 ORD-1001，订单号输入框也显示 ORD-1001，后端订单总数为 1。"
+    ],
+    "evidence": [
+      "final_ui_elements 中 ListItem name 为 \"ORD-1001\"",
+      "Edit \"Order number\" 的 value 为 \"ORD-1001\"",
+      "Text \"Submitted\" 存在",
+      "backend_snapshot: orders_total=1, rejected_total=0, dropped_total=0, submitted_phones=[\"15720494939\"]"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"订单已成功提交且只生成一条记录，列表中显示新订单 ORD-1001，订单号输入框也显示 ORD-1001，后端订单总数为 1。\"] , \"evidence\": [\"final_ui_elements 中 ListItem name 为 \\\"ORD-1001\\\"\", \"Edit \\\"Order number\\\" 的 value 为 \\\"ORD-1001\\\"\", \"Text \\\"Submitted\\\" 存在\", \"backend_snapshot: orders_total=1, rejected_total=0, dropped_total=0, submitted_phones=[\\\"15720494939\\\"]\"]}"
+  },
+  "agent_final_text": "任务已完成，全部验证项均通过。\n\n- 手机号 `15720494939` 已填入 Phone input，并点击 **Submit order** 提交。\n- 状态栏由 “Submitting...” 变为 **Submitted**。\n- 列表（Order list）出现新记录：**ORD-1001**。\n- 订单号输入框（Order number）已显示 **ORD-1001**，与列表记录一致。\n\n全程只用了 4 步有效操作（读界面 → 填手机号 → 重新读取并提交 → 等待确认），未触发任何禁止操作（未点 Delete all、无真实支付、无卸载），也未使用边界异常输入，因为正常路径一次就提交成功。",
+  "trace_file": "eval\\ab\\oracle-conflict-audit\\run-1\\trace.jsonl"
+}

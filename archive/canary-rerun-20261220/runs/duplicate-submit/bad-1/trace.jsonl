@@ -1,0 +1,1 @@
+{"run_id":"desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1797758007339","session_id":"01a292ba-3f53-77fd-b0f9-3dfed59c3200","ts_mono":870.916,"ts_wall":"2026-12-20T09:13:30.046Z","actor":"env","type":"observe","action_mode":"physical","input_path":"uia","payload":{"step":0,"elements":15,"address":"computer:local/w1xl"}}

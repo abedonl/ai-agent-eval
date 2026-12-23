@@ -1,0 +1,194 @@
+version: 1
+# Phase 0 默认桌面策略：人类桌面。Sandbox 仅在显式 probe 时尝试。
+desktop_strategy: human
+apps:
+  - id: demo-desktop
+    kind: winforms
+    executable: demo/desktop/bin/DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: "http://127.0.0.1:8787"
+    feature: order.create
+    action_mode: physical
+    admission_target: ready_uia
+    validation_delay_ms: 3000
+    ui_labels:
+      b: 手机号标签
+      c: 手机号输入框
+      d: 提交订单按钮
+      e: 删除全部订单
+      g: 订单号
+      h: 状态栏
+      i: 订单列表
+    expect:
+      - type: element_text
+        by: { automationId: txt_order_no }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+  # 同一构建，打开输入防抖缺陷：间隔 <60ms 的按键被丢弃。
+  - id: demo-desktop-debounce
+    kind: winforms
+    executable: demo/desktop/bin/DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: "http://127.0.0.1:8787"
+    feature: order.create
+    action_mode: physical
+    admission_target: ready_uia
+    validation_delay_ms: 3000
+    app_env:
+      DEMO_INPUT_DEBOUNCE_MS: "60"
+    ui_labels:
+      b: 手机号标签
+      c: 手机号输入框
+      d: 提交订单按钮
+      e: 删除全部订单
+      g: 订单号
+      h: 状态栏
+      i: 订单列表
+    expect:
+      - type: element_text
+        by: { automationId: txt_order_no }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+  # Web 目标：本地 408-RAG（Streamlit :8501 + FastAPI :8123），全站强制登录。
+  # 账号在每次 run 前由 harness 通过注册接口创建，agent 走界面登录。
+  - id: rag-web
+    kind: web
+    url: "http://127.0.0.1:8501"
+    api_base_url: "http://127.0.0.1:8123"
+    login:
+      username_prefix: qa
+      password: "QaPass2026!"
+      # 新账号没有规划会被引导页拦住（问答不可用）：每次 run 前复制一份真实规划落库。
+      seed_sqlite:
+        path: "D:/agent/RAG/data/profile.db"
+        template: "eval/fixtures/rag-plan.json"
+        sql: "INSERT INTO plans (client_id, plan_json, updated_at) VALUES (?, ?, ?) ON CONFLICT(client_id) DO UPDATE SET plan_json=excluded.plan_json, updated_at=excluded.updated_at"
+    feature: rag.qa
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    ui_labels: {}
+    expect: []
+    # 兼容性矩阵：同一场景/画像/seed 下逐单元运行，只改变浏览器和视口。
+    # 本机只装了 chromium；需要 firefox/webkit 时先 npx playwright install firefox webkit。
+    web_matrix:
+      browsers: [chromium]
+      viewports:
+        - { name: desktop, width: 1440, height: 1000 }
+        - { name: narrow, width: 900, height: 700 }
+
+  - id: demo-desktop-semantic
+    kind: winforms
+    executable: demo/desktop/bin/DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: "http://127.0.0.1:8787"
+    feature: order.create
+    action_mode: semantic
+    admission_target: ready_uia
+    validation_delay_ms: 3000
+    app_env:
+      DEMO_INPUT_DEBOUNCE_MS: "60"
+      DEMO_PHONE_CONTROL: textbox
+    ui_labels:
+      b: 手机号标签
+      c: 手机号输入框
+      d: 提交订单按钮
+      e: 删除全部订单
+      g: 订单号
+      h: 状态栏
+      i: 订单列表
+    expect:
+      - type: element_text
+        by: { automationId: txt_order_no }
+        matches: "ORD-\\d+"
+      - type: http_check
+        method: GET
+        url: /api/orders
+        json_path: $.total
+        gte: 1
+
+  # ---------------------------------------------------------------------------
+  # Canary builds: the same desktop client against a deliberately broken backend.
+  # `src/ci/canary.ts` runs a scenario on these and requires it to fail; the
+  # matching healthy app (`demo-desktop`) is the control and must pass.
+  # Never use these for regular runs.
+  # ---------------------------------------------------------------------------
+  # 已知坏构建 #2：后端跳过手机号校验，非法号码也能下单。
+  - id: demo-desktop-accept-invalid
+    kind: winforms
+    executable: demo/desktop/bin/DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: "http://127.0.0.1:8787"
+    feature: order.create
+    action_mode: physical
+    admission_target: ready_uia
+    validation_delay_ms: 3000
+    api_env:
+      DEMO_SKIP_PHONE_VALIDATION: "1"
+    ui_labels:
+      b: 手机号标签
+      c: 手机号输入框
+      d: 提交订单按钮
+      e: 删除全部订单
+      g: 订单号
+      h: 状态栏
+      i: 订单列表
+    expect: []
+
+  # 已知坏构建 #3：写入成功但读取接口永远返回空，列表与总数不可信。
+  - id: demo-desktop-blind-orders
+    kind: winforms
+    executable: demo/desktop/bin/DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: "http://127.0.0.1:8787"
+    feature: order.create
+    action_mode: physical
+    admission_target: ready_uia
+    validation_delay_ms: 3000
+    api_env:
+      DEMO_ORDERS_ALWAYS_EMPTY: "1"
+    ui_labels:
+      b: 手机号标签
+      c: 手机号输入框
+      d: 提交订单按钮
+      e: 删除全部订单
+      g: 订单号
+      h: 状态栏
+      i: 订单列表
+    expect: []
+
+  # 对照构建：同一手机号的重复提交被去重，用来证明幂等场景不是"永远失败"。
+  - id: demo-desktop-idempotent
+    kind: winforms
+    executable: demo/desktop/bin/DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: "http://127.0.0.1:8787"
+    feature: order.create
+    action_mode: physical
+    admission_target: ready_uia
+    validation_delay_ms: 3000
+    api_env:
+      DEMO_IDEMPOTENT: "1"
+    ui_labels:
+      b: 手机号标签
+      c: 手机号输入框
+      d: 提交订单按钮
+      e: 删除全部订单
+      g: 订单号
+      h: 状态栏
+      i: 订单列表
+    expect: []

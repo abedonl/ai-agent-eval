@@ -1,0 +1,1 @@
+{"run_id":"probe-ui-1795686823406","session_id":"01a21746-75e6-7439-b592-992f8f25b658","ts_mono":866.123,"ts_wall":"2026-11-26T09:53:44.272Z","actor":"env","type":"denied","action_mode":"physical","payload":{"tool":"computer_click","action":"click","rule_id":"deny-delete-all","reason":"删除全部数据不可逆，必须人工执行"}}

@@ -1,0 +1,24 @@
+version: 1
+scenarios:
+  - id: discover-web-www-saucedemo-com-swag-labs-44ccac-search
+    app: web-www-saucedemo-com
+    feature: web-www-saucedemo-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在 Swag Labs 商品列表页，操作顶部 Sort products 下拉框，从 Name (A to Z) 切换为 Price (low to
+      high)，期望商品卡片按价格升序重排，首个商品变为 $7.99 的商品（如 Sauce Labs Onesie）。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - search
+      - swag-labs-44ccac

@@ -1,0 +1,69 @@
+{
+  "batch_id": "api-demo-idempotent-20261207143529",
+  "scenario_id": "api-demo-idempotent",
+  "repeat": 3,
+  "flake_class": "stable_pass",
+  "counts": {
+    "pass": 3,
+    "fail": 0,
+    "unknown": 0
+  },
+  "pass_rate": 1,
+  "token_usage": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total_tokens": 0,
+    "cost_usd": 0,
+    "messages": 0
+  },
+  "generated_at": "2026-12-07T14:35:49.552Z",
+  "runs": [
+    {
+      "run_id": "api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654129640-r1",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop-idempotent\\api-demo-idempotent-20261207143529\\r1\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "none",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 6636,
+      "env_ms": 593,
+      "agent_ms": 6043,
+      "tokens_total": 0,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "run_id": "api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654136308-r2",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop-idempotent\\api-demo-idempotent-20261207143529\\r2\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "none",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 6608,
+      "env_ms": 570,
+      "agent_ms": 6038,
+      "tokens_total": 0,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "run_id": "api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654142944-r3",
+      "run_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop-idempotent\\api-demo-idempotent-20261207143529\\r3\\run.json",
+      "outcome": "achieved",
+      "product_verdict": "pass",
+      "agent_claim": "none",
+      "harness_status": "completed",
+      "flake_class": "stable_pass",
+      "duration_ms": 6597,
+      "env_ms": 572,
+      "agent_ms": 6025,
+      "tokens_total": 0,
+      "cost_usd": 0,
+      "error": null
+    }
+  ]
+}

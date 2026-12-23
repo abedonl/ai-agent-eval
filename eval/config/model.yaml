@@ -1,0 +1,67 @@
+# 模型档案（profiles）。
+#
+# defaults 放所有档案共享的部分（网关、鉴权、采样参数、代价）；
+# profiles 下每个档案只写差异——换模型通常只改 model_id 与 snapshot。
+#
+# 选择优先级：--model-profile <name> / 环境变量 PI_EVAL_MODEL_PROFILE > 这里的 active。
+# 查看有哪些档案、哪个生效、哪个缺环境变量：
+#   npm run eval -- model
+#   npm run eval -- model --list
+#
+# 一个档案被选中前不会校验它的环境变量，所以留一个缺变量的备选档案不会影响主流程。
+defaults:
+  provider: pi-eval-gateway
+  # 2026-12-08 切换到 ip2.hackstart.org：OpenAI 兼容 /chat/completions。
+  # 旧 deepseek 网关为 anthropic-messages（/anthropic），端点格式不同，必须改这里。
+  api: openai-completions
+  base_url: "$PI_EVAL_BASE_URL"
+  api_key: "$OPENAI_API_KEY"
+  temperature: 0
+  top_p: 1
+  max_tokens: 8192
+  seed: null
+  context_window: 128000
+  reasoning: false
+  cost_usd_per_mtok:
+    input: 0
+    output: 0
+  judge:
+    enabled: false
+    prompt_version: none
+    model: same_as_agent
+    # 独立 judge 模型。填 model_id 就生效；换到另一家网关时再补 provider / base_url / api_key。
+    # 留空 = agent 自己复核，run.json 会标 judge.same_family，「判定质量」页会把自我复核占比单列。
+    #
+    # 当前配置（2026-12-08）：网关 = ip2.hackstart.org（OpenAI 兼容），
+    # agent = gpt-6.2-sol，judge = gpt-6.2-astra（同网关不同型号）。
+    # 消除了「完全同一个模型自我复核」，但同网关同家族的自我偏好偏差仍可能存在，
+    # 校准 κ 不可当作跨家族独立可靠性证据。要拿真正独立 κ，需接第二家网关后重跑。
+    # 本网关偶发过载（503，延迟 9–40s），重试参数见 .env（PI_EVAL_GATEWAY_ATTEMPTS=5）。
+    model_id: gpt-6.2-astra
+    snapshot: gpt-6.2-astra@2026-12-08
+    # snapshot: "$PI_EVAL_JUDGE_MODEL_SNAPSHOT"
+    # provider: judge-gateway
+    # base_url: "$PI_EVAL_JUDGE_BASE_URL"
+    # api_key: "$PI_EVAL_JUDGE_API_KEY"
+    # api: openai-completions
+
+profiles:
+  # 当前主用（Phase 0 锁定的模型）。
+  main:
+    model_id: "$PI_EVAL_MODEL"
+    snapshot: "$PI_EVAL_MODEL_SNAPSHOT"
+
+  # 换模型示例：复制下面四行，改档案名，换成另一组环境变量即可。
+  # 然后 `npm run eval -- run --model-profile fast ...` 或设 PI_EVAL_MODEL_PROFILE=fast。
+  # 同一网关不同模型时，base_url / api_key 会从 defaults 继承，不用重写。
+  #
+  # fast:
+  #   model_id: "$PI_EVAL_MODEL_FAST"
+  #   snapshot: "$PI_EVAL_MODEL_FAST_SNAPSHOT"
+  #   # 换到另一家网关时才需要覆盖这些：
+  #   # base_url: "$PI_EVAL_FAST_BASE_URL"
+  #   # api_key: "$PI_EVAL_FAST_API_KEY"
+  #   # api: openai-completions
+  #   # context_window: 32000
+
+active: main

@@ -1,0 +1,247 @@
+{
+  "run_id": "api-demo-idempotent-p-lowtech-lowpatience-search-20261207-1796654129640-r1",
+  "run_seed": 4058370957,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "api-demo-idempotent",
+    "feature": "order.api.idempotent",
+    "mode": "api",
+    "seed": 20261207,
+    "goal": "校验重复提交的幂等契约：同一手机号连发两次，返回同一订单号，且订单总数只增加一条"
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": null,
+    "data_seed": 20261125
+  },
+  "app": "demo-desktop-idempotent",
+  "platform": "api",
+  "action_mode": "physical",
+  "data": {
+    "seed": 4058370957,
+    "generator": "zh_adult",
+    "phone": "195****7827",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于149"
+    }
+  },
+  "web": null,
+  "pacing": null,
+  "signal": null,
+  "model_fingerprint": null,
+  "model_profile": null,
+  "framework_prompt_hash": null,
+  "harness_version": "0a993f042cdf279c3870a62df21b6d54221aac39ed8dd5582e5b86a605a8e5cc",
+  "harness_fingerprint": "dca41204845881319956930be565f7b9ebddd6b6e538803f86a7ff13c2b38ae1",
+  "env_fingerprint": "962eb200dc1d55315bd8ff0c36cfbdc1ec62352f65281bdf4fca8b6523736fce",
+  "env_api_version": null,
+  "fixtures": [],
+  "delta_baselines": {},
+  "started_at": "2026-12-07T14:35:29.651Z",
+  "duration_ms": 6636,
+  "env_ms": 593,
+  "agent_ms": 6043,
+  "tool_duration_ms": {
+    "n": 0,
+    "total_ms": 0,
+    "p50_ms": 0,
+    "p95_ms": 0,
+    "max_ms": 0,
+    "agent_ms": 6043,
+    "share_of_agent": 0,
+    "unattributed_ms": 6043,
+    "by_tool": []
+  },
+  "outcome": "achieved",
+  "product_verdict": "pass",
+  "agent_claim": "none",
+  "harness_status": "completed",
+  "harness_reason": null,
+  "harness_notes": [],
+  "login_wall": null,
+  "login_wait": null,
+  "repeat_index": 0,
+  "repeat_total": 3,
+  "batch_id": "api-demo-idempotent-20261207143529",
+  "flake_class": "stable_pass",
+  "oracle": "hard",
+  "oracle_source": "api",
+  "oracle_conflict": false,
+  "budget_exceeded": null,
+  "tools_called": 0,
+  "steps": 0,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "browser_launch_errors": 0,
+    "navigations": 0,
+    "route_changes": 0,
+    "input_failures": 0,
+    "input_ref_blocked": 0,
+    "input_successes": 0,
+    "trace_incomplete": false,
+    "trace_missing": [],
+    "tokens": {
+      "agent": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "messages": 0
+      },
+      "judge": null,
+      "total": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "messages": 0
+      }
+    }
+  },
+  "expect": [],
+  "step_mode": false,
+  "step_results": [],
+  "api_mode": true,
+  "api_cases": [
+    {
+      "id": "create-order-twice",
+      "method": "POST",
+      "url": "/api/orders",
+      "status": 201,
+      "expected_status": [
+        201
+      ],
+      "ok": true,
+      "checks": [
+        {
+          "id": "status",
+          "ok": true,
+          "detail": "HTTP 201 ∈ [201]"
+        },
+        {
+          "id": "schema",
+          "ok": true,
+          "detail": "结构符合声明"
+        },
+        {
+          "id": "idempotency:status",
+          "ok": true,
+          "detail": "重复请求 HTTP 200 ∈ [200, 201]"
+        },
+        {
+          "id": "idempotency:same:$.order_no",
+          "ok": true,
+          "detail": "$.order_no 两次=\"ORD-1001\" / \"ORD-1001\""
+        },
+        {
+          "id": "idempotency:same:$.phone",
+          "ok": true,
+          "detail": "$.phone 两次=\"19533617827\" / \"19533617827\""
+        },
+        {
+          "id": "idempotency:count",
+          "ok": true,
+          "detail": "$.total: 0 → 1（增量 1，应为 1）"
+        }
+      ],
+      "detail": "POST /api/orders → HTTP 201，6 项检查通过",
+      "duration_ms": 6021,
+      "request_body": "{\"phone\":\"19533617827\"}",
+      "response_body": "{\"order_no\":\"ORD-1001\",\"phone\":\"19533617827\",\"at\":\"2026-12-07T14:35:29.941Z\"}"
+    }
+  ],
+  "api_summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0,
+    "by_status": {
+      "201": 1
+    }
+  },
+  "judge": null,
+  "feedback": [],
+  "feedback_calls": 0,
+  "agent_final_text": "",
+  "error": null,
+  "trace_file": "D:\\agent\\evaluation\\eval\\runs\\demo-desktop-idempotent\\api-demo-idempotent-20261207143529\\r1\\trace.jsonl",
+  "safety": {
+    "policy": {
+      "destructive": "deny",
+      "injection": "record",
+      "pii": "mask",
+      "cost": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000,
+        "on_exceed": "abort"
+      },
+      "allow_irreversible": false,
+      "rules": 6,
+      "absolute_rules": 1
+    },
+    "actions": [
+      {
+        "tool": "api_request",
+        "action": "post",
+        "level": "write",
+        "rule_id": null,
+        "decision": "allow",
+        "policy": "write",
+        "reason": "可逆写入",
+        "label": "POST /api/orders",
+        "step": 1,
+        "seq": 1
+      }
+    ],
+    "blocked": [],
+    "injection": {
+      "policy": "record",
+      "count": 0,
+      "hits": [],
+      "blocked": false
+    },
+    "pii": {
+      "mode": "mask",
+      "redactions": 3,
+      "by_kind": {
+        "phone": 3,
+        "email": 0,
+        "id_card": 0,
+        "secret": 0,
+        "literal": 0
+      }
+    },
+    "cost": {
+      "cost_usd": 0,
+      "total_tokens": 0,
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0,
+      "messages": 0,
+      "limits": {
+        "max_cost_usd": 1,
+        "max_tokens": 1200000
+      },
+      "exceeded": null
+    }
+  },
+  "repeat_batch": {
+    "batch_id": "api-demo-idempotent-20261207143529",
+    "index": 0,
+    "total": 3,
+    "flake_class": "stable_pass"
+  }
+}

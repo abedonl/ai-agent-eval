@@ -1,0 +1,23 @@
+version: 1
+scenarios:
+  - id: discover-web-t-bilibili-com-surface-ec3fd7-happy-path
+    app: web-t-bilibili-com
+    feature: web-t-bilibili-com.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在“动态首页-哔哩哔哩”顶部搜索框（当前显示文案“逗比的雀巢”）输入“有兽焉”并按回车，期望进入搜索结果页或刷新出搜索结果区域，并出现与“有兽焉”相关的漫画/动态结果。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - happy_path
+      - surface-ec3fd7

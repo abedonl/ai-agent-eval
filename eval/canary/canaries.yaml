@@ -1,0 +1,70 @@
+version: 1
+# Canary 套件：用"已知坏构建"证明测试还抓得住缺陷。
+#
+# 每个 canary 都有三要素：
+#   1. app          故意做坏的构建（见 eval/config/apps.yaml 的 canary 段）
+#   2. control_app  同一场景跑健康构建，必须通过；否则"检出"只是场景本身不稳
+#   3. fail_on      必须由哪些断言判失败；防止 agent 中途放弃被误算成"抓到缺陷"
+#
+# 检出定义：坏构建上 product_verdict=fail，且失败断言里至少有一个 fail_on 类型。
+# 若缺陷信号（signal）已出现但断言仍判通过，报告会明确写成"套件盲区"。
+canaries:
+  - id: debounce-drops-keys
+    title: 快速输入时字符被静默丢弃
+    defect: input_debounce_drop
+    scenario: desktop-order-debounce
+    app: demo-desktop-debounce
+    control_app: demo-desktop
+    # 缺陷只在快打时触发；human 节奏打不满，测不出来。
+    pacing: fast
+    timeout_minutes: 6
+    fail_on: [signal]
+    # 作废条件：dropped_total 大于 0 就说明产品吞了字符，这正是缺陷本身。
+    signal: { key: dropped_total, gt: 0 }
+    notes: >-
+      历史 15 次 fast 运行都在丢 19-30 个字符的情况下判了 achieved，说明旧断言（订单出现即可）
+      对这个缺陷是盲的。场景已补 `signal: dropped_total == 0`，这个 canary 就是验证那条断言仍然生效。
+
+  - id: accept-invalid-phone
+    title: 非法手机号也能下单
+    defect: phone_validation_missing
+    scenario: desktop-order-invalid-phone
+    app: demo-desktop-accept-invalid
+    control_app: demo-desktop
+    pacing: human
+    timeout_minutes: 6
+    fail_on: [http_check, element_text]
+    signal: { key: orders_total, gt: 0 }
+    notes: 后端跳过校验，前端照常显示 Submitted；由"订单总数必须为 0"抓出。
+
+  - id: orders-read-blind
+    title: 写入成功但读取接口永远为空
+    defect: orders_read_empty
+    # 宽场景 desktop-order-create 会因"列表始终为空"陷入重试、撞步数上限，
+    # 所以这里用只看到订单号就停的最小场景，让断言干净地判定。
+    scenario: desktop-order-submit
+    app: demo-desktop-blind-orders
+    control_app: demo-desktop
+    pacing: human
+    timeout_minutes: 6
+    fail_on: [http_check]
+    signal: { key: orders_total, eq: 0 }
+    notes: 验证"后端计数"这条断言没有退化成看界面；界面有订单号、后端为 0 时必须判失败。
+
+  - id: duplicate-submit
+    title: 校验期内重复提交产生两条订单
+    defect: duplicate_submit
+    scenario: desktop-order-idempotent
+    # 这个 canary 的"坏构建"就是当前 demo 本身：后端没有幂等键。
+    app: demo-desktop
+    control_app: demo-desktop-idempotent
+    pacing: human
+    repeat: 2
+    # agent 偶尔只点一次，检出率上限约 80%；2 跑 1 中是可接受的下限。
+    require_detection: 1
+    timeout_minutes: 6
+    fail_on: [http_check]
+    signal: { key: orders_total, gt: 1 }
+    notes: >-
+      历史 5 次运行检出 4 次。这是目前最弱的 canary：漏检来自 agent 行为而非断言，
+      等 quarantine/flaky 治理落地后应改为按检出率而不是二值判定。

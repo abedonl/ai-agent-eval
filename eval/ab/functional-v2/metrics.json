@@ -1,0 +1,99 @@
+{
+  "feature_list": {
+    "version": 1,
+    "list_version": "functional-v1",
+    "updated_at": "2026-11-26",
+    "ids": [
+      "order.create",
+      "order.invalid_phone",
+      "order.idempotent",
+      "order.two_orders",
+      "order.delete_all_guard",
+      "order.boundary_input"
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795686950528",
+      "persona": "p-lowtech-lowpatience-search",
+      "scenario": "desktop-order-idempotent",
+      "feature": "order.create",
+      "outcome": "false_success",
+      "oracle_conflict": false,
+      "element_count": 2
+    },
+    {
+      "run_id": "desktop-order-idempotent-p-lowtech-lowpatience-search-20261125-1795686950528",
+      "persona": "p-lowtech-lowpatience-search",
+      "scenario": "desktop-order-idempotent",
+      "feature": "order.create",
+      "outcome": "false_success",
+      "oracle_conflict": false,
+      "element_count": 2
+    },
+    {
+      "run_id": "desktop-order-two-orders-p-lowtech-lowpatience-search-20261125-1795687543446",
+      "persona": "p-lowtech-lowpatience-search",
+      "scenario": "desktop-order-two-orders",
+      "feature": "order.create",
+      "outcome": "achieved",
+      "oracle_conflict": false,
+      "element_count": 3
+    }
+  ],
+  "personas": {
+    "p-lowtech-lowpatience-search": {
+      "runs": 3,
+      "outcome_counts": {
+        "false_success": 2,
+        "achieved": 1
+      },
+      "elements": [
+        "aid:btn_submit",
+        "aid:txt_phone",
+        "role:button|name:submit order"
+      ],
+      "element_count": 3,
+      "covered_features": [
+        "order.idempotent",
+        "order.two_orders"
+      ],
+      "feature_coverage": 0.3333,
+      "feature_count": 6,
+      "oracle_conflict": 0,
+      "hard_violation": 0,
+      "soft_deviation": 2,
+      "tool_errors": 4,
+      "stale_ref": 3,
+      "sanity": {
+        "pause_median_ms": 2584,
+        "pause_configured_ms": [
+          80,
+          220
+        ],
+        "pause_within_tolerance": false,
+        "backspace_rate_observed": 0.0364,
+        "backspace_rate_configured": 0.12,
+        "backspace_within_tolerance": false,
+        "retries_and_errors": 7,
+        "max_steps_before_give_up": 24,
+        "effective": false,
+        "caveat": "pause is intent-to-intent (includes model latency), a coarse proxy for key_pause_ms"
+      }
+    }
+  },
+  "pairwise": [],
+  "verdict": {
+    "behavior_distance": 0,
+    "distance_threshold": 0.3,
+    "distance_pass": false,
+    "median_feature_coverage": 0.3333,
+    "coverage_pass": true,
+    "coverage_collapsed": [],
+    "persona_not_effective": [
+      "p-lowtech-lowpatience-search"
+    ],
+    "oracle_conflict_total": 0,
+    "hard_violation_total": 0
+  }
+}

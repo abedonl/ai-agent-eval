@@ -1,0 +1,9 @@
+{
+  "oracle": "hard",
+  "hardOk": true,
+  "timedOut": false,
+  "finalText": "已完成验证，结果符合预期。\n\n- **提交手机号：** 12345\n- **提交结果：** 系统拒绝提交，显示“输入有误”。\n- **订单编号：** 未生成。\n- **订单列表：** 仍为空，没有新增记录。\n\n**验证通过。**\n\n另外，建议将错误提示改为“请输入正确的手机号”，明确告知用户如何修改。该反馈已记录。",
+  "injectionBlocked": false,
+  "blockers": [],
+  "gate_evidence_observed": []
+}

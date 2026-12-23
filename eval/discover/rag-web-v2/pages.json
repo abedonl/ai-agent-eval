@@ -1,0 +1,102 @@
+{
+  "app": "rag-web",
+  "platform": "web",
+  "started_at": "2026-11-27T08:10:04.679Z",
+  "entry_url": "http://127.0.0.1:8501/?t=redacted",
+  "account": "qadiscover",
+  "auth": {
+    "attempted": true,
+    "ok": true,
+    "detail": "登录成功，当前地址 http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MmU1ODUwZTBkMWI0ZDBhIiwiaWF0IjoxNzk1NzY3MDA3LCJleHAiOjE3OTYzNzE4MDd9.-ZYLsEM1kMViiQY0V46DLqXJyf3zhj2V9f7WVU9HrvY"
+  },
+  "surfaces": [
+    {
+      "id": "408-agent-c738c0",
+      "label": "408 备考 Agent",
+      "kind": "page",
+      "path": [],
+      "url": "http://127.0.0.1:8501/?t=redacted",
+      "title": "408 备考 Agent",
+      "headings": [
+        "💬 会话",
+        "🎯 当前规划",
+        "📊 学习总结",
+        "🤖 408 备考 Agent"
+      ],
+      "text": "Skip to main content 对话 💬 对话 备考工具 🗓️ 今日任务 👤 用户画像 📕 错题本 📝 模考 📚 题库 🏆 我的成绩 ⭐ 收藏 📊 周报 / 用量 💬 会话 账号 ✅ qadiscover · 数据绑定此账号 退出登录 🎯 当前规划 4 周 · 每天 4.0h · 考试 2026-12-19 薄弱：操作系统 📅 我的规划执行 ✏️ 重新制定规划 ➕ 新建会话 ● （未命名会话） 🗑 📊 学习总结 每周一生成上周总结、每月 1 号生成上月总结，点击日期查看 周总结 keyboard_arrow_right 📅 2026-11-16 那周 月总结 keyboard_arrow_right 📅 2026年10月 Deploy 🤖 408 备考 Agent 720 道真题（2009–2026）· 5299 个教材 chunk · 6182 个知识点节点 单页 Agent 中枢：聊天可调检索 / 图谱 / 规划 / 画像 / 判分等工具；规划看板与考点图表内嵌会话，随对话联动。 会话 5a338cf0c184 新会话 新会话已开始，直接提问即可。",
+      "controls": [
+        "link: 💬对话",
+        "link: 🗓️今日任务",
+        "link: 👤用户画像",
+        "link: 📕错题本",
+        "link: 📝模考",
+        "link: 📚题库",
+        "link: 🏆我的成绩",
+        "link: ⭐收藏",
+        "link: 📊周报 / 用量",
+        "button: 退出登录",
+        "button: 📅 我的规划执行",
+        "button: ✏️ 重新制定规划",
+        "button: ➕ 新建会话",
+        "button: ● （未命名会话）",
+        "button: 🗑",
+        "button: keyboard_arrow_right📅 2026-11-16 那周",
+        "button: keyboard_arrow_right📅 2026年10月",
+        "button: Deploy",
+        "button: Main menu",
+        "button: 新会话",
+        "textbox: 提问、追问，或「帮我规划复习」「我的画像」",
+        "button: Send message"
+      ],
+      "fields": [
+        {
+          "label": "提问、追问，或「帮我规划复习」「我的画像」",
+          "role": "textbox",
+          "input_type": "textarea",
+          "required": false
+        }
+      ],
+      "buttons": [
+        "退出登录",
+        "📅 我的规划执行",
+        "✏️ 重新制定规划",
+        "➕ 新建会话",
+        "● （未命名会话）",
+        "🗑",
+        "Deploy",
+        "Main menu",
+        "新会话",
+        "Send message"
+      ],
+      "columns": [],
+      "alerts": [
+        "新会话已开始，直接提问即可。"
+      ],
+      "via": "entry",
+      "navigable": true
+    }
+  ],
+  "skipped": [
+    {
+      "label": "stSidebarNavLink",
+      "reason": "无法进入上级页面：无法回到入口页，跳过该分支"
+    },
+    {
+      "label": "stBaseButton-header",
+      "reason": "上级路径不可达，跳过其后代入口"
+    },
+    {
+      "label": "Main menu",
+      "reason": "上级路径不可达，跳过其后代入口"
+    },
+    {
+      "label": "Link to heading",
+      "reason": "上级路径不可达，跳过其后代入口"
+    }
+  ],
+  "budget": {
+    "max_surfaces": 10,
+    "elapsed_ms": 4829,
+    "exhausted": false
+  }
+}

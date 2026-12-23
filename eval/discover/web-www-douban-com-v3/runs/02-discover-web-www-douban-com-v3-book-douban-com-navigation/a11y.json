@@ -1,0 +1,1303 @@
+{
+  "app": "web-www-douban-com-v3",
+  "scenario": "discover-web-www-douban-com-v3-book-douban-com-navigation",
+  "run_id": "discover-web-www-douban-com-v3-book-douban-com-navigation-p-lowtech-lowpatience-search-20261125-1797922913023",
+  "generated_at": "2026-12-22T07:09:54.513Z",
+  "config": {
+    "enabled": true,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "fail_on": [
+      "critical",
+      "serious"
+    ],
+    "include": [],
+    "exclude": [],
+    "keyboard": true,
+    "max_tab_stops": 40,
+    "max_nodes_per_rule": 20
+  },
+  "config_hash": "72e83d8587ed4cd0d939971ca23406ad0801ae099b596feb7837353ffa74bfc5",
+  "engine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "status": "fail",
+  "summary": {
+    "violations": 2,
+    "failing": 2,
+    "by_impact": {
+      "minor": 0,
+      "moderate": 0,
+      "serious": 2,
+      "critical": 0
+    },
+    "incomplete": 1,
+    "rules_checked": 70,
+    "keyboard": {
+      "ok": true,
+      "tab_stops": 57,
+      "tabbable_expected": 31,
+      "no_indicator": 0,
+      "obscured": 0,
+      "off_screen": 0,
+      "lost_focus": true,
+      "truncated": false
+    }
+  },
+  "violations": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "help_url": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+      "wcag": [
+        "2.5.8"
+      ],
+      "nodes_count": 4,
+      "nodes": [
+        {
+          "target": ".tip-close",
+          "html": "<a href=\"javascript: void 0;\" class=\"tip-close\" data-eval-ref=\"e4\">×</a>",
+          "failure": ""
+        },
+        {
+          "target": "a[data-eval-ref=\"e15\"]",
+          "html": "<a href=\"https://read.douban.com/?dcs=top-nav&amp;dcm=douban\" target=\"_blank\" data-moreurl-dict=\"{&quot;from&quot;:&quot;top-nav-click-read&quot;,&quot;uid&quot;:&quot;0&quot;}\" data-eval-ref=\"e15\">阅读</a>",
+          "failure": ""
+        },
+        {
+          "target": "a[data-eval-ref=\"e16\"]",
+          "html": "<a href=\"https://fm.douban.com/?from_=shire_top_nav\" target=\"_blank\" data-moreurl-dict=\"{&quot;from&quot;:&quot;top-nav-click-fm&quot;,&quot;uid&quot;:&quot;0&quot;}\" data-eval-ref=\"e16\">FM</a>",
+          "failure": ""
+        },
+        {
+          "target": "a[data-eval-ref=\"e17\"]",
+          "html": "<a href=\"https://time.douban.com/?dt_time_source=douban-web_top_nav\" target=\"_blank\" data-moreurl-dict=\"{&quot;from&quot;:&quot;top-nav-click-time&quot;,&quot;uid&quot;:&quot;0&quot;}\" data-eval-ref=\"e17\">时间</a>",
+          "failure": ""
+        }
+      ],
+      "truncated": false
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "help_url": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+      "wcag": [
+        "2.4.4",
+        "4.1.2"
+      ],
+      "nodes_count": 1,
+      "nodes": [
+        {
+          "target": ".bookannual",
+          "html": "<a href=\"https://book.douban.com/annual/2026/?fullscreen=1&amp;&amp;dt_from=book_navigation\" class=\"bookannual\"></a>",
+          "failure": ""
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "bypass",
+      "impact": "serious",
+      "help": "Page must have means to bypass repeated blocks",
+      "help_url": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=axeAPI",
+      "wcag": [
+        "2.4.1"
+      ],
+      "nodes_count": 1,
+      "nodes": [
+        {
+          "target": "html",
+          "html": "<html lang=\"en\">",
+          "failure": ""
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "keyboard": {
+    "ok": true,
+    "stops": [
+      {
+        "key": "a||||登录/注册",
+        "index": 1,
+        "tag": "a",
+        "role": null,
+        "name": "登录/注册",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 3,
+          "width": 56,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||下载豆瓣客户端",
+        "index": 2,
+        "tag": "a",
+        "role": null,
+        "name": "下载豆瓣客户端",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 24,
+          "width": 91,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||豆瓣 6.0 全新发布",
+        "index": 3,
+        "tag": "a",
+        "role": null,
+        "name": "豆瓣 6.0 全新发布",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 45,
+          "width": 103,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||×",
+        "index": 4,
+        "tag": "a",
+        "role": null,
+        "name": "×",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 107,
+          "y": 45,
+          "width": 8,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||iPhone",
+        "index": 5,
+        "tag": "a",
+        "role": null,
+        "name": "iPhone",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 147,
+          "width": 40,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||Android",
+        "index": 6,
+        "tag": "a",
+        "role": null,
+        "name": "Android",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 51,
+          "y": 147,
+          "width": 45,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||豆瓣",
+        "index": 7,
+        "tag": "a",
+        "role": null,
+        "name": "豆瓣",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 168,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||读书",
+        "index": 8,
+        "tag": "a",
+        "role": null,
+        "name": "读书",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 189,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||电影",
+        "index": 9,
+        "tag": "a",
+        "role": null,
+        "name": "电影",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 210,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||音乐",
+        "index": 10,
+        "tag": "a",
+        "role": null,
+        "name": "音乐",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 231,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||播客",
+        "index": 11,
+        "tag": "a",
+        "role": null,
+        "name": "播客",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 252,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||游戏",
+        "index": 12,
+        "tag": "a",
+        "role": null,
+        "name": "游戏",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 274,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||同城",
+        "index": 13,
+        "tag": "a",
+        "role": null,
+        "name": "同城",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 295,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||小组",
+        "index": 14,
+        "tag": "a",
+        "role": null,
+        "name": "小组",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 316,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||阅读",
+        "index": 15,
+        "tag": "a",
+        "role": null,
+        "name": "阅读",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 337,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||FM",
+        "index": 16,
+        "tag": "a",
+        "role": null,
+        "name": "FM",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 358,
+          "width": 19,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||时间",
+        "index": 17,
+        "tag": "a",
+        "role": null,
+        "name": "时间",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 379,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||豆品",
+        "index": 18,
+        "tag": "a",
+        "role": null,
+        "name": "豆品",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 400,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||豆瓣社区",
+        "index": 19,
+        "tag": "a",
+        "role": null,
+        "name": "豆瓣社区",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 421,
+          "width": 52,
+          "height": 15
+        }
+      },
+      {
+        "key": "input|inp-query|q||",
+        "index": 20,
+        "tag": "input",
+        "role": null,
+        "name": "",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 11,
+          "y": 484,
+          "width": 164,
+          "height": 19
+        }
+      },
+      {
+        "key": "input||||",
+        "index": 21,
+        "tag": "input",
+        "role": null,
+        "name": "",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 11,
+          "y": 504,
+          "width": 30,
+          "height": 21
+        }
+      },
+      {
+        "key": "a||||首页",
+        "index": 22,
+        "tag": "a",
+        "role": null,
+        "name": "首页",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 544,
+          "width": 26,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||浏览发现",
+        "index": 23,
+        "tag": "a",
+        "role": null,
+        "name": "浏览发现",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 565,
+          "width": 52,
+          "height": 15
+        }
+      },
+      {
+        "key": "a||||话题广场",
+        "index": 24,
+        "tag": "a",
+        "role": null,
+        "name": "话题广场",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 0,
+          "y": 586,
+          "width": 52,
+          "height": 15
+        }
+      },
+      {
+        "key": "input||q||",
+        "index": 25,
+        "tag": "input",
+        "role": null,
+        "name": "搜索你感兴趣的内容和人",
+        "focus_visible": true,
+        "indicator": "none",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 208,
+          "y": 612,
+          "width": 625,
+          "height": 30
+        }
+      },
+      {
+        "key": "a||||登录/注册",
+        "index": 1,
+        "tag": "a",
+        "role": null,
+        "name": "登录/注册",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 8,
+          "y": 5,
+          "width": 68,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||下载豆瓣客户端",
+        "index": 2,
+        "tag": "a",
+        "role": null,
+        "name": "下载豆瓣客户端",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 8,
+          "y": 29,
+          "width": 112,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||豆瓣 6.0 全新发布",
+        "index": 3,
+        "tag": "a",
+        "role": null,
+        "name": "豆瓣 6.0 全新发布",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 8,
+          "y": 53,
+          "width": 124,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||×",
+        "index": 4,
+        "tag": "a",
+        "role": null,
+        "name": "×",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 136,
+          "y": 53,
+          "width": 9,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||iPhone",
+        "index": 5,
+        "tag": "a",
+        "role": null,
+        "name": "iPhone",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 8,
+          "y": 168,
+          "width": 44,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||Android",
+        "index": 6,
+        "tag": "a",
+        "role": null,
+        "name": "Android",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 65,
+          "y": 168,
+          "width": 53,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||豆瓣",
+        "index": 7,
+        "tag": "a",
+        "role": null,
+        "name": "豆瓣",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 207,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||读书",
+        "index": 8,
+        "tag": "a",
+        "role": null,
+        "name": "读书",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 231,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||电影",
+        "index": 9,
+        "tag": "a",
+        "role": null,
+        "name": "电影",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 255,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||音乐",
+        "index": 10,
+        "tag": "a",
+        "role": null,
+        "name": "音乐",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 279,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||播客",
+        "index": 11,
+        "tag": "a",
+        "role": null,
+        "name": "播客",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 303,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||游戏",
+        "index": 12,
+        "tag": "a",
+        "role": null,
+        "name": "游戏",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 327,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||同城",
+        "index": 13,
+        "tag": "a",
+        "role": null,
+        "name": "同城",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 351,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||小组",
+        "index": 14,
+        "tag": "a",
+        "role": null,
+        "name": "小组",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 375,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||阅读",
+        "index": 15,
+        "tag": "a",
+        "role": null,
+        "name": "阅读",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 399,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||FM",
+        "index": 16,
+        "tag": "a",
+        "role": null,
+        "name": "FM",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 418,
+          "width": 23,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||时间",
+        "index": 17,
+        "tag": "a",
+        "role": null,
+        "name": "时间",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 441,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||豆品",
+        "index": 18,
+        "tag": "a",
+        "role": null,
+        "name": "豆品",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 465,
+          "width": 32,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||豆瓣读书",
+        "index": 19,
+        "tag": "a",
+        "role": null,
+        "name": "豆瓣读书",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 8,
+          "y": 505,
+          "width": 64,
+          "height": 17
+        }
+      },
+      {
+        "key": "input|inp-query|search_text||",
+        "index": 20,
+        "tag": "input",
+        "role": null,
+        "name": "书名、作者、ISBN",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 24,
+          "y": 554,
+          "width": 191,
+          "height": 21
+        }
+      },
+      {
+        "key": "input||||",
+        "index": 21,
+        "tag": "input",
+        "role": null,
+        "name": "",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 24,
+          "y": 575,
+          "width": 43,
+          "height": 25
+        }
+      },
+      {
+        "key": "a||||购书单",
+        "index": 22,
+        "tag": "a",
+        "role": null,
+        "name": "购书单",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 633,
+          "width": 48,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||电子图书",
+        "index": 23,
+        "tag": "a",
+        "role": null,
+        "name": "电子图书",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 657,
+          "width": 64,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||2026年度榜单",
+        "index": 24,
+        "tag": "a",
+        "role": null,
+        "name": "2026年度榜单",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 681,
+          "width": 96,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||2025年度报告",
+        "index": 25,
+        "tag": "a",
+        "role": null,
+        "name": "2025年度报告",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 48,
+          "y": 705,
+          "width": 96,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||",
+        "index": 26,
+        "tag": "a",
+        "role": null,
+        "name": "",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 8,
+          "y": 740,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "key": "a||||关于豆瓣",
+        "index": 27,
+        "tag": "a",
+        "role": null,
+        "name": "关于豆瓣",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 477,
+          "y": 973,
+          "width": 64,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||在豆瓣工作",
+        "index": 28,
+        "tag": "a",
+        "role": null,
+        "name": "在豆瓣工作",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 555,
+          "y": 973,
+          "width": 80,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||联系我们",
+        "index": 29,
+        "tag": "a",
+        "role": null,
+        "name": "联系我们",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 648,
+          "y": 973,
+          "width": 64,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||法律声明",
+        "index": 30,
+        "tag": "a",
+        "role": null,
+        "name": "法律声明",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 725,
+          "y": 973,
+          "width": 64,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||帮助中心",
+        "index": 31,
+        "tag": "a",
+        "role": null,
+        "name": "帮助中心",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 803,
+          "y": 973,
+          "width": 64,
+          "height": 17
+        }
+      },
+      {
+        "key": "a||||移动应用",
+        "index": 32,
+        "tag": "a",
+        "role": null,
+        "name": "移动应用",
+        "focus_visible": true,
+        "indicator": "outline",
+        "obscured": false,
+        "off_screen": false,
+        "rect": {
+          "x": 880,
+          "y": 973,
+          "width": 64,
+          "height": 17
+        }
+      }
+    ],
+    "tab_stops": 57,
+    "tabbable_expected": 31,
+    "lost_focus": true,
+    "cycled": false,
+    "truncated": false,
+    "no_indicator": 0,
+    "obscured": 0,
+    "off_screen": 0
+  },
+  "coverage": {
+    "criteria_total": 55,
+    "automated": 23,
+    "manual": 32,
+    "automated_share": 0.418,
+    "automated_ids": [
+      "1.1.1",
+      "1.2.1",
+      "1.2.2",
+      "1.3.1",
+      "1.4.1",
+      "1.4.2",
+      "2.1.1",
+      "2.2.1",
+      "2.2.2",
+      "2.4.1",
+      "2.4.2",
+      "2.4.4",
+      "2.5.3",
+      "3.1.1",
+      "3.3.2",
+      "4.1.2",
+      "1.3.4",
+      "1.3.5",
+      "1.4.3",
+      "1.4.4",
+      "1.4.12",
+      "2.5.8",
+      "3.1.2"
+    ],
+    "manual_list": [
+      {
+        "id": "1.2.3",
+        "level": "A",
+        "title": "音频描述或媒体替代（预录）"
+      },
+      {
+        "id": "1.3.2",
+        "level": "A",
+        "title": "有意义的顺序"
+      },
+      {
+        "id": "1.3.3",
+        "level": "A",
+        "title": "感官特性"
+      },
+      {
+        "id": "2.1.2",
+        "level": "A",
+        "title": "无键盘陷阱"
+      },
+      {
+        "id": "2.1.4",
+        "level": "A",
+        "title": "字符快捷键"
+      },
+      {
+        "id": "2.3.1",
+        "level": "A",
+        "title": "三次闪烁或低于阈值"
+      },
+      {
+        "id": "2.4.3",
+        "level": "A",
+        "title": "焦点顺序"
+      },
+      {
+        "id": "2.5.1",
+        "level": "A",
+        "title": "指针手势"
+      },
+      {
+        "id": "2.5.2",
+        "level": "A",
+        "title": "指针取消"
+      },
+      {
+        "id": "2.5.4",
+        "level": "A",
+        "title": "动作激活"
+      },
+      {
+        "id": "3.2.1",
+        "level": "A",
+        "title": "获得焦点时"
+      },
+      {
+        "id": "3.2.2",
+        "level": "A",
+        "title": "输入时"
+      },
+      {
+        "id": "3.2.6",
+        "level": "A",
+        "title": "一致的帮助"
+      },
+      {
+        "id": "3.3.1",
+        "level": "A",
+        "title": "错误识别"
+      },
+      {
+        "id": "3.3.7",
+        "level": "A",
+        "title": "冗余输入"
+      },
+      {
+        "id": "1.2.4",
+        "level": "AA",
+        "title": "字幕（实时）"
+      },
+      {
+        "id": "1.2.5",
+        "level": "AA",
+        "title": "音频描述（预录）"
+      },
+      {
+        "id": "1.4.5",
+        "level": "AA",
+        "title": "文本图像"
+      },
+      {
+        "id": "1.4.10",
+        "level": "AA",
+        "title": "回流"
+      },
+      {
+        "id": "1.4.11",
+        "level": "AA",
+        "title": "非文本对比度"
+      },
+      {
+        "id": "1.4.13",
+        "level": "AA",
+        "title": "内容悬停或聚焦"
+      },
+      {
+        "id": "2.4.5",
+        "level": "AA",
+        "title": "多种方式"
+      },
+      {
+        "id": "2.4.6",
+        "level": "AA",
+        "title": "标题和标签"
+      },
+      {
+        "id": "2.4.7",
+        "level": "AA",
+        "title": "焦点可见"
+      },
+      {
+        "id": "2.4.11",
+        "level": "AA",
+        "title": "焦点不被遮挡（最低）"
+      },
+      {
+        "id": "2.5.7",
+        "level": "AA",
+        "title": "拖动操作"
+      },
+      {
+        "id": "3.2.3",
+        "level": "AA",
+        "title": "一致的导航"
+      },
+      {
+        "id": "3.2.4",
+        "level": "AA",
+        "title": "一致的识别"
+      },
+      {
+        "id": "3.3.3",
+        "level": "AA",
+        "title": "错误建议"
+      },
+      {
+        "id": "3.3.4",
+        "level": "AA",
+        "title": "错误预防（法律、财务、数据）"
+      },
+      {
+        "id": "3.3.8",
+        "level": "AA",
+        "title": "可访问认证（最低）"
+      },
+      {
+        "id": "4.1.3",
+        "level": "AA",
+        "title": "状态消息"
+      }
+    ]
+  },
+  "note": "incomplete 是 axe 无法判定、需要人工复核的项；coverage.manual_list 是本次运行完全没有自动检查的准则"
+}

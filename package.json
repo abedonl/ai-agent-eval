@@ -1,0 +1,56 @@
+{
+  "name": "pi-eval-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Persona-driven Windows desktop UI evaluation agent built on Pi",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "eval": "tsx src/cli.ts",
+    "probe": "tsx src/cli.ts probe",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "admin": "tsx src/cli.ts admin",
+    "auth": "tsx src/cli.ts auth",
+    "canary": "tsx src/cli.ts canary",
+    "smoke": "tsx src/cli.ts smoke",
+    "pipeline": "tsx src/cli.ts pipeline",
+    "gate": "tsx src/cli.ts gate",
+    "junit": "tsx src/cli.ts junit",
+    "flaky": "tsx src/cli.ts flaky",
+    "experiment": "tsx src/cli.ts experiment",
+    "ablation": "tsx src/cli.ts ablation",
+    "matrix": "tsx src/cli.ts matrix",
+    "fulltest": "tsx src/cli.ts fulltest",
+    "safety": "tsx src/cli.ts safety",
+    "api": "tsx src/cli.ts api",
+    "visual": "tsx src/cli.ts visual",
+    "a11y": "tsx src/cli.ts a11y",
+    "state-coverage": "tsx src/cli.ts state-coverage",
+    "reqs": "tsx src/cli.ts reqs",
+    "metrics": "tsx src/cli.ts metrics",
+    "triage": "tsx src/cli.ts triage",
+    "prune": "tsx src/cli.ts prune",
+    "suites": "tsx src/cli.ts suites",
+    "differential": "tsx src/cli.ts differential"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.6.0",
+    "@earendil-works/pi-coding-agent": "1.6.0",
+    "ioredis": "5.11.1",
+    "pi-agent-computer-use": "0.2.0",
+    "yaml": "2.9.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.10",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1",
+    "tsx": "4.23.15",
+    "typebox": "1.4.7",
+    "typescript": "7.0.2",
+    "vitest": "3.2.7"
+  }
+}

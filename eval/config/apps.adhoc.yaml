@@ -1,0 +1,192 @@
+version: 1
+desktop_strategy: human
+apps:
+  - id: desktop-demoorder
+    kind: winforms
+    executable: D:\agent\evaluation\demo\desktop\bin\DemoOrder.exe
+    process_name: DemoOrder
+    window_title: Demo Order
+    api_base_url: http://127.0.0.1:1
+    feature: discover
+    action_mode: physical
+    admission_target: ready_uia
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-t-bilibili-com
+    kind: web
+    url: https://t.bilibili.com/
+    api_base_url: https://t.bilibili.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-bilibili-com
+    kind: web
+    url: https://www.bilibili.com/
+    api_base_url: https://www.bilibili.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-saucedemo-com
+    kind: web
+    url: https://www.saucedemo.com/inventory.html
+    api_base_url: https://www.saucedemo.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-127-0-0-1-4700
+    kind: web
+    url: http://127.0.0.1:4700/
+    api_base_url: http://127.0.0.1:4700
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-demo-playwright-dev
+    kind: web
+    url: https://demo.playwright.dev/todomvc/
+    api_base_url: https://demo.playwright.dev
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-selenium-dev
+    kind: web
+    url: https://www.selenium.dev/selenium/web/web-form.html
+    api_base_url: https://www.selenium.dev
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-douban-com
+    kind: web
+    url: https://www.douban.com/
+    api_base_url: https://www.douban.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-douban-com-v2
+    kind: web
+    url: https://www.douban.com/
+    api_base_url: https://www.douban.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-douban-com-v3
+    kind: web
+    url: https://www.douban.com/
+    api_base_url: https://www.douban.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []
+  - id: web-www-douban-com-v4
+    kind: web
+    url: https://www.douban.com/
+    api_base_url: https://www.douban.com
+    feature: discover
+    action_mode: physical
+    admission_target: hybrid
+    validation_delay_ms: 0
+    managed_env: false
+    fixtures:
+      reset: []
+      seed: []
+      teardown: []
+    app_env: {}
+    api_env: {}
+    ui_labels: {}
+    expect: []

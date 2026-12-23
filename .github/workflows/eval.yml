@@ -1,0 +1,103 @@
+# CI pipeline for the UI evaluation harness.
+#
+# The job is a thin wrapper: every verdict lives in `npm run pipeline`
+# (src/ci/pipeline.ts), so Jenkins / GitLab / Azure can copy the same steps.
+# Needs a Windows runner: the desktop target is a WinForms app driven through UIA,
+# and the demo is compiled with the .NET Framework csc.exe.
+#
+# Release / nightly / manual runs are the gate: canary (can the suite still catch
+# known defects) + smoke (does the healthy build still pass core flows) + gate.
+# PR / push only typecheck, unit-test and validate the two suite files: they never
+# call a model, so fork PRs with no secrets are safe.
+name: eval-pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Nightly: both canary and smoke reports must stay fresh for the gate.
+    - cron: "0 18 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      # Secrets are only used by the gated steps, never by PR/push suite validation.
+      PI_EVAL_BASE_URL: ${{ secrets.PI_EVAL_BASE_URL }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      PI_EVAL_MODEL: ${{ vars.PI_EVAL_MODEL }}
+      PI_EVAL_MODEL_SNAPSHOT: ${{ vars.PI_EVAL_MODEL_SNAPSHOT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci
+
+      # The agent drives a real desktop window, so the demo must exist before any run.
+      - name: Build demo desktop app
+        if: github.event_name == 'schedule' || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: ./demo/desktop/build.ps1
+
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
+      - name: Typecheck and unit tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Validate gate suites
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: |
+          npm run canary -- --list
+          npm run smoke -- --list
+
+      # Canary -> smoke -> JUnit -> gate. A non-zero exit means: the suite no longer
+      # catches a known defect, a smoke flow broke, a canary control failed, or the
+      # evidence is stale / from another build. JUnit failures alone are expected
+      # (bad builds are supposed to fail), so never use them as the gate.
+      - name: Pipeline (canary + smoke + gate)
+        if: github.event_name == 'schedule' || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        run: npm run pipeline -- --junit-out eval/reports/junit.xml
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: |
+            eval/reports/junit.xml
+            eval/reports/pipeline.json
+            eval/reports/pipeline.md
+            eval/canary/report.json
+            eval/canary/report.md
+            eval/gate-smoke/report.json
+            eval/gate-smoke/report.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # Most CI UIs parse JUnit natively; this keeps the job summary readable too.
+      - name: Publish test results
+        if: always() && hashFiles('eval/reports/junit.xml') != ''
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: eval/reports/junit.xml
+          fail_on_failure: false

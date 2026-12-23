@@ -1,0 +1,55 @@
+{
+  "app": "web-demo-playwright-dev",
+  "platform": "web",
+  "generated_at": "2026-12-09T11:20:32.344Z",
+  "states": [
+    {
+      "id": "state:demo-playwright-dev-todomvc",
+      "surface_id": "demo-playwright-dev-todomvc",
+      "label": "React • TodoMVC",
+      "path": [],
+      "url": "https://demo.playwright.dev/todomvc/#/",
+      "signature": "https://demo.playwright.dev/todomvc/|React • TodoMVC|What needs to be done?||link: Remo H. Jansen,link: TodoMVC,link: real TodoMVC app.,textbox: What needs to be done?",
+      "kind": "entry",
+      "controls": [
+        "link: real TodoMVC app.",
+        "textbox: What needs to be done?",
+        "link: Remo H. Jansen",
+        "link: TodoMVC"
+      ],
+      "buttons": [],
+      "fields": [
+        "What needs to be done?"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "entry",
+      "status": "covered"
+    }
+  ],
+  "transitions": [],
+  "variants": [],
+  "paths": [],
+  "coverage": {
+    "states": {
+      "total": 1,
+      "covered": 1,
+      "percent": 100,
+      "uncovered": []
+    },
+    "transitions": {
+      "total": 0,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": []
+    },
+    "paths": {
+      "total": 0,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": []
+    }
+  },
+  "gaps": [],
+  "suggested_tasks": []
+}

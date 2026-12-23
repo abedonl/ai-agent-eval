@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-07T15:50:31.417Z",
+  "out_dir": "d:\\agent\\evaluation\\eval\\canary\\runs",
+  "harness_versions": [
+    "1a33647e4f3ff25dc2d988d47627b584743cff76b93b3de59a3c8cbae92cf64a",
+    "3f53faef8603fa8420f2b6edab36c618a22a804e94a28d160023fbb2d8241a43",
+    "cb31a56022b1db21a710681bbb2b79e1104b935346253766694351415a101d8d",
+    "db75573a643c9a1cf7c8ba726be0ec46cba7a9d3b43ec1f35e71cbd246ae2cbd"
+  ],
+  "harness_fingerprints": [
+    "f7088b604ebf69e511244cf00f5f4d0ea144ed6143197ed01da12b1ee04850a7"
+  ],
+  "totals": {
+    "total": 4,
+    "detected": 4,
+    "missed": 0,
+    "invalid": 0,
+    "inconclusive": 0,
+    "skipped": 0
+  },
+  "passed": true,
+  "canaries": [
+    {
+      "id": "debounce-drops-keys",
+      "title": "快速输入时字符被静默丢弃",
+      "defect": "input_debounce_drop",
+      "scenario": "desktop-order-debounce",
+      "app": "demo-desktop-debounce",
+      "control_app": "demo-desktop",
+      "runs": 1,
+      "required": 1,
+      "evidence": [
+        "eval/canary/runs/debounce-drops-keys/bad-1"
+      ],
+      "detected": 1,
+      "detection_rate": 1,
+      "signal_hits": 1,
+      "control": {
+        "runs": 1,
+        "passed": 1,
+        "ok": true
+      },
+      "verdict": "detected",
+      "reason": "坏构建被 signal 断言抓到（1/1）"
+    },
+    {
+      "id": "accept-invalid-phone",
+      "title": "非法手机号也能下单",
+      "defect": "phone_validation_missing",
+      "scenario": "desktop-order-invalid-phone",
+      "app": "demo-desktop-accept-invalid",
+      "control_app": "demo-desktop",
+      "runs": 1,
+      "required": 1,
+      "evidence": [
+        "eval/canary/runs/accept-invalid-phone/bad-1"
+      ],
+      "detected": 1,
+      "detection_rate": 1,
+      "signal_hits": 1,
+      "control": {
+        "runs": 1,
+        "passed": 1,
+        "ok": true
+      },
+      "verdict": "detected",
+      "reason": "坏构建被 http_check/element_text 断言抓到（1/1）"
+    },
+    {
+      "id": "orders-read-blind",
+      "title": "写入成功但读取接口永远为空",
+      "defect": "orders_read_empty",
+      "scenario": "desktop-order-submit",
+      "app": "demo-desktop-blind-orders",
+      "control_app": "demo-desktop",
+      "runs": 1,
+      "required": 1,
+      "evidence": [
+        "eval/canary/runs/orders-read-blind/bad-1"
+      ],
+      "detected": 1,
+      "detection_rate": 1,
+      "signal_hits": 1,
+      "control": {
+        "runs": 1,
+        "passed": 1,
+        "ok": true
+      },
+      "verdict": "detected",
+      "reason": "坏构建被 http_check 断言抓到（1/1）"
+    },
+    {
+      "id": "duplicate-submit",
+      "title": "校验期内重复提交产生两条订单",
+      "defect": "duplicate_submit",
+      "scenario": "desktop-order-idempotent",
+      "app": "demo-desktop",
+      "control_app": "demo-desktop-idempotent",
+      "runs": 2,
+      "required": 1,
+      "evidence": [
+        "eval/canary/runs/duplicate-submit/bad-1",
+        "eval/canary/runs/duplicate-submit/bad-2"
+      ],
+      "detected": 2,
+      "detection_rate": 1,
+      "signal_hits": 2,
+      "control": {
+        "runs": 1,
+        "passed": 1,
+        "ok": true
+      },
+      "verdict": "detected",
+      "reason": "坏构建被 http_check 断言抓到（2/2）"
+    }
+  ]
+}

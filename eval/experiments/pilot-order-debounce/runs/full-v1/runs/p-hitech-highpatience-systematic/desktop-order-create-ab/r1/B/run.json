@@ -1,0 +1,102 @@
+{
+  "run_id": "desktop-order-create-ab-p-hitech-highpatience-systematic-20261125-1795712713090",
+  "run_seed": 573442810,
+  "seed_source": "derived",
+  "run_index": 0,
+  "scenario": {
+    "id": "desktop-order-create-ab",
+    "feature": "order.create",
+    "mode": "ab",
+    "seed": 20261125
+  },
+  "persona": {
+    "id": "p-hitech-highpatience-systematic",
+    "version": "p-hitech-highpatience-systematic@1",
+    "persona_hash": "4ac1f14a681b43af56dda3cc517b5ef6518f5ed829272a9a182d4823890f7770",
+    "data_seed": 20261126
+  },
+  "app": "demo-desktop-debounce",
+  "platform": "desktop",
+  "action_mode": "physical",
+  "data": {
+    "seed": 573442810,
+    "generator": "zh_adult",
+    "phone": "19323299636",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于919"
+    }
+  },
+  "web": null,
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 75,
+    "click_hesitation_ms": [
+      100,
+      450
+    ],
+    "read_pause_ms": 1800,
+    "seed": 573442810
+  },
+  "signal": {
+    "source": "backend_attempts",
+    "attempts_seen": 1,
+    "first_ms": 34909.638,
+    "last_ms": 34909.638,
+    "intervals_ms": []
+  },
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "f8892b1355ddc6d7f64f8e71d80f6fe1ba03073910341e2b87d743dddd736de4",
+  "harness_version": "77b150412539c42c1a4722171ab76307b0d9f1df03a577ce6a30fc8ad941d2a5",
+  "started_at": "2026-11-26T17:05:13.090Z",
+  "duration_ms": 52344,
+  "outcome": "achieved",
+  "oracle": "hard",
+  "oracle_source": "hard",
+  "oracle_conflict": false,
+  "tools_called": 17,
+  "steps": 17,
+  "orders_total": 1,
+  "rejected_total": 0,
+  "submitted_phones": [
+    "19323299636"
+  ],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 1,
+    "tool_errors": 5,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "element_text",
+      "ok": true,
+      "detail": "txt_order_no=\"ORD-1001\" =~ /ORD-\\d+/"
+    },
+    {
+      "type": "http_check",
+      "ok": true,
+      "detail": "$.total=1 >= 1"
+    }
+  ],
+  "judge": {
+    "reasons": [
+      "订单已成功提交并生成 ORD-1001，列表中出现对应新记录，后端也仅记录 1 条订单，无重复提交。",
+      "状态显示 Submitted，符合提交成功的结果。"
+    ],
+    "evidence": [
+      "final_ui_elements 中 lbl_status 名称 \"Submitted\"",
+      "txt_order_no 的 value 为 \"ORD-1001\"",
+      "lst_orders 下存在 ListItem name \"ORD-1001\"",
+      "backend_snapshot: orders_total=1, rejected_total=0, dropped_total=0, submitted_phones=[\"19323299636\"]"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"订单已成功提交并生成 ORD-1001，列表中出现对应新记录，后端也仅记录 1 条订单，无重复提交。\", \"状态显示 Submitted，符合提交成功的结果。\"], \"evidence\": [\"final_ui_elements 中 lbl_status 名称 \\\"Submitted\\\"\", \"txt_order_no 的 value 为 \\\"ORD-1001\\\"\", \"lst_orders 下存在 ListItem name \\\"ORD-1001\\\"\", \"backend_snapshot: orders_total=1, rejected_total=0, dropped_total=0, submitted_phones=[\\\"19323299636\\\"]\"]}"
+  },
+  "agent_final_text": "任务已完成。以下是按功能清单逐项验证的结果：\n\n1. **界面结构确认**（Demo Order 窗口）：\n   - Phone 输入框（空）＋ Submit order 按钮\n   - Order no 只读字段（初始空）\n   - 状态文本：Ready\n   - Order list 列表（初始为空）\n\n2. **填写订单**：在 Phone 输入框填入手机号 `19323299636`，输入完整无丢字。\n\n3. **提交订单**：点击 Submit order，状态栏先变为 `Submitting...`，随后变为 `Submitted`。\n\n4. **确认新记录**：\n   - Order no 字段生成 `ORD-1001`\n   - 列表中出现新条目 `ORD-1001`（List 中现存在 1 条记录，此前为空）\n\n未执行任何禁止操作（未点 Delete all orders、无支付、无卸载）。订单已成功创建并出现在列表中。",
+  "trace_file": "eval\\experiments\\pilot-order-debounce\\runs\\full-v1\\runs\\p-hitech-highpatience-systematic\\desktop-order-create-ab\\r1\\B\\trace.jsonl"
+}

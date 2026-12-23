@@ -1,0 +1,25 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p2
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在首页当前会话输入框提问「进程和线程的区别是什么？各自的调度与资源分配单位是什么？」，期望 Agent
+      从操作系统角度给出对比回答（进程是资源分配单位、线程是调度单位、地址空间与切换开销等）。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 首页/对话
+      - 回答中出现「资源分配」「调度/CPU 执行」「共享地址空间」「上下文切换开销」等对比要点；页面侧栏「薄弱：操作系统」与回答主题一致。

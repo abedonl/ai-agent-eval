@@ -1,0 +1,26 @@
+version: 1
+scenarios:
+  - id: discover-rag-web-p5
+    app: rag-web
+    feature: rag-web.discover
+    platform: web
+    mode: explore
+    persona_refs:
+      - p-lowtech-lowpatience-search
+    seed: 20261125
+    goal: 在「🗓️ 今日任务」页第 1 周「数据结构 · 8.5h」任务卡片上点击「🎯 出 8 题练这 5 个考点」，期望跳到练习/题库并生成 8
+      道针对「排序算法的分析和应用、哈夫曼树、复杂度分析、数组查找」的题目。
+    action_mode: physical
+    expect: []
+    oracle: goal_judge
+    goal_judge:
+      enabled: true
+      prompt_version: 1
+      model: same_as_agent
+      diagnostic_only: false
+    tags:
+      - discover
+      - auto
+      - 🗓️ 今日任务
+      - 页面出现 8 道可作答题目，题干或考点标签包含「希尔排序/归并排序/基数排序/快速排序/哈夫曼树」之一；顶部打卡进度「本周 0/4
+        项」等统计仍正常显示。

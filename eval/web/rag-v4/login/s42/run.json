@@ -1,0 +1,94 @@
+{
+  "run_id": "rag-web-login-p-lowtech-lowpatience-search-20261126-1795763582887",
+  "run_seed": 42,
+  "seed_source": "override",
+  "run_index": 0,
+  "scenario": {
+    "id": "rag-web-login",
+    "feature": "auth.login",
+    "mode": "explore",
+    "seed": 20261126
+  },
+  "persona": {
+    "id": "p-lowtech-lowpatience-search",
+    "version": "p-lowtech-lowpatience-search@1",
+    "persona_hash": "25178420083392de6a1d85365d06abec9eaba5feec04b3030f91d057862194ff",
+    "data_seed": 20261125
+  },
+  "app": "rag-web",
+  "platform": "web",
+  "action_mode": "physical",
+  "data": {
+    "seed": 42,
+    "generator": "zh_adult",
+    "phone": "17861526842",
+    "edge_inputs": {
+      "invalid_phone": "12345",
+      "long_text": "这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于测试输入长度与展示截断效果的中文文本，包含标点与数字12345。这是一段用于601"
+    }
+  },
+  "web": {
+    "url": "http://127.0.0.1:8501",
+    "account": "qa_5763582887",
+    "final_url": "http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZDY0ODg0NTY2ZTA0MGE2IiwiaWF0IjoxNzk1NzYzNTkxLCJleHAiOjE3OTYzNjgzOTF9.4tqnmi08S1YMym4obpRjEhj6NBt3K66C7v77uWL9ZY4",
+    "final_title": "408 备考 Agent"
+  },
+  "pacing": {
+    "name": "human",
+    "action_mode": "physical",
+    "type_delay_ms": 150,
+    "click_hesitation_ms": [
+      300,
+      1200
+    ],
+    "read_pause_ms": 900,
+    "seed": 42
+  },
+  "signal": null,
+  "model_fingerprint": "a56be6229c0a193c27fc778a9cf9b1d66eef668b24a20eb8eb13516593158d9e",
+  "framework_prompt_hash": "3f6d26f166dc5dc02297d9583432e1f8ebfde361e34ae9b43fd9bd1cd9792893",
+  "harness_version": "d14b95bf908bcab5efffe4d87e7f08b2fb6fd8781ce2bcc465246ee2bf532406",
+  "started_at": "2026-11-27T07:13:02.889Z",
+  "duration_ms": 12000,
+  "outcome": "achieved",
+  "oracle": "both",
+  "oracle_source": "hard+goal_judge",
+  "oracle_conflict": false,
+  "tools_called": 4,
+  "steps": 4,
+  "orders_total": null,
+  "rejected_total": null,
+  "submitted_phones": [],
+  "input_drops": 0,
+  "metrics": {
+    "stale_ref": 0,
+    "tool_errors": 0,
+    "trace_incomplete": false,
+    "trace_missing": []
+  },
+  "expect": [
+    {
+      "type": "web_text",
+      "ok": true,
+      "detail": "page =~ /新会话|退出登录/"
+    }
+  ],
+  "judge": {
+    "reasons": [
+      "登录页已成功跳转到带 token 的主界面，侧栏显示当前账号并出现【新会话】和【退出登录】，不再停留在登录表单。"
+    ],
+    "evidence": [
+      "URL 为 http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIs...（携带 token，已非登录页）",
+      "页面文本「账号 ✅ qa_5763582887 · 数据绑定此账号」",
+      "页面文本「退出登录」",
+      "页面文本「➕ 新建会话」与「新会话」",
+      "observed_alerts：「新会话已开始，直接提问即可。」"
+    ],
+    "model_id": "deepseek-flash",
+    "prompt_version": "judge-2",
+    "achieved": true,
+    "raw": "{\"achieved\": true, \"reasons\": [\"登录页已成功跳转到带 token 的主界面，侧栏显示当前账号并出现【新会话】和【退出登录】，不再停留在登录表单。\"], \"evidence\": [\"URL 为 http://127.0.0.1:8501/?t=eyJhbGciOiJIUzI1NiIs...（携带 token，已非登录页）\", \"页面文本「账号 ✅ qa_5763582887 · 数据绑定此账号」\", \"页面文本「退出登录」\", \"页面文本「➕ 新建会话」与「新会话」\", \"observed_alerts：「新会话已开始，直接提问即可。」\"]}"
+  },
+  "agent_final_text": "登录成功，已确认进入问答主界面：\n\n- **URL 已跳转**：从登录页切换到 `/?t=...`（带 token），不再停留在登录表单\n- **侧栏显示当前账号**：「账号 ✅ qa_5763582887 · 数据绑定此账号」\n- **出现【退出登录】按钮**\n- **出现【新会话】/「➕ 新建会话」按钮**，并提示「新会话已开始，直接提问即可」\n- 同时可见备考工具导航（对话/今日任务/用户画像/错题本/模考/题库/我的成绩/收藏/周报）与当前规划信息\n\n任务完成，共 4 步操作，用时远低于上限。",
+  "trace_file": "eval\\web\\rag-v4\\login\\s42\\trace.jsonl"
+}

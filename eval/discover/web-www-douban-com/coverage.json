@@ -1,0 +1,146 @@
+{
+  "app": "web-www-douban-com",
+  "platform": "web",
+  "started_at": "2026-12-21T16:15:28.690Z",
+  "updated_at": "2026-12-21T16:15:28.691Z",
+  "status": "running",
+  "nodes": [
+    {
+      "id": "app",
+      "parent_id": null,
+      "kind": "app",
+      "label": "web-www-douban-com",
+      "hint": "Web 网站",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "豆瓣",
+      "hint": "https://www.douban.com/",
+      "surface_id": "www-douban-com",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-location-beijing",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "豆瓣同城",
+      "hint": "豆瓣同城",
+      "surface_id": "www-douban-com-location-beijing",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-group-explore",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "豆瓣小组",
+      "hint": "豆瓣小组",
+      "surface_id": "www-douban-com-group-explore",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-doubanapp-frodo",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "下载豆瓣客户端",
+      "hint": "豆瓣同城 > 下载豆瓣客户端",
+      "surface_id": "www-douban-com-doubanapp-frodo",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "iPhone",
+      "hint": "豆瓣同城 > iPhone",
+      "surface_id": "apps-apple-com-cn-app-e8-b1-86-e7-93-a3-id907002334",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "Android",
+      "hint": "豆瓣同城 > Android",
+      "surface_id": "nenya-doubanio-com-dae-andariel-upload-apk-com-douban-frodo-doub",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-podcast",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "播客",
+      "hint": "豆瓣同城 > 播客",
+      "surface_id": "www-douban-com-podcast",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-game",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "游戏",
+      "hint": "豆瓣同城 > 游戏",
+      "surface_id": "www-douban-com-game",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-location-drama",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "舞台剧",
+      "hint": "豆瓣同城 > 舞台剧",
+      "surface_id": "www-douban-com-location-drama",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:beijing-douban-com",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "北京",
+      "hint": "豆瓣同城 > 北京",
+      "surface_id": "beijing-douban-com",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-location-shanghai",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "上海",
+      "hint": "豆瓣同城 > 上海",
+      "surface_id": "www-douban-com-location-shanghai",
+      "status": "pending",
+      "retests": 0
+    },
+    {
+      "id": "surface:www-douban-com-location-guangzhou",
+      "parent_id": "app",
+      "kind": "surface",
+      "label": "广州",
+      "hint": "豆瓣同城 > 广州",
+      "surface_id": "www-douban-com-location-guangzhou",
+      "status": "pending",
+      "retests": 0
+    }
+  ],
+  "totals": {
+    "tasks": 0,
+    "pending": 0,
+    "running": 0,
+    "pass": 0,
+    "fail": 0,
+    "error": 0
+  }
+}

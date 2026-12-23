@@ -1,0 +1,1320 @@
+{
+  "app": "web-www-douban-com-v4",
+  "platform": "web",
+  "generated_at": "2026-12-23T07:28:04.504Z",
+  "states": [
+    {
+      "id": "state:www-douban-com",
+      "surface_id": "www-douban-com",
+      "label": "豆瓣",
+      "path": [],
+      "url": "https://www.douban.com/",
+      "signature": "https://www.douban.com/|豆瓣|书籍、电影、音乐、小组、小站、成员|搜索|link: 30回应 76赞 22转发,link: 3回应 80赞 4转发,link: 60回应 853赞 269转发,link: acaleph,link: 下载豆瓣 App,link: 去了康复科！腰酸背痛的姐妹可点进来看看。,link: 去话题广场,link: 在浴缸读书,link: 小组,link: 新组,link: 旅居的半糖,link: 时常看看这些植物，便觉得自己也有了旺盛的生命力,link: 更多,link: 林随,link: 注意！这些谣言勿传勿信！,link: 网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）,link: 胡须会越剃越粗？,link: 豆瓣,link: 豆瓣FM,link: 豆瓣同城,link: 豆瓣小组,link: 豆瓣时间,link: 豆瓣电影,link: 豆瓣读书,link: 豆瓣豆品,link: 豆瓣阅读,link: 豆瓣音乐,link: 这些降雪天气相关信息都是假的（2026·12·15）,link: 隔夜茶里富含亚硝酸盐，不能喝？,textbox: 书籍、电影、音乐、小组、小站、成员",
+      "kind": "entry",
+      "controls": [
+        "link: 豆瓣",
+        "link: 豆瓣读书",
+        "link: 豆瓣电影",
+        "link: 豆瓣音乐",
+        "link: 豆瓣同城",
+        "link: 豆瓣小组",
+        "link: 豆瓣阅读",
+        "link: 豆瓣FM",
+        "link: 豆瓣时间",
+        "link: 豆瓣豆品",
+        "textbox: 书籍、电影、音乐、小组、小站、成员",
+        "link: 下载豆瓣 App",
+        "link: 去话题广场",
+        "link: 更多",
+        "link: 隔夜茶里富含亚硝酸盐，不能喝？",
+        "link: 胡须会越剃越粗？",
+        "link: 注意！这些谣言勿传勿信！",
+        "link: 这些降雪天气相关信息都是假的（2026·12·15）",
+        "link: 网传“铁路畅行积分12月31日统一清零”不实（2026·12·14）",
+        "link: 旅居的半糖",
+        "link: 去了康复科！腰酸背痛的姐妹可点进来看看。",
+        "link: 30回应 76赞 22转发",
+        "link: acaleph",
+        "link: 在浴缸读书",
+        "link: 60回应 853赞 269转发",
+        "link: 林随",
+        "link: 时常看看这些植物，便觉得自己也有了旺盛的生命力",
+        "link: 3回应 80赞 4转发",
+        "link: 小组",
+        "link: 新组"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "书籍、电影、音乐、小组、小站、成员"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "entry",
+      "status": "attempted"
+    },
+    {
+      "id": "state:book-douban-com",
+      "surface_id": "book-douban-com",
+      "label": "豆瓣读书",
+      "path": [
+        "豆瓣读书"
+      ],
+      "url": "https://book.douban.com/",
+      "signature": "https://book.douban.com/|豆瓣读书||搜索|link: 2025年度报告,link: 2026年度榜单,link: Android,link: FM,link: iPhone,link: ×,link: 一个年轻人决定回到县城,link: 下载豆瓣客户端,link: 同城,link: 小组,link: 张岱大传,link: 张岱大传：腐朽晚明和幻灭江南,link: 捍卫历史,link: 播客,link: 时间,link: 更多»,link: 某种物质的爱,link: 游戏,link: 电子图书,link: 电影,link: 登录/注册,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣读书,link: 购书单,link: 阅读,link: 音乐,textbox: 书名、作者、ISBN",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣读书",
+        "textbox: 书名、作者、ISBN",
+        "link: 购书单",
+        "link: 电子图书",
+        "link: 2026年度榜单",
+        "link: 2025年度报告",
+        "link: 更多»",
+        "link: 某种物质的爱",
+        "link: 一个年轻人决定回到县城",
+        "link: 捍卫历史",
+        "link: 张岱大传",
+        "link: 张岱大传：腐朽晚明和幻灭江南"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣读书",
+      "status": "attempted"
+    },
+    {
+      "id": "state:movie-douban-com",
+      "surface_id": "movie-douban-com",
+      "label": "豆瓣电影",
+      "path": [
+        "豆瓣电影"
+      ],
+      "url": "https://movie.douban.com/",
+      "signature": "https://movie.douban.com/|豆瓣电影||搜索|link: 2025年度报告,link: 2025年度榜单,link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 全部正在热映»,link: 即将上映»,link: 同城,link: 复仇者联盟5,link: 小组,link: 影讯&购票,link: 影评,link: 排行榜,link: 播客,link: 时间,link: 游戏,link: 电影,link: 登录/注册,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣电影,link: 选剧集,link: 选电影,link: 阅读,link: 音乐,textbox: 搜索电影、电视剧、综艺、影人",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣电影",
+        "textbox: 搜索电影、电视剧、综艺、影人",
+        "link: 影讯&购票",
+        "link: 选电影",
+        "link: 选剧集",
+        "link: 排行榜",
+        "link: 影评",
+        "link: 2025年度榜单",
+        "link: 2025年度报告",
+        "link: 全部正在热映»",
+        "link: 即将上映»",
+        "link: 复仇者联盟5"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣电影",
+      "status": "attempted"
+    },
+    {
+      "id": "state:music-douban-com",
+      "surface_id": "music-douban-com",
+      "label": "豆瓣音乐",
+      "path": [
+        "豆瓣音乐"
+      ],
+      "url": "https://music.douban.com/",
+      "signature": "https://music.douban.com/|豆瓣音乐||搜索|link: 2025年度榜单,link: Android,link: FM,link: LAVA|OX|SEA,link: The NONAME,link: Yamato Ryou,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 乐评,link: 分类浏览,link: 同城,link: 小组,link: 排行榜,link: 播客,link: 时间,link: 歌单,link: 游戏,link: 电影,link: 登录/注册,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣FM,link: 豆瓣音乐,link: 阅读,link: 音乐,link: 音乐人,textbox: 唱片名、表演者、条码、ISRC",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣音乐",
+        "textbox: 唱片名、表演者、条码、ISRC",
+        "link: 音乐人",
+        "link: 排行榜",
+        "link: 分类浏览",
+        "link: 乐评",
+        "link: 豆瓣FM",
+        "link: 歌单",
+        "link: 2025年度榜单",
+        "link: Yamato Ryou",
+        "link: The NONAME",
+        "link: LAVA|OX|SEA"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣音乐",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-location-beijing",
+      "surface_id": "www-douban-com-location-beijing",
+      "label": "豆瓣同城",
+      "path": [
+        "豆瓣同城"
+      ],
+      "url": "https://www.douban.com/location/beijing/",
+      "signature": "https://www.douban.com/location/beijing/|豆瓣同城_北京|活动 / 舞台剧 / 地点|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 上海,link: 下载豆瓣客户端,link: 主办方,link: 北京,link: 同城,link: 小组,link: 广州,link: 成都,link: 播客,link: 时间,link: 杭州,link: 武汉,link: 深圳,link: 游戏,link: 电影,link: 登录/注册,link: 舞台剧,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣同城-北京,link: 近期活动,link: 阅读,link: 音乐,textbox: 活动 / 舞台剧 / 地点",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "textbox: 活动 / 舞台剧 / 地点",
+        "link: 豆瓣同城-北京",
+        "link: 北京",
+        "link: 近期活动",
+        "link: 主办方",
+        "link: 舞台剧",
+        "link: 上海",
+        "link: 广州",
+        "link: 武汉",
+        "link: 成都",
+        "link: 深圳",
+        "link: 杭州"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "活动 / 舞台剧 / 地点"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣同城",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-group-explore",
+      "surface_id": "www-douban-com-group-explore",
+      "label": "豆瓣小组",
+      "path": [
+        "豆瓣小组"
+      ],
+      "url": "https://www.douban.com/group/explore",
+      "signature": "https://www.douban.com/group/explore|讨论精选（豆瓣）|小组、讨论|搜索|link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 今年读到的喜欢的书籍推荐（下）,link: 六百度的眼镜很薄很便宜,link: 同城,link: 好大一场雪,link: 小组,link: 我们喜欢逛公园小组,link: 我们爱穿便宜货小组,link: 播客,link: 时间,link: 暮秋初冬的烟雨虎跑,link: 榜单图书鉴评中心小组,link: 游戏,link: 热门小组,link: 电影,link: 登录/注册,link: 讨论精选,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣小组,link: 豆瓣鸟组小组,link: 阅读,link: 音乐,textbox: 小组、讨论",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣小组",
+        "link: 讨论精选",
+        "link: 热门小组",
+        "textbox: 小组、讨论",
+        "link: 六百度的眼镜很薄很便宜",
+        "link: 我们爱穿便宜货小组",
+        "link: 今年读到的喜欢的书籍推荐（下）",
+        "link: 榜单图书鉴评中心小组",
+        "link: 好大一场雪",
+        "link: 豆瓣鸟组小组",
+        "link: 暮秋初冬的烟雨虎跑",
+        "link: 我们喜欢逛公园小组"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [
+        "小组、讨论"
+      ],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆瓣小组",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-doubanapp-frodo",
+      "surface_id": "www-douban-com-doubanapp-frodo",
+      "label": "下载豆瓣客户端",
+      "path": [
+        "豆瓣读书",
+        "下载豆瓣客户端"
+      ],
+      "url": "https://www.douban.com/doubanapp/frodo?channel=top-nav&os=Other&wechat=0&client_uri=&referer=https%3A%2F%2Fbook.douban.com%2F",
+      "signature": "https://www.douban.com/doubanapp/frodo?channel=top-nav&os=Other&wechat=0&client_uri=&referer=https%3A%2F%2Fbook.douban.com%2F|豆瓣 App|||link: 权限列表 >,link: 豆瓣个人信息保护政策 >",
+      "kind": "surface",
+      "controls": [
+        "link: 豆瓣个人信息保护政策 >",
+        "link: 权限列表 >"
+      ],
+      "buttons": [],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "下载豆瓣客户端",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-podcast",
+      "surface_id": "www-douban-com-podcast",
+      "label": "播客",
+      "path": [
+        "豆瓣读书",
+        "播客"
+      ],
+      "url": "https://www.douban.com/podcast/",
+      "signature": "https://www.douban.com/podcast/|豆瓣播客||搜索|link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 关于豆瓣,link: 同城,link: 在豆瓣工作,link: 小组,link: 帮助中心,link: 播客,link: 时间,link: 法律声明,link: 游戏,link: 电影,link: 登录/注册,link: 移动应用,link: 联系我们,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣广告,link: 豆瓣播客,link: 阅读,link: 音乐,textbox: 搜索播客节目",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣播客",
+        "textbox: 搜索播客节目",
+        "link: 关于豆瓣",
+        "link: 在豆瓣工作",
+        "link: 联系我们",
+        "link: 法律声明",
+        "link: 帮助中心",
+        "link: 移动应用",
+        "link: 豆瓣广告"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "播客",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:www-douban-com-game",
+      "surface_id": "www-douban-com-game",
+      "label": "游戏",
+      "path": [
+        "豆瓣读书",
+        "游戏"
+      ],
+      "url": "https://www.douban.com/game/",
+      "signature": "https://www.douban.com/game/|豆瓣游戏||搜索|link: Android,link: FM,link: PC,link: PS5,link: Switch 2,link: Top250,link: Xbox,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 发现,link: 同城,link: 小组,link: 手游,link: 播客,link: 时间,link: 更多,link: 游戏,link: 热门,link: 电影,link: 登录/注册,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣游戏,link: 豆瓣游戏Top250 查看完整榜单,link: 阅读,link: 音乐,textbox: 搜索游戏",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣游戏",
+        "textbox: 搜索游戏",
+        "link: 发现",
+        "link: 热门",
+        "link: Top250",
+        "link: 豆瓣游戏Top250 查看完整榜单",
+        "link: 更多",
+        "link: PC",
+        "link: PS5",
+        "link: Xbox",
+        "link: Switch 2",
+        "link: 手游"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "游戏",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:read-douban-com",
+      "surface_id": "read-douban-com",
+      "label": "阅读",
+      "path": [
+        "豆瓣读书",
+        "阅读"
+      ],
+      "url": "https://read.douban.com/?dcs=top-nav&dcm=douban",
+      "signature": "https://read.douban.com/?dcs=top-nav&dcm=douban|原创作品 | 豆瓣阅读||1,2,上一页,上一页,下一页,下一页,先婚后爱,分类,刑侦,古代言情,天作之合,年上,悬疑,搜索,暗恋,更多导航,校园,熟男熟女,狗血,破镜重圆,社会派,职场,豪门,青春,青梅竹马|button: 1,button: 2,button: 分类,button: 搜索,button: 更多导航,link: 2026下半年品类激励,link: App,link: lobaby《天鹅演绎法》售出影视长剧改编权,link: 书架,link: 会员,link: 出版,link: 原创,link: 原创首页,link: 吉利妖《月老今天也在劝人离婚》售出短剧改编权,link: 女性,link: 完本,link: 幻想,link: 征文专区,link: 悬疑,link: 成为作者,link: 排行,link: 没有羊毛《陈茉的英雄主义》售出中剧改编权,link: 法拉栗《在春天》售出中剧改编权,link: 登录 / 注册,link: 第二届攀登赛第二期榜单,link: 菜莱《东三环有鹅出没》签约出版,link: 言情,link: 读者推文,link: 豆瓣阅读,link: 阮郎不归《银蟾记》售出中剧改编权",
+      "kind": "surface",
+      "controls": [
+        "link: 豆瓣阅读",
+        "button: 分类",
+        "button: 搜索",
+        "link: 原创",
+        "link: 排行",
+        "link: 出版",
+        "link: 会员",
+        "link: App",
+        "link: 原创首页",
+        "link: 完本",
+        "link: 言情",
+        "link: 悬疑",
+        "link: 女性",
+        "link: 幻想",
+        "link: 征文专区",
+        "link: 读者推文",
+        "button: 更多导航",
+        "link: 成为作者",
+        "link: 书架",
+        "link: 登录 / 注册",
+        "link: 2026下半年品类激励",
+        "link: 第二届攀登赛第二期榜单",
+        "button: 1",
+        "button: 2",
+        "link: 法拉栗《在春天》售出中剧改编权",
+        "link: 菜莱《东三环有鹅出没》签约出版",
+        "link: 阮郎不归《银蟾记》售出中剧改编权",
+        "link: 吉利妖《月老今天也在劝人离婚》售出短剧改编权",
+        "link: 没有羊毛《陈茉的英雄主义》售出中剧改编权",
+        "link: lobaby《天鹅演绎法》售出影视长剧改编权"
+      ],
+      "buttons": [
+        "分类",
+        "搜索",
+        "更多导航",
+        "1",
+        "2",
+        "上一页",
+        "下一页",
+        "上一页",
+        "下一页",
+        "悬疑",
+        "破镜重圆",
+        "熟男熟女",
+        "先婚后爱",
+        "年上",
+        "职场",
+        "青梅竹马",
+        "天作之合",
+        "暗恋",
+        "社会派",
+        "狗血",
+        "豪门",
+        "校园",
+        "青春",
+        "古代言情",
+        "刑侦"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "阅读",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:m-douban-com-time",
+      "surface_id": "m-douban-com-time",
+      "label": "时间",
+      "path": [
+        "豆瓣读书",
+        "时间"
+      ],
+      "url": "https://m.douban.com/time/?dt_time_source=douban-web_top_nav",
+      "signature": "https://m.douban.com/time/?dt_time_source=douban-web_top_nav|豆瓣时间 (豆瓣时间)|||link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 全部专栏,link: 同城,link: 图文当青年成为问题--日常生活中的传播学49.00元99.00元主讲人 吴畅畅本课程从自改革开放以来“青年作为一个问题”的角度切入，针对年轻人的友谊、亲密关系、职场、成长、追星与粉丝、原生家庭等热点话题从传播学的角度做出鞭辟入里的解读与分析,link: 小组,link: 我的,link: 播客,link: 时间,link: 时间发现,link: 查看更多,link: 游戏,link: 电影,link: 登录/注册,link: 签到,link: 视频一出好戏的前世今生——赖声川的36堂编剧与创意课128.00元198.00元,link: 试读19_我们怎么如此痴迷抖音：短视频的事件性与趣味社会学（上）,link: 试读发刊词,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 阅读,link: 青椒学院,link: 音乐,link: 音频人生自是有诗意——唐宋名篇背后的诗人情谊139.00元,link: 音频兴于微言——叶嘉莹的词学课堂99.00元",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 青椒学院",
+        "link: 时间发现",
+        "link: 全部专栏",
+        "link: 签到",
+        "link: 我的",
+        "link: 图文当青年成为问题--日常生活中的传播学49.00元99.00元主讲人 吴畅畅本课程从自改革开放以来“青年作为一个问题”的角度切入，针对年轻人的友谊、亲密关系、职场、成长、追星与粉丝、原生家庭等热点话题从传播学的角度做出鞭辟入里的解读与分析",
+        "link: 试读发刊词",
+        "link: 试读19_我们怎么如此痴迷抖音：短视频的事件性与趣味社会学（上）",
+        "link: 查看更多",
+        "link: 音频兴于微言——叶嘉莹的词学课堂99.00元",
+        "link: 视频一出好戏的前世今生——赖声川的36堂编剧与创意课128.00元198.00元",
+        "link: 音频人生自是有诗意——唐宋名篇背后的诗人情谊139.00元"
+      ],
+      "buttons": [],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "时间",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:market-douban-com",
+      "surface_id": "market-douban-com",
+      "label": "豆品",
+      "path": [
+        "豆瓣读书",
+        "豆品"
+      ],
+      "url": "https://market.douban.com/?utm_campaign=douban_top_nav&utm_source=douban&utm_medium=pc_web",
+      "signature": "https://market.douban.com/?utm_campaign=douban_top_nav&utm_source=douban&utm_medium=pc_web|豆瓣豆品|||link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 全部商品,link: 出版物经营许可证：新出发京批字第直170330号,link: 同城,link: 外出旅行,link: 家居生活,link: 小组,link: 我的优惠券,link: 我的会员,link: 播客,link: 收货地址管理,link: 文具小物,link: 时间,link: 游戏,link: 电影,link: 登录/注册,link: 营业执照,link: 读书,link: 豆品,link: 豆品／纸书订单,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣经典,link: 购物说明,link: 阅读,link: 音乐",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 全部商品",
+        "link: 豆瓣经典",
+        "link: 家居生活",
+        "link: 外出旅行",
+        "link: 文具小物",
+        "link: 豆品／纸书订单",
+        "link: 我的优惠券",
+        "link: 我的会员",
+        "link: 收货地址管理",
+        "link: 营业执照",
+        "link: 出版物经营许可证：新出发京批字第直170330号",
+        "link: 购物说明"
+      ],
+      "buttons": [],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "豆品",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:book-douban-com-cart",
+      "surface_id": "book-douban-com-cart",
+      "label": "购书单",
+      "path": [
+        "豆瓣读书",
+        "购书单"
+      ],
+      "url": "https://book.douban.com/cart",
+      "signature": "https://book.douban.com/cart|购书单||搜索|link: 2025年度报告,link: 2026年度榜单,link: Android,link: FM,link: iPhone,link: ×,link: 下载豆瓣客户端,link: 关于豆瓣,link: 同城,link: 在豆瓣工作,link: 小组,link: 播客,link: 新浪微博账号登录,link: 时间,link: 游戏,link: 电子图书,link: 电影,link: 登录/注册,link: 登录使用购书单,link: 联系我们,link: 读书,link: 豆品,link: 豆瓣,link: 豆瓣 6.0 全新发布,link: 豆瓣读书,link: 购书单,link: 这里,link: 阅读,link: 音乐,textbox: 书名、作者、ISBN",
+      "kind": "surface",
+      "controls": [
+        "link: 登录/注册",
+        "link: 下载豆瓣客户端",
+        "link: 豆瓣 6.0 全新发布",
+        "link: ×",
+        "link: iPhone",
+        "link: Android",
+        "link: 豆瓣",
+        "link: 读书",
+        "link: 电影",
+        "link: 音乐",
+        "link: 播客",
+        "link: 游戏",
+        "link: 同城",
+        "link: 小组",
+        "link: 阅读",
+        "link: FM",
+        "link: 时间",
+        "link: 豆品",
+        "link: 豆瓣读书",
+        "textbox: 书名、作者、ISBN",
+        "link: 购书单",
+        "link: 电子图书",
+        "link: 2026年度榜单",
+        "link: 2025年度报告",
+        "link: 这里",
+        "link: 登录使用购书单",
+        "link: 新浪微博账号登录",
+        "link: 关于豆瓣",
+        "link: 在豆瓣工作",
+        "link: 联系我们"
+      ],
+      "buttons": [
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "购书单",
+      "status": "uncovered"
+    },
+    {
+      "id": "state:read-douban-com-ebooks",
+      "surface_id": "read-douban-com-ebooks",
+      "label": "电子图书",
+      "path": [
+        "豆瓣读书",
+        "电子图书"
+      ],
+      "url": "https://read.douban.com/ebooks/?dcs=book-nav&dcm=douban",
+      "signature": "https://read.douban.com/ebooks/?dcs=book-nav&dcm=douban|电子图书 | 豆瓣阅读||分类,搜索|button: 分类,button: 搜索,link: App,link: 不理想的妻子,link: 两京十五日（全两册）,link: 书架,link: 会员,link: 凉子姑娘,link: 出版,link: 出版 / 虚构 《两京十五日》是马伯庸创作的一本长篇历史小说。 本书故事源于《明史》里关于朱瞻基的一段真实记载——“夏四月，以南京地屡震，命往居守。五月庚辰，仁宗不豫，玺书召…,link: 出版 / 虚构 【得宠复生表面娇气哭包实际六边形女战士公主】✖【桀骜不驯命不久矣忠犬纯情顶级江湖大佬】 【CP好嗑到哭】 大唐身受天恩盛宠的万寿公主因疾薨逝，春秋仅仅一十有…,link: 出版 / 虚构 【破镜重圆+西北硬汉+刑侦+恨海情天+双洁HE】 【嘴硬心软硬汉森警 VS 外柔内刚听障萌妹】 第一次，江起把丛茸从传销窝点里领出来的时候，只有一个念头——…,link: 出版 / 虚构 一群游客前往某海岛度假，却被迫卷入一场有巨大利益，且以生命为赌注的死亡游戏。接下来的若干天，将每天进行一场特殊的“比赛”，比赛项目是什么，由随机选出的“当日主角…,link: 出版 / 虚构 不同的阶层，不同的背景，不同的理念，不同的追求，她们都有值得探究的人生，在花团锦簇的背后，也都隐藏着各自的困境。 小说里没有一位完美的女性，她们各有各的华彩与…,link: 出版 / 虚构 荣国夫人王玞为了家庭殚精竭虑卧病而死，重生在年仅7岁的草包庶女孟九娘身上。前世的丈夫变成今世的舅舅，儿子变成了表哥。这一世孟妧的愿望很简单：安稳度过一生，看着自…,link: 出版 / 非虚构 ◆国内首部柬埔寨电诈园区逃生纪实！ ◆电诈园区生死100天，我如何逃出生天？ ◆百万博主“没药花园”深度参与救助，多位受害者及被困者口述 ◆从被骗、被困、…,link: 原创,link: 大唐辟珠记（田曦薇、宋威龙主演同名影视原著）,link: 小麦,link: 成为作者,link: 我在电诈园区当卧底,link: 排行,link: 汴京春深,link: 没药花园,link: 王欣,link: 登录 / 注册,link: 西北不落雪,link: 豆瓣阅读,link: 饭卡,link: 马伯庸",
+      "kind": "surface",
+      "controls": [
+        "link: 豆瓣阅读",
+        "button: 分类",
+        "button: 搜索",
+        "link: 原创",
+        "link: 排行",
+        "link: 出版",
+        "link: 会员",
+        "link: App",
+        "link: 成为作者",
+        "link: 书架",
+        "link: 登录 / 注册",
+        "link: 出版 / 非虚构 ◆国内首部柬埔寨电诈园区逃生纪实！ ◆电诈园区生死100天，我如何逃出生天？ ◆百万博主“没药花园”深度参与救助，多位受害者及被困者口述 ◆从被骗、被困、…",
+        "link: 我在电诈园区当卧底",
+        "link: 没药花园",
+        "link: 出版 / 虚构 《两京十五日》是马伯庸创作的一本长篇历史小说。 本书故事源于《明史》里关于朱瞻基的一段真实记载——“夏四月，以南京地屡震，命往居守。五月庚辰，仁宗不豫，玺书召…",
+        "link: 两京十五日（全两册）",
+        "link: 马伯庸",
+        "link: 出版 / 虚构 【得宠复生表面娇气哭包实际六边形女战士公主】✖【桀骜不驯命不久矣忠犬纯情顶级江湖大佬】 【CP好嗑到哭】 大唐身受天恩盛宠的万寿公主因疾薨逝，春秋仅仅一十有…",
+        "link: 大唐辟珠记（田曦薇、宋威龙主演同名影视原著）",
+        "link: 饭卡",
+        "link: 出版 / 虚构 荣国夫人王玞为了家庭殚精竭虑卧病而死，重生在年仅7岁的草包庶女孟九娘身上。前世的丈夫变成今世的舅舅，儿子变成了表哥。这一世孟妧的愿望很简单：安稳度过一生，看着自…",
+        "link: 汴京春深",
+        "link: 小麦",
+        "link: 出版 / 虚构 不同的阶层，不同的背景，不同的理念，不同的追求，她们都有值得探究的人生，在花团锦簇的背后，也都隐藏着各自的困境。 小说里没有一位完美的女性，她们各有各的华彩与…",
+        "link: 不理想的妻子",
+        "link: 王欣",
+        "link: 出版 / 虚构 【破镜重圆+西北硬汉+刑侦+恨海情天+双洁HE】 【嘴硬心软硬汉森警 VS 外柔内刚听障萌妹】 第一次，江起把丛茸从传销窝点里领出来的时候，只有一个念头——…",
+        "link: 西北不落雪",
+        "link: 凉子姑娘",
+        "link: 出版 / 虚构 一群游客前往某海岛度假，却被迫卷入一场有巨大利益，且以生命为赌注的死亡游戏。接下来的若干天，将每天进行一场特殊的“比赛”，比赛项目是什么，由随机选出的“当日主角…"
+      ],
+      "buttons": [
+        "分类",
+        "搜索"
+      ],
+      "fields": [],
+      "conditional_controls": [],
+      "variant_of": null,
+      "reached_by": "电子图书",
+      "status": "uncovered"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "state:www-douban-com",
+      "to": "state:book-douban-com",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣读书",
+      "action": "豆瓣读书",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书"
+    },
+    {
+      "from": "state:www-douban-com",
+      "to": "state:movie-douban-com",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣电影",
+      "action": "豆瓣电影",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:movie-douban-com:豆瓣电影"
+    },
+    {
+      "from": "state:www-douban-com",
+      "to": "state:music-douban-com",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣音乐",
+      "action": "豆瓣音乐",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:music-douban-com:豆瓣音乐"
+    },
+    {
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-location-beijing",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣同城",
+      "action": "豆瓣同城",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城"
+    },
+    {
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-group-explore",
+      "from_label": "豆瓣",
+      "to_label": "豆瓣小组",
+      "action": "豆瓣小组",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:www-douban-com-doubanapp-frodo",
+      "from_label": "豆瓣读书",
+      "to_label": "下载豆瓣客户端",
+      "action": "下载豆瓣客户端",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:www-douban-com-podcast",
+      "from_label": "豆瓣读书",
+      "to_label": "播客",
+      "action": "播客",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:www-douban-com-podcast:播客"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:www-douban-com-game",
+      "from_label": "豆瓣读书",
+      "to_label": "游戏",
+      "action": "游戏",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:www-douban-com-game:游戏"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:read-douban-com",
+      "from_label": "豆瓣读书",
+      "to_label": "阅读",
+      "action": "阅读",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:read-douban-com:阅读"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:m-douban-com-time",
+      "from_label": "豆瓣读书",
+      "to_label": "时间",
+      "action": "时间",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:m-douban-com-time:时间"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:market-douban-com",
+      "from_label": "豆瓣读书",
+      "to_label": "豆品",
+      "action": "豆品",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:market-douban-com:豆品"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:book-douban-com-cart",
+      "from_label": "豆瓣读书",
+      "to_label": "购书单",
+      "action": "购书单",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:book-douban-com-cart:购书单"
+    },
+    {
+      "from": "state:book-douban-com",
+      "to": "state:read-douban-com-ebooks",
+      "from_label": "豆瓣读书",
+      "to_label": "电子图书",
+      "action": "电子图书",
+      "kind": "navigation",
+      "critical": false,
+      "observed": true,
+      "status": "uncovered",
+      "evidence": [],
+      "id": "navigation:state:book-douban-com->state:read-douban-com-ebooks:电子图书"
+    }
+  ],
+  "variants": [],
+  "paths": [
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+      "label": "豆瓣 → 豆瓣读书",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书"
+      ],
+      "critical": false,
+      "status": "attempted"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:movie-douban-com:豆瓣电影",
+      "label": "豆瓣 → 豆瓣电影",
+      "states": [
+        "state:www-douban-com",
+        "state:movie-douban-com"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:movie-douban-com:豆瓣电影"
+      ],
+      "critical": false,
+      "status": "attempted"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:music-douban-com:豆瓣音乐",
+      "label": "豆瓣 → 豆瓣音乐",
+      "states": [
+        "state:www-douban-com",
+        "state:music-douban-com"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:music-douban-com:豆瓣音乐"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+      "label": "豆瓣 → 豆瓣同城",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-location-beijing"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+      "label": "豆瓣 → 豆瓣小组",
+      "states": [
+        "state:www-douban-com",
+        "state:www-douban-com-group-explore"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+      "label": "豆瓣 → 豆瓣读书 → 下载豆瓣客户端",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:www-douban-com-doubanapp-frodo"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:www-douban-com-podcast:播客",
+      "label": "豆瓣 → 豆瓣读书 → 播客",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:www-douban-com-podcast"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:www-douban-com-podcast:播客"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:www-douban-com-game:游戏",
+      "label": "豆瓣 → 豆瓣读书 → 游戏",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:www-douban-com-game"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:www-douban-com-game:游戏"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:read-douban-com:阅读",
+      "label": "豆瓣 → 豆瓣读书 → 阅读",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:read-douban-com"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:read-douban-com:阅读"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:m-douban-com-time:时间",
+      "label": "豆瓣 → 豆瓣读书 → 时间",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:m-douban-com-time"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:m-douban-com-time:时间"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:market-douban-com:豆品",
+      "label": "豆瓣 → 豆瓣读书 → 豆品",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:market-douban-com"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:market-douban-com:豆品"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:book-douban-com-cart:购书单",
+      "label": "豆瓣 → 豆瓣读书 → 购书单",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:book-douban-com-cart"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:book-douban-com-cart:购书单"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    },
+    {
+      "id": "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:read-douban-com-ebooks:电子图书",
+      "label": "豆瓣 → 豆瓣读书 → 电子图书",
+      "states": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:read-douban-com-ebooks"
+      ],
+      "transitions": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:book-douban-com->state:read-douban-com-ebooks:电子图书"
+      ],
+      "critical": false,
+      "status": "uncovered"
+    }
+  ],
+  "coverage": {
+    "states": {
+      "total": 14,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "state:www-douban-com",
+        "state:book-douban-com",
+        "state:movie-douban-com",
+        "state:music-douban-com",
+        "state:www-douban-com-location-beijing",
+        "state:www-douban-com-group-explore",
+        "state:www-douban-com-doubanapp-frodo",
+        "state:www-douban-com-podcast",
+        "state:www-douban-com-game",
+        "state:read-douban-com",
+        "state:m-douban-com-time",
+        "state:market-douban-com",
+        "state:book-douban-com-cart",
+        "state:read-douban-com-ebooks"
+      ]
+    },
+    "transitions": {
+      "total": 13,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "navigation:state:www-douban-com->state:movie-douban-com:豆瓣电影",
+        "navigation:state:www-douban-com->state:music-douban-com:豆瓣音乐",
+        "navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+        "navigation:state:book-douban-com->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+        "navigation:state:book-douban-com->state:www-douban-com-podcast:播客",
+        "navigation:state:book-douban-com->state:www-douban-com-game:游戏",
+        "navigation:state:book-douban-com->state:read-douban-com:阅读",
+        "navigation:state:book-douban-com->state:m-douban-com-time:时间",
+        "navigation:state:book-douban-com->state:market-douban-com:豆品",
+        "navigation:state:book-douban-com->state:book-douban-com-cart:购书单",
+        "navigation:state:book-douban-com->state:read-douban-com-ebooks:电子图书"
+      ]
+    },
+    "paths": {
+      "total": 13,
+      "covered": 0,
+      "percent": 0,
+      "uncovered": [
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+        "path:navigation:state:www-douban-com->state:movie-douban-com:豆瓣电影",
+        "path:navigation:state:www-douban-com->state:music-douban-com:豆瓣音乐",
+        "path:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+        "path:navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:www-douban-com-podcast:播客",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:www-douban-com-game:游戏",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:read-douban-com:阅读",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:m-douban-com-time:时间",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:market-douban-com:豆品",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:book-douban-com-cart:购书单",
+        "path:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书>navigation:state:book-douban-com->state:read-douban-com-ebooks:电子图书"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:book-douban-com:豆瓣读书",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣读书 的「豆瓣读书」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:book-douban-com",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:movie-douban-com:豆瓣电影",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣电影 的「豆瓣电影」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:movie-douban-com",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:music-douban-com:豆瓣音乐",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣音乐 的「豆瓣音乐」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:music-douban-com",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:www-douban-com-location-beijing:豆瓣同城",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣同城 的「豆瓣同城」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-location-beijing",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:www-douban-com->state:www-douban-com-group-explore:豆瓣小组",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣 → 豆瓣小组 的「豆瓣小组」尚未由通过的任务覆盖",
+      "from": "state:www-douban-com",
+      "to": "state:www-douban-com-group-explore",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:www-douban-com-doubanapp-frodo:下载豆瓣客户端",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 下载豆瓣客户端 的「下载豆瓣客户端」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:www-douban-com-doubanapp-frodo",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:www-douban-com-podcast:播客",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 播客 的「播客」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:www-douban-com-podcast",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:www-douban-com-game:游戏",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 游戏 的「游戏」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:www-douban-com-game",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:read-douban-com:阅读",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 阅读 的「阅读」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:read-douban-com",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:m-douban-com-time:时间",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 时间 的「时间」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:m-douban-com-time",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:market-douban-com:豆品",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 豆品 的「豆品」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:market-douban-com",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:book-douban-com-cart:购书单",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 购书单 的「购书单」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:book-douban-com-cart",
+      "requires_authorization": false
+    },
+    {
+      "id": "gap:transition:navigation:state:book-douban-com->state:read-douban-com-ebooks:电子图书",
+      "type": "uncovered_transition",
+      "severity": "medium",
+      "detail": "豆瓣读书 → 电子图书 的「电子图书」尚未由通过的任务覆盖",
+      "from": "state:book-douban-com",
+      "to": "state:read-douban-com-ebooks",
+      "requires_authorization": false
+    }
+  ],
+  "suggested_tasks": [
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣读书」进入「豆瓣读书」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣读书」应可见"
+    },
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣电影」进入「豆瓣电影」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣电影」应可见"
+    },
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣音乐」进入「豆瓣音乐」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣音乐」应可见"
+    },
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣同城」进入「豆瓣同城」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣同城」应可见"
+    },
+    {
+      "surface_id": "www-douban-com",
+      "surface_label": "豆瓣",
+      "kind": "state_transition",
+      "goal": "在「豆瓣」点击「豆瓣小组」进入「豆瓣小组」，确认目标状态可见。",
+      "expect_hint": "目标界面「豆瓣小组」应可见"
+    },
+    {
+      "surface_id": "book-douban-com",
+      "surface_label": "豆瓣读书",
+      "kind": "state_transition",
+      "goal": "在「豆瓣读书」点击「下载豆瓣客户端」进入「下载豆瓣客户端」，确认目标状态可见。",
+      "expect_hint": "目标界面「下载豆瓣客户端」应可见"
+    },
+    {
+      "surface_id": "book-douban-com",
+      "surface_label": "豆瓣读书",
+      "kind": "state_transition",
+      "goal": "在「豆瓣读书」点击「播客」进入「播客」，确认目标状态可见。",
+      "expect_hint": "目标界面「播客」应可见"
+    },
+    {
+      "surface_id": "book-douban-com",
+      "surface_label": "豆瓣读书",
+      "kind": "state_transition",
+      "goal": "在「豆瓣读书」点击「游戏」进入「游戏」，确认目标状态可见。",
+      "expect_hint": "目标界面「游戏」应可见"
+    }
+  ]
+}

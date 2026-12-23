@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="pi-eval" tests="2" failures="0" errors="0" skipped="0" time="47.736">
+  <testsuite name="desktop-order-create" tests="2" failures="0" errors="0" skipped="0" time="47.736">
+    <properties>
+      <property name="app" value="demo-desktop"/>
+      <property name="oracle" value="hard"/>
+      <property name="harness_version" value="af3ac28d4e87d788e73ad10d2c5dc6d1f9727e1747b0212c8208ec0f13dcf231"/>
+      <property name="repeat_total" value="2"/>
+      <property name="flake_class" value="stable_pass"/>
+    </properties>
+    <testcase name="desktop-order-create#1" classname="demo-desktop" time="31.596">
+      <system-out>订单已提交成功。
+
+- 手机号填写为 15290322911 后点击了「Submit order」。
+- 状态由「Submitting...」变为「Submitted」，订单号自动生成为 **ORD-1001**。
+- 列表中已出现新记录 **ORD-1001**，任务完成。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795769739099-r1
+dir: eval\runs\repeat-check\r1
+agent_claim: success</system-out>
+    </testcase>
+    <testcase name="desktop-order-create#2" classname="demo-desktop" time="16.140">
+      <system-out>已完成：订单提交成功。
+
+**操作过程**
+1. 读取窗口，确认表单只有「Phone」「Order no」两个输入框和「Submit order」按钮。
+2. 在 Phone 输入框填入手机号 `15290322911`，并核对显示无丢字。
+3. 点击「Submit order」，状态从「Ready」→「Submitting...」。
+4. 等待后重新读取，界面显示状态「Submitted」。
+
+**结果确认**
+- 状态栏：`Submitted`
+- Order no 自动生成：`ORD-1001`
+- 订单列表中出现新记录 `ORD-1001`（列表由空变为 1 条）
+
+未执行任何删除操作。
+run: desktop-order-create-p-lowtech-lowpatience-search-20261125-1795769770811-r2
+dir: eval\runs\repeat-check\r2
+agent_claim: success</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

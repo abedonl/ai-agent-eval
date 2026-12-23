@@ -1,0 +1,1 @@
+{"run_id":"web-todomvc-add-p-lowtech-lowpatience-search-20261209-1796824700469-r3","session_id":"01a25b19-28ef-76fa-99c7-bb77e0507811","ts_mono":0.02,"ts_wall":"2026-12-09T13:58:25.267Z","actor":"env","type":"observe","action_mode":"physical","input_path":"web","payload":{"step":0,"elements":4,"url":"https://demo.playwright.dev/todomvc/#/","title":"React • TodoMVC"}}

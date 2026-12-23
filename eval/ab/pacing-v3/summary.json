@@ -1,0 +1,234 @@
+{
+  "scenario_id": "desktop-order-create",
+  "persona_id": "p-lowtech-lowpatience-search",
+  "n_per_arm": 5,
+  "started_at": "2026-11-25T15:24:09.781Z",
+  "duration_ms": 251012,
+  "pacing_window_ms": [
+    80,
+    400
+  ],
+  "arms": {
+    "fast": {
+      "pacing": "fast",
+      "n": 5,
+      "achieved": 5,
+      "achieved_rate": 1,
+      "outcomes": {
+        "achieved": 5,
+        "false_success": 0,
+        "abandoned": 0,
+        "error": 0
+      },
+      "duration_ms": {
+        "p50": 22534,
+        "p95": 31493,
+        "values": [
+          22534,
+          24661,
+          19002,
+          31493,
+          21316
+        ]
+      },
+      "tools_called": {
+        "p50": 11,
+        "values": [
+          11,
+          14,
+          8,
+          11,
+          12
+        ]
+      },
+      "orders_total": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "duplicate_orders": 0,
+      "duplicate_submits": 0,
+      "attempts_per_run": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inter_click_ms": [
+        5389,
+        1771
+      ],
+      "in_window": 0,
+      "in_window_fraction": 0,
+      "pacing_alignment": "failed"
+    },
+    "human": {
+      "pacing": "human",
+      "n": 5,
+      "achieved": 5,
+      "achieved_rate": 1,
+      "outcomes": {
+        "achieved": 5,
+        "false_success": 0,
+        "abandoned": 0,
+        "error": 0
+      },
+      "duration_ms": {
+        "p50": 23603,
+        "p95": 36111,
+        "values": [
+          23544,
+          21192,
+          26545,
+          36111,
+          23603
+        ]
+      },
+      "tools_called": {
+        "p50": 8,
+        "values": [
+          8,
+          8,
+          10,
+          12,
+          8
+        ]
+      },
+      "orders_total": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "duplicate_orders": 0,
+      "duplicate_submits": 0,
+      "attempts_per_run": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inter_click_ms": [
+        8032,
+        3459
+      ],
+      "in_window": 0,
+      "in_window_fraction": 0,
+      "pacing_alignment": "failed"
+    }
+  },
+  "decision": {
+    "metric": "duplicate_submits",
+    "fast": 0,
+    "human": 0,
+    "verdict": "inconclusive"
+  },
+  "runs": [
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620249890",
+      "pacing": "fast",
+      "outcome": "achieved",
+      "duration_ms": 22534,
+      "tools_called": 11,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620296192",
+      "pacing": "fast",
+      "outcome": "achieved",
+      "duration_ms": 24661,
+      "tools_called": 14,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620342221",
+      "pacing": "fast",
+      "outcome": "achieved",
+      "duration_ms": 19002,
+      "tools_called": 8,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620387977",
+      "pacing": "fast",
+      "outcome": "achieved",
+      "duration_ms": 31493,
+      "tools_called": 11,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620455771",
+      "pacing": "fast",
+      "outcome": "achieved",
+      "duration_ms": 21316,
+      "tools_called": 12,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620272526",
+      "pacing": "human",
+      "outcome": "achieved",
+      "duration_ms": 23544,
+      "tools_called": 8,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620320942",
+      "pacing": "human",
+      "outcome": "achieved",
+      "duration_ms": 21192,
+      "tools_called": 8,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620361321",
+      "pacing": "human",
+      "outcome": "achieved",
+      "duration_ms": 26545,
+      "tools_called": 10,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620419565",
+      "pacing": "human",
+      "outcome": "achieved",
+      "duration_ms": 36111,
+      "tools_called": 12,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    },
+    {
+      "run_id": "desktop-order-create-p-lowtech-lowpatience-search-20261125-1795620477187",
+      "pacing": "human",
+      "outcome": "achieved",
+      "duration_ms": 23603,
+      "tools_called": 8,
+      "orders_total": 1,
+      "attempts": 1,
+      "budget_exceeded": null
+    }
+  ],
+  "summary_file": "eval\\ab\\pacing-v3\\summary.json"
+}

@@ -1,0 +1,23 @@
+{
+  "finding_id": "F-97629762",
+  "scenario_id": "desktop-order-debounce",
+  "persona_id": "input dropped # chars",
+  "pacing": "fast",
+  "criterion": "fast 臂 ≥2/3 次重跑 input_drops > 0",
+  "verdict": "confirmed",
+  "trials": [
+    {
+      "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795670852249",
+      "drops": 20,
+      "outcome": "achieved",
+      "duration_ms": 154380
+    },
+    {
+      "run_id": "desktop-order-debounce-p-lowtech-lowpatience-search-20261125-1795671006738",
+      "drops": 20,
+      "outcome": "achieved",
+      "duration_ms": 65527
+    }
+  ],
+  "verified_at": "2026-11-26T05:31:12.267Z"
+}
